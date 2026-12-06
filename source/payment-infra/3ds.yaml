@@ -1,0 +1,10 @@
+id: 3ds
+name: 3-D Secure Authentication
+category: payment-infra
+region: GLOBAL
+website: https://www.cardinalcommerce.com
+domains:
+  - domain: cardinalcommerce.com
+    note: Visa/CardinalCommerce 3DS authentication
+  - domain: arcot.com
+    note: Broadcom/Arcot 3DS authentication

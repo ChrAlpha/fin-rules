@@ -1,0 +1,12 @@
+id: binance
+name: Binance
+category: crypto-global
+region: GLOBAL
+website: https://www.binance.com
+domains:
+  - domain: binance.com
+    note: Primary international exchange domain
+  - domain: binance.me
+    note: Secondary international domain
+  - domain: bnbstatic.com
+    note: Static assets and CDN domain

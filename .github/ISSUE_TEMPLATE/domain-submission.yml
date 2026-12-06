@@ -1,0 +1,32 @@
+name: Domain Submission / Update
+description: Propose adding or updating domains for a financial institution or payment infrastructure provider.
+title: '[domain]: '
+labels: [dataset]
+body:
+  - type: input
+    id: entity
+    attributes:
+      label: Institution / Entity
+      placeholder: e.g. Bank of America (bank-us/bofa)
+    validations:
+      required: true
+
+  - type: textarea
+    id: domains
+    attributes:
+      label: Domain(s)
+      description: One lowercase hostname per line (no wildcards, protocols, or paths).
+      placeholder: |
+        example.com
+        assets.example.com
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Public Verifiable Source
+      description: Link to official website, developer documentation, security/status page, or TLS certificate subject.
+      placeholder: https://developer.example.com/docs/domains
+    validations:
+      required: true

@@ -1,0 +1,12 @@
+id: chase
+name: Chase / JPMorgan
+category: bank-us
+region: US
+website: https://www.chase.com
+domains:
+  - domain: chase.com
+    note: Retail banking domain
+  - domain: jpmorganchase.com
+    note: Corporate group domain
+  - domain: jpmorgan.com
+    note: Institutional and API domain

@@ -1,0 +1,8 @@
+id: kraken
+name: Kraken
+category: crypto-us
+region: US
+website: https://www.kraken.com
+domains:
+  - domain: kraken.com
+    note: Primary exchange domain

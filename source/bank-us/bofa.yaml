@@ -1,0 +1,14 @@
+id: bofa
+name: Bank of America
+category: bank-us
+region: US
+website: https://www.bankofamerica.com
+domains:
+  - domain: bankofamerica.com
+    note: Primary retail banking domain
+  - domain: bofa.com
+    note: Short domain
+  - domain: bac-assets.com
+    note: Static assets and resource domain
+  - domain: ml.com
+    note: Merrill wealth management

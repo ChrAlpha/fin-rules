@@ -1,0 +1,25 @@
+{
+  "name": "fin-rules",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "An open, structured domain dataset covering global financial institutions, fintech platforms, and payment infrastructure.",
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "validate": "tsx src/cli.ts validate",
+    "build": "tsx src/cli.ts build",
+    "check:dns": "tsx src/cli.ts check-dns",
+    "check:upstream": "tsx src/cli.ts check-upstream",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "yaml": "^2.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.7"
+  }
+}

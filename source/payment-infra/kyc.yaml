@@ -1,0 +1,12 @@
+id: kyc
+name: Identity Verification (KYC)
+category: payment-infra
+region: GLOBAL
+website: https://withpersona.com
+domains:
+  - domain: withpersona.com
+    note: Persona identity verification
+  - domain: sumsub.com
+    note: Sumsub identity verification
+  - domain: onfido.com
+    note: Onfido identity verification

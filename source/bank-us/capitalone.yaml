@@ -1,0 +1,10 @@
+id: capitalone
+name: Capital One
+category: bank-us
+region: US
+website: https://www.capitalone.com
+domains:
+  - domain: capitalone.com
+    note: Primary banking domain
+  - domain: capitalone360.com
+    note: Capital One 360 online banking

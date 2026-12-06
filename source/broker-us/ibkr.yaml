@@ -1,0 +1,10 @@
+id: ibkr
+name: Interactive Brokers
+category: broker-us
+region: US
+website: https://www.interactivebrokers.com
+domains:
+  - domain: interactivebrokers.com
+    note: Primary brokerage domain
+  - domain: ibkr.com
+    note: Trading portal and mobile endpoints

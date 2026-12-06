@@ -1,0 +1,18 @@
+id: paypal
+name: PayPal
+category: fintech
+region: GLOBAL
+website: https://www.paypal.com
+domains:
+  - domain: paypal.com
+    note: Primary platform domain
+  - domain: paypalobjects.com
+    note: Static assets and SDK scripts
+  - domain: paypal.me
+    note: Payment links short domain
+  - domain: braintreegateway.com
+    note: Braintree payment gateway API
+  - domain: braintreepayments.com
+    note: Braintree primary domain
+  - domain: venmo.com
+    note: Venmo peer-to-peer payments

@@ -1,0 +1,8 @@
+id: robinhood
+name: Robinhood
+category: broker-us
+region: US
+website: https://robinhood.com
+domains:
+  - domain: robinhood.com
+    note: Primary brokerage domain
