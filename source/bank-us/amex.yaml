@@ -1,0 +1,12 @@
+id: amex
+name: American Express
+category: bank-us
+region: US
+website: https://www.americanexpress.com
+domains:
+  - domain: americanexpress.com
+    note: Primary platform domain
+  - domain: amex.com
+    note: Short domain
+  - domain: aexp-static.com
+    note: Static assets and app resources

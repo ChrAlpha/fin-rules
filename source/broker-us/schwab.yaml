@@ -1,0 +1,8 @@
+id: schwab
+name: Charles Schwab
+category: broker-us
+region: US
+website: https://www.schwab.com
+domains:
+  - domain: schwab.com
+    note: Primary brokerage domain

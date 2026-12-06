@@ -1,0 +1,8 @@
+id: usbank
+name: U.S. Bank
+category: bank-us
+region: US
+website: https://www.usbank.com
+domains:
+  - domain: usbank.com
+    note: Primary retail banking domain

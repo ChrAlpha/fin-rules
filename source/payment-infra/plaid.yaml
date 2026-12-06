@@ -1,0 +1,8 @@
+id: plaid
+name: Plaid
+category: payment-infra
+region: US
+website: https://plaid.com
+domains:
+  - domain: plaid.com
+    note: Account linking API and Link widget

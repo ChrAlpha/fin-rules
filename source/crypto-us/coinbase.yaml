@@ -1,0 +1,10 @@
+id: coinbase
+name: Coinbase
+category: crypto-us
+region: US
+website: https://www.coinbase.com
+domains:
+  - domain: coinbase.com
+    note: Primary exchange domain
+  - domain: coinbase-corp.com
+    note: Corporate and infrastructure domain

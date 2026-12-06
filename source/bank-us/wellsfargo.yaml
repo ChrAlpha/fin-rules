@@ -1,0 +1,12 @@
+id: wellsfargo
+name: Wells Fargo
+category: bank-us
+region: US
+website: https://www.wellsfargo.com
+domains:
+  - domain: wellsfargo.com
+    note: Primary banking domain
+  - domain: wf.com
+    note: Mobile app and short domain
+  - domain: wellsfargomedia.com
+    note: Static media and assets

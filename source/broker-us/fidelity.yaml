@@ -1,0 +1,8 @@
+id: fidelity
+name: Fidelity Investments
+category: broker-us
+region: US
+website: https://www.fidelity.com
+domains:
+  - domain: fidelity.com
+    note: Primary brokerage domain

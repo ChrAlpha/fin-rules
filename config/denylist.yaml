@@ -1,0 +1,66 @@
+# High-risk shared infrastructure domains that must never be included in this dataset.
+# Any entry matching or falling under these suffixes will fail CI validation.
+domains:
+  # Public CDNs
+  - domain: cloudfront.net
+    reason: Shared AWS CloudFront CDN
+  - domain: akamai.net
+    reason: Shared Akamai CDN
+  - domain: akamaiedge.net
+    reason: Shared Akamai Edge CDN
+  - domain: akamaihd.net
+    reason: Shared Akamai HD CDN
+  - domain: edgekey.net
+    reason: Shared Akamai EdgeKey CDN
+  - domain: edgesuite.net
+    reason: Shared Akamai EdgeSuite CDN
+  - domain: fastly.net
+    reason: Shared Fastly CDN
+  - domain: cloudflare.com
+    reason: Shared Cloudflare infrastructure
+  - domain: cloudflare.net
+    reason: Shared Cloudflare infrastructure
+  - domain: cloudflareinsights.com
+    reason: Shared Cloudflare analytics
+  - domain: cdnjs.com
+    reason: Shared public JS CDN
+  - domain: jsdelivr.net
+    reason: Shared public JS CDN
+  - domain: unpkg.com
+    reason: Shared public JS CDN
+
+  # Cloud Providers
+  - domain: amazonaws.com
+    reason: Shared AWS infrastructure
+  - domain: azure.com
+    reason: Shared Microsoft Azure infrastructure
+  - domain: azureedge.net
+    reason: Shared Azure CDN
+  - domain: azurewebsites.net
+    reason: Shared Azure App Service
+  - domain: googleapis.com
+    reason: Shared Google Cloud/API infrastructure
+  - domain: gstatic.com
+    reason: Shared Google static assets
+  - domain: google.com
+    reason: Shared Google primary domain
+  - domain: googletagmanager.com
+    reason: Shared Google Tag Manager
+  - domain: google-analytics.com
+    reason: Shared Google Analytics
+  - domain: apple.com
+    reason: Shared Apple primary domain
+  - domain: icloud.com
+    reason: Shared Apple iCloud domain
+  - domain: microsoft.com
+    reason: Shared Microsoft primary domain
+  - domain: github.com
+    reason: Shared GitHub domain
+  - domain: githubusercontent.com
+    reason: Shared GitHub content domain
+  - domain: herokuapp.com
+    reason: Shared Heroku platform domain
+  - domain: vercel.app
+    reason: Shared Vercel platform domain
+  - domain: netlify.app
+    reason: Shared Netlify platform domain

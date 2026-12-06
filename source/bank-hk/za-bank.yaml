@@ -1,0 +1,10 @@
+id: za-bank
+name: ZA Bank
+category: bank-hk
+region: HK
+website: https://bank.za.group
+domains:
+  - domain: za.group
+    note: ZA Bank primary domain
+  - domain: zabank.com
+    note: ZA Bank secondary domain

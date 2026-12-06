@@ -1,0 +1,10 @@
+id: okx
+name: OKX
+category: crypto-global
+region: GLOBAL
+website: https://www.okx.com
+domains:
+  - domain: okx.com
+    note: Primary exchange domain
+  - domain: okex.com
+    note: Legacy exchange domain

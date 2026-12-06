@@ -1,0 +1,10 @@
+id: dbs
+name: DBS Bank
+category: bank-sg
+region: SG
+website: https://www.dbs.com.sg
+domains:
+  - domain: dbs.com.sg
+    note: DBS Singapore primary domain
+  - domain: dbs.com
+    note: DBS group domain

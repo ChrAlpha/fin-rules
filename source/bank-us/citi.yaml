@@ -1,0 +1,12 @@
+id: citi
+name: Citibank
+category: bank-us
+region: US
+website: https://www.citi.com
+domains:
+  - domain: citi.com
+    note: Primary Citigroup domain
+  - domain: citibank.com
+    note: Retail banking domain
+  - domain: citibankonline.com
+    note: Online banking portal

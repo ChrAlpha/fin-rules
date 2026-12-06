@@ -1,0 +1,8 @@
+id: ocbc
+name: OCBC Bank
+category: bank-sg
+region: SG
+website: https://www.ocbc.com
+domains:
+  - domain: ocbc.com
+    note: OCBC Singapore primary domain

@@ -1,0 +1,25 @@
+# Public upstream domain datasets monitored for incremental reference.
+# Automated checks diff against these sources and filter through denylist.yaml
+# before surfacing candidates for manual review.
+upstreams:
+  - entity: fintech/paypal
+    provider: v2fly-dlc
+    url: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/paypal
+  - entity: fintech/stripe
+    provider: v2fly-dlc
+    url: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/stripe
+  - entity: fintech/wise
+    provider: v2fly-dlc
+    url: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/wise
+  - entity: broker-us/schwab
+    provider: v2fly-dlc
+    url: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/charles-schwab
+  - entity: crypto-global/binance
+    provider: v2fly-dlc
+    url: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/binance
+  - entity: crypto-global/okx
+    provider: v2fly-dlc
+    url: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/okx
+  - entity: crypto-us/coinbase
+    provider: v2fly-dlc
+    url: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/coinbase
