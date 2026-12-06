@@ -3,6 +3,7 @@ name: Binance
 category: crypto-global
 region: GLOBAL
 website: https://www.binance.com
+coverage: stub
 domains:
   - domain: binance.com
     note: Primary international exchange domain

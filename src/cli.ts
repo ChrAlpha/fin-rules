@@ -7,6 +7,7 @@ import {
   checkUpstreams,
   discoverCtLogs,
   discoverPassive,
+  type PassiveDiscoveryResult,
   type UpstreamDiffResult,
 } from './maintenance.js';
 import { validateWorkspace } from './validate.js';
@@ -57,6 +58,22 @@ function formatUpstreamsMarkdown(results: UpstreamDiffResult[]): string {
     }
   }
   return lines.join('\n') + '\n';
+}
+
+function formatPassiveText(results: PassiveDiscoveryResult[]): string {
+  const lines: string[] = [];
+  for (const r of results) {
+    if (r.candidates.length === 0) {
+      const waf = r.wafBlocked.length > 0 ? ` [WAF: ${r.wafBlocked.join(', ')}]` : '';
+      lines.push(`- ${r.entity}: 0 candidate(s)${waf}`);
+    } else {
+      lines.push(`- ${r.entity}: ${r.candidates.length} candidate(s)`);
+      for (const c of r.candidates) {
+        lines.push(`  - ${c.domain} (apex: ${c.apex}, role: ${c.suggestedRole}, signals: ${c.signals.join(', ')})`);
+      }
+    }
+  }
+  return lines.join('\n') + (lines.length > 0 ? '\n' : '');
 }
 
 async function main(): Promise<void> {
@@ -137,9 +154,20 @@ async function main(): Promise<void> {
 
     case 'discover-passive': {
       const shard = parseShardArg(getFlagValue(args, '--shard'));
+      const category = getFlagValue(args, '--category');
+      const entity = getFlagValue(args, '--entity');
       const outPath = getFlagValue(args, '--out');
-      const results = await discoverPassive(rootDir, shard);
-      writeOutput(JSON.stringify(results, null, 2) + '\n', outPath);
+      const asJson = args.includes('--json');
+      const results = await discoverPassive(rootDir, {
+        ...shard,
+        category,
+        entity,
+      });
+      if (asJson) {
+        writeOutput(JSON.stringify(results, null, 2) + '\n', outPath);
+      } else {
+        writeOutput(formatPassiveText(results), outPath);
+      }
       return;
     }
 

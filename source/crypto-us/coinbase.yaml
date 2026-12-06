@@ -3,6 +3,7 @@ name: Coinbase
 category: crypto-us
 region: US
 website: https://www.coinbase.com
+coverage: stub
 domains:
   - domain: coinbase.com
     note: Primary exchange domain

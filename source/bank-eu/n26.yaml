@@ -3,6 +3,7 @@ name: N26
 category: bank-eu
 region: EU
 website: https://n26.com
+coverage: stub
 domains:
   - domain: n26.com
     role: primary

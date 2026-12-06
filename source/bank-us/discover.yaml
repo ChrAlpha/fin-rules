@@ -3,6 +3,8 @@ name: Discover
 category: bank-us
 region: US
 website: https://www.discover.com
+coverage: stub
+audit_note: Passive probe timed out on discover.com, discovercard.com, and discoverbank.com; manual/browser audit needed
 domains:
   - domain: discover.com
     role: primary

@@ -3,6 +3,7 @@ name: 3-D Secure Authentication
 category: payment-infra-global
 region: GLOBAL
 website: https://www.cardinalcommerce.com
+coverage: partial
 domains:
   - domain: cardinalcommerce.com
     role: 3ds

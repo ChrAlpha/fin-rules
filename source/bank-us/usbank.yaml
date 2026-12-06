@@ -3,6 +3,8 @@ name: U.S. Bank
 category: bank-us
 region: US
 website: https://www.usbank.com
+coverage: stub
+audit_note: Passive probe timed out on usbank.com, usbancorp.com, and elanfinancialservices.com; manual/browser audit needed
 domains:
   - domain: usbank.com
     role: primary

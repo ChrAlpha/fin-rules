@@ -3,6 +3,7 @@ name: Taishin Bank
 category: bank-tw
 region: TW
 website: https://www.taishinbank.com.tw
+coverage: stub
 domains:
   - domain: taishinbank.com.tw
     role: primary

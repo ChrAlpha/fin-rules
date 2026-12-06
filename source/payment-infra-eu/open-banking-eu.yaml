@@ -2,6 +2,7 @@ id: open-banking-eu
 name: European Open Banking Infrastructure
 category: payment-infra-eu
 region: EU
+coverage: partial
 domains:
   - domain: tink.com
     role: api

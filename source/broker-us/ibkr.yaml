@@ -3,6 +3,8 @@ name: Interactive Brokers
 category: broker-us
 region: US
 website: https://www.interactivebrokers.com
+coverage: partial
+audit_note: "Passive probe timed out / fetch failed; manual/browser audit needed"
 domains:
   - domain: interactivebrokers.com
     role: primary

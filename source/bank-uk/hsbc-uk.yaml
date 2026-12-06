@@ -3,6 +3,7 @@ name: HSBC UK
 category: bank-uk
 region: UK
 website: https://www.hsbc.co.uk
+coverage: stub
 domains:
   - domain: hsbc.co.uk
     role: primary

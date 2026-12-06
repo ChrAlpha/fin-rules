@@ -4,7 +4,22 @@ import { loadBundles, loadDenylist, loadEntities } from './loader.js';
 import { renderIndexHtml, type DatasetIndex, type IndexBundleItem, type IndexEntityItem } from './pages.js';
 import { minimizeDomainSet } from './trie.js';
 import { validateDataset } from './validate.js';
-import type { DomainEntry } from './types.js';
+import type { CoverageLevel, CoverageSummary, DomainEntry, EntitySource } from './types.js';
+
+const COVERAGE_RANK: Record<CoverageLevel, number> = {
+  stub: 0,
+  partial: 1,
+  verified: 2,
+};
+
+function meetsMinCoverage(coverage: CoverageLevel, minCoverage?: CoverageLevel): boolean {
+  if (!minCoverage) return true;
+  return COVERAGE_RANK[coverage] >= COVERAGE_RANK[minCoverage];
+}
+
+function emptyCoverageSummary(): CoverageSummary {
+  return { verified: 0, partial: 0, stub: 0 };
+}
 
 function writeFileEnsureDir(filePath: string, content: string): void {
   fs.mkdirSync(path.dirname(filePath), { recursive: true });
@@ -12,12 +27,13 @@ function writeFileEnsureDir(filePath: string, content: string): void {
 }
 
 function formatPlain(suffix: string[], exact: string[]): string {
-  return [...suffix, ...exact].sort().join('\n') + '\n';
+  const lines = [...suffix, ...exact].sort();
+  return lines.length === 0 ? '' : lines.join('\n') + '\n';
 }
 
 function formatDomainset(suffix: string[], exact: string[]): string {
   const lines = [...suffix.map((d) => `.${d}`), ...exact];
-  return lines.join('\n') + '\n';
+  return lines.length === 0 ? '' : lines.join('\n') + '\n';
 }
 
 function formatClassical(suffix: string[], exact: string[]): string {
@@ -25,10 +41,13 @@ function formatClassical(suffix: string[], exact: string[]): string {
     ...suffix.map((d) => `DOMAIN-SUFFIX,${d}`),
     ...exact.map((d) => `DOMAIN,${d}`),
   ];
-  return lines.join('\n') + '\n';
+  return lines.length === 0 ? '' : lines.join('\n') + '\n';
 }
 
 function formatMihomoYaml(suffix: string[], exact: string[]): string {
+  if (suffix.length === 0 && exact.length === 0) {
+    return 'payload: []\n';
+  }
   const lines = [
     'payload:',
     ...suffix.map((d) => `  - '+.${d}'`),
@@ -38,6 +57,9 @@ function formatMihomoYaml(suffix: string[], exact: string[]): string {
 }
 
 function formatSingBoxJson(suffix: string[], exact: string[]): string {
+  if (suffix.length === 0 && exact.length === 0) {
+    return JSON.stringify({ version: 2, rules: [] }, null, 2) + '\n';
+  }
   const rule: Record<string, string[]> = {};
   if (suffix.length > 0) rule.domain_suffix = suffix;
   if (exact.length > 0) rule.domain = exact;
@@ -98,18 +120,23 @@ export function buildDataset(rootDir: string, outDir = path.join(rootDir, 'dist'
   fs.mkdirSync(outDir, { recursive: true });
 
   const entityMetadata: IndexEntityItem[] = [];
-  const entitiesByCategory = new Map<string, DomainEntry[]>();
+  const entitiesByCategory = new Map<string, EntitySource[]>();
+  const overallCoverage = emptyCoverageSummary();
 
   for (const entity of entities) {
+    const coverage: CoverageLevel = entity.coverage ?? 'stub';
+    overallCoverage[coverage] += 1;
+
     const relPath = path.join('entities', entity.category, entity.id);
     const stats = writeAllFormats(outDir, relPath, entity.domains);
 
-    entityMetadata.push({
+    const item: IndexEntityItem = {
       id: entity.id,
       name: entity.name,
       category: entity.category,
       region: entity.region,
       website: entity.website,
+      coverage,
       domain_count: stats.totalCount,
       files: {
         plain: `plain/${relPath}.txt`,
@@ -118,27 +145,40 @@ export function buildDataset(rootDir: string, outDir = path.join(rootDir, 'dist'
         mihomo: `formats/mihomo/${relPath}.yaml`,
         sing_box: `formats/sing-box/${relPath}.json`,
       },
-    });
+    };
+    if (entity.audited_at !== undefined) item.audited_at = entity.audited_at;
+    if (entity.audit_note !== undefined) item.audit_note = entity.audit_note;
+    entityMetadata.push(item);
 
     const catList = entitiesByCategory.get(entity.category) ?? [];
-    catList.push(...entity.domains);
+    catList.push(entity);
     entitiesByCategory.set(entity.category, catList);
   }
 
   const bundleMetadata: IndexBundleItem[] = [];
   for (const [bundleName, def] of Object.entries(bundles.bundles)) {
     const combined: DomainEntry[] = [];
+    const bundleCoverage = emptyCoverageSummary();
+
     for (const cat of def.include_categories) {
-      combined.push(...(entitiesByCategory.get(cat) ?? []));
+      for (const entity of entitiesByCategory.get(cat) ?? []) {
+        const coverage: CoverageLevel = entity.coverage ?? 'stub';
+        if (!meetsMinCoverage(coverage, def.min_coverage)) {
+          continue;
+        }
+        bundleCoverage[coverage] += 1;
+        combined.push(...entity.domains);
+      }
     }
 
     const relPath = path.join('bundles', bundleName);
     const stats = writeAllFormats(outDir, relPath, combined);
 
-    bundleMetadata.push({
+    const bundleItem: IndexBundleItem = {
       id: bundleName,
       description: def.description,
       include_categories: def.include_categories,
+      coverage_summary: bundleCoverage,
       domain_count: stats.totalCount,
       files: {
         plain: `plain/${relPath}.txt`,
@@ -147,13 +187,16 @@ export function buildDataset(rootDir: string, outDir = path.join(rootDir, 'dist'
         mihomo: `formats/mihomo/${relPath}.yaml`,
         sing_box: `formats/sing-box/${relPath}.json`,
       },
-    });
+    };
+    if (def.min_coverage !== undefined) bundleItem.min_coverage = def.min_coverage;
+    bundleMetadata.push(bundleItem);
   }
 
   const index: DatasetIndex = {
     generated_at: new Date().toISOString(),
     entity_count: entityMetadata.length,
     bundle_count: bundleMetadata.length,
+    coverage_summary: overallCoverage,
     bundles: bundleMetadata,
     entities: entityMetadata,
   };

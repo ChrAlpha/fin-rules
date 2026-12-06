@@ -3,6 +3,7 @@ name: ING
 category: bank-eu
 region: EU
 website: https://www.ing.com
+coverage: stub
 domains:
   - domain: ing.com
     role: primary

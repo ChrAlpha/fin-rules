@@ -3,6 +3,7 @@ name: Santander UK
 category: bank-uk
 region: UK
 website: https://www.santander.co.uk
+coverage: stub
 domains:
   - domain: santander.co.uk
     role: primary

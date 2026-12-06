@@ -3,7 +3,15 @@ name: PAObank
 category: bank-hk
 region: HK
 website: https://www.paob.com.hk
+coverage: partial
+audit_note: "Passive probe blocked by WAF / timed out; auth-redirect discovered pingandb.com; manual/browser audit needed"
 domains:
   - domain: paob.com.hk
     role: primary
     note: PAObank primary domain
+  - domain: pingandb.com
+    role: auth
+    note: PAObank auth redirect domain (www.pingandb.com)
+    provenance:
+      method: manual
+      ref: Auth redirect probe on paob.com.hk (www.pingandb.com)

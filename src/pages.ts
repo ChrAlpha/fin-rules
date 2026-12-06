@@ -1,7 +1,11 @@
+import type { CoverageLevel, CoverageSummary } from './types.js';
+
 export interface IndexBundleItem {
   id: string;
   description: string;
   include_categories: string[];
+  min_coverage?: CoverageLevel;
+  coverage_summary: CoverageSummary;
   domain_count: number;
   files: Record<string, string>;
 }
@@ -12,6 +16,9 @@ export interface IndexEntityItem {
   category: string;
   region: string;
   website?: string;
+  coverage: CoverageLevel;
+  audited_at?: string;
+  audit_note?: string;
   domain_count: number;
   files: Record<string, string>;
 }
@@ -20,6 +27,7 @@ export interface DatasetIndex {
   generated_at: string;
   entity_count: number;
   bundle_count: number;
+  coverage_summary: CoverageSummary;
   bundles: IndexBundleItem[];
   entities: IndexEntityItem[];
 }
@@ -49,6 +57,15 @@ export function renderIndexHtml(index: DatasetIndex): string {
       --accent-fg: #ffffff;
       --badge-bg: #eef2ff;
       --badge-fg: #3730a3;
+      --cov-verified-bg: #dcfce7;
+      --cov-verified-fg: #166534;
+      --cov-partial-bg: #fef9c3;
+      --cov-partial-fg: #854d0e;
+      --cov-stub-bg: #f3f4f6;
+      --cov-stub-fg: #4b5563;
+      --notice-bg: #fffbeb;
+      --notice-border: #fde68a;
+      --notice-fg: #92400e;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -61,6 +78,15 @@ export function renderIndexHtml(index: DatasetIndex): string {
         --accent-fg: #ffffff;
         --badge-bg: #1e293b;
         --badge-fg: #93c5fd;
+        --cov-verified-bg: #14532d;
+        --cov-verified-fg: #86efac;
+        --cov-partial-bg: #713f12;
+        --cov-partial-fg: #fde047;
+        --cov-stub-bg: #1f2937;
+        --cov-stub-fg: #9ca3af;
+        --notice-bg: #29200b;
+        --notice-border: #78350f;
+        --notice-fg: #fde68a;
       }
     }
     * { box-sizing: border-box; }
@@ -125,6 +151,7 @@ export function renderIndexHtml(index: DatasetIndex): string {
     }
     .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
     .card-title { font-weight: 600; font-size: 0.95rem; }
+    .badges { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
     .badge {
       font-size: 0.75rem;
       padding: 2px 7px;
@@ -133,6 +160,19 @@ export function renderIndexHtml(index: DatasetIndex): string {
       color: var(--badge-fg);
       white-space: nowrap;
     }
+    .badge-verified { background: var(--cov-verified-bg); color: var(--cov-verified-fg); }
+    .badge-partial { background: var(--cov-partial-bg); color: var(--cov-partial-fg); }
+    .badge-stub { background: var(--cov-stub-bg); color: var(--cov-stub-fg); }
+    .coverage-note {
+      margin: 16px 0 0;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--notice-border);
+      background: var(--notice-bg);
+      color: var(--notice-fg);
+      font-size: 0.84rem;
+    }
+    .meta { font-size: 0.78rem; color: var(--muted); }
     .desc { font-size: 0.83rem; color: var(--muted); margin: 0; }
     .actions { display: flex; gap: 8px; margin-top: auto; padding-top: 4px; }
     .btn {
@@ -164,9 +204,13 @@ export function renderIndexHtml(index: DatasetIndex): string {
       <div class="stats">
         <span>Bundles: <strong id="stat-bundles">0</strong></span>
         <span>Entities: <strong id="stat-entities">0</strong></span>
+        <span>Coverage: <strong id="stat-coverage">-</strong></span>
         <span>Generated: <code id="stat-time">-</code></span>
         <a class="btn" href="./metadata/index.json" target="_blank" rel="noopener">metadata/index.json</a>
       </div>
+      <p class="coverage-note">
+        <strong>Coverage notice:</strong> Entities marked <code>stub</code> only cover primary apex domains and have not been audited for cross-apex auth, API, CDN, or 3DS dependencies; using them for strict egress routing may cause IP splitting. Prefer <code>*-verified</code> bundles for strict routing.
+      </p>
     </header>
 
     <div class="controls">
@@ -203,6 +247,12 @@ export function renderIndexHtml(index: DatasetIndex): string {
 
       document.getElementById('stat-bundles').textContent = String(data.bundle_count);
       document.getElementById('stat-entities').textContent = String(data.entity_count);
+      if (data.coverage_summary) {
+        document.getElementById('stat-coverage').textContent =
+          data.coverage_summary.verified + ' verified · ' +
+          data.coverage_summary.partial + ' partial · ' +
+          data.coverage_summary.stub + ' stub';
+      }
       document.getElementById('stat-time').textContent = data.generated_at;
 
       const categories = Array.from(new Set(data.entities.map((e) => e.category))).sort();
@@ -214,7 +264,14 @@ export function renderIndexHtml(index: DatasetIndex): string {
         catSelect.appendChild(opt);
       }
 
-      function makeCard(title, subtitle, count, relFile) {
+      function makeBadge(text, extraClass) {
+        const b = document.createElement('span');
+        b.className = extraClass ? 'badge ' + extraClass : 'badge';
+        b.textContent = text;
+        return b;
+      }
+
+      function makeCard(title, subtitle, count, relFile, opts) {
         const url = new URL(relFile, baseUrl).href;
         const card = document.createElement('div');
         card.className = 'card';
@@ -224,14 +281,29 @@ export function renderIndexHtml(index: DatasetIndex): string {
         const t = document.createElement('span');
         t.className = 'card-title';
         t.textContent = title;
-        const b = document.createElement('span');
-        b.className = 'badge';
-        b.textContent = count + ' domains';
-        head.append(t, b);
+        const badges = document.createElement('span');
+        badges.className = 'badges';
+        if (opts && opts.coverage) {
+          badges.appendChild(makeBadge(opts.coverage, 'badge-' + opts.coverage));
+        }
+        if (opts && opts.minCoverage) {
+          badges.appendChild(makeBadge('min: ' + opts.minCoverage, 'badge-' + opts.minCoverage));
+        }
+        badges.appendChild(makeBadge(count + ' domains'));
+        head.append(t, badges);
 
         const desc = document.createElement('p');
         desc.className = 'desc';
         desc.textContent = subtitle;
+
+        card.append(head, desc);
+
+        if (opts && opts.metaText) {
+          const meta = document.createElement('div');
+          meta.className = 'meta';
+          meta.textContent = opts.metaText;
+          card.appendChild(meta);
+        }
 
         const actions = document.createElement('div');
         actions.className = 'actions';
@@ -253,7 +325,7 @@ export function renderIndexHtml(index: DatasetIndex): string {
         openLink.textContent = 'Raw';
 
         actions.append(copyBtn, openLink);
-        card.append(head, desc, actions);
+        card.appendChild(actions);
         return card;
       }
 
@@ -278,22 +350,38 @@ export function renderIndexHtml(index: DatasetIndex): string {
             e.id.toLowerCase().includes(q) ||
             e.name.toLowerCase().includes(q) ||
             e.category.toLowerCase().includes(q) ||
-            (e.region && e.region.toLowerCase().includes(q))
+            (e.region && e.region.toLowerCase().includes(q)) ||
+            (e.coverage && e.coverage.toLowerCase().includes(q))
           );
         });
 
         const bGrid = document.getElementById('bundle-grid');
         bGrid.innerHTML = '';
         for (const b of bundles) {
-          bGrid.appendChild(makeCard(b.id, b.description, b.domain_count, b.files[activeFmt]));
+          const cs = b.coverage_summary;
+          const metaText = cs
+            ? 'Entities: ' + cs.verified + ' verified · ' + cs.partial + ' partial · ' + cs.stub + ' stub'
+            : '';
+          bGrid.appendChild(
+            makeCard(b.id, b.description, b.domain_count, b.files[activeFmt], {
+              minCoverage: b.min_coverage,
+              metaText,
+            })
+          );
         }
         document.getElementById('bundle-count').textContent = String(bundles.length);
 
         const eGrid = document.getElementById('entity-grid');
         eGrid.innerHTML = '';
         for (const e of entities) {
+          const metaParts = [];
+          if (e.audited_at) metaParts.push('Audited: ' + e.audited_at);
+          if (e.audit_note) metaParts.push(e.audit_note);
           eGrid.appendChild(
-            makeCard(e.name + ' (' + e.id + ')', e.category + ' · ' + e.region, e.domain_count, e.files[activeFmt])
+            makeCard(e.name + ' (' + e.id + ')', e.category + ' · ' + e.region, e.domain_count, e.files[activeFmt], {
+              coverage: e.coverage,
+              metaText: metaParts.join(' · '),
+            })
           );
         }
         document.getElementById('entity-count').textContent = String(entities.length);

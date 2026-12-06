@@ -3,6 +3,8 @@ name: Betterment
 category: broker-us
 region: US
 website: https://www.betterment.com
+coverage: stub
+audit_note: "Passive probe timed out; manual/browser audit needed"
 domains:
   - domain: betterment.com
     role: primary

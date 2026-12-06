@@ -3,6 +3,8 @@ name: Bank of China (Hong Kong)
 category: bank-hk
 region: HK
 website: https://www.bochk.com
+coverage: stub
+audit_note: "Passive HTTP probe failed (fetch failed); manual/browser audit needed"
 domains:
   - domain: bochk.com
     role: primary

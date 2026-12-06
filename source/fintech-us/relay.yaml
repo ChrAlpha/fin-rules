@@ -3,6 +3,7 @@ name: Relay Financial
 category: fintech-us
 region: US
 website: https://relayfi.com
+coverage: stub
 domains:
   - domain: relayfi.com
     role: primary

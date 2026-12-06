@@ -3,6 +3,7 @@ name: uSMART Securities
 category: broker-hk
 region: HK
 website: https://www.usmart.hk
+coverage: stub
 domains:
   - domain: usmart.hk
     role: primary

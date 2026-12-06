@@ -3,6 +3,7 @@ name: Zelle
 category: payment-infra-us
 region: US
 website: https://www.zellepay.com
+coverage: stub
 domains:
   - domain: zellepay.com
     note: US instant bank transfer network

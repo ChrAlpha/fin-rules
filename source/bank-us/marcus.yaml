@@ -3,6 +3,8 @@ name: Marcus by Goldman Sachs
 category: bank-us
 region: US
 website: https://www.marcus.com
+coverage: stub
+audit_note: Passive probe failed/timed out on marcus.com and gs.com (auth-redirect observed goldmansachs.com); manual/browser audit needed
 domains:
   - domain: marcus.com
     role: primary
@@ -10,3 +12,6 @@ domains:
   - domain: gs.com
     role: primary
     note: Goldman Sachs corporate and institutional domain
+  - domain: goldmansachs.com
+    role: primary
+    note: Goldman Sachs corporate domain (observed via gs.com auth-redirect)

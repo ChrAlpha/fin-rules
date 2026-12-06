@@ -3,6 +3,8 @@ name: Revolut
 category: fintech-global
 region: GLOBAL
 website: https://www.revolut.com
+coverage: stub
+audit_note: "Passive probe blocked by WAF (403) on revolut.com; manual/browser audit needed"
 domains:
   - domain: revolut.com
     role: primary

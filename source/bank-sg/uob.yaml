@@ -3,6 +3,8 @@ name: United Overseas Bank
 category: bank-sg
 region: SG
 website: https://www.uob.com.sg
+coverage: stub
+audit_note: "Passive probe timed out; manual/browser audit needed"
 domains:
   - domain: uob.com.sg
     role: primary

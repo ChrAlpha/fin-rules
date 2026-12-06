@@ -3,6 +3,8 @@ name: Wealthfront
 category: broker-us
 region: US
 website: https://www.wealthfront.com
+coverage: stub
+audit_note: "Passive probe timed out; manual/browser audit needed"
 domains:
   - domain: wealthfront.com
     role: primary

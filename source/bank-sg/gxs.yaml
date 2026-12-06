@@ -3,6 +3,8 @@ name: GXS Bank
 category: bank-sg
 region: SG
 website: https://www.gxs.com.sg
+coverage: stub
+audit_note: "Passive probe timed out; manual/browser audit needed"
 domains:
   - domain: gxs.com.sg
     role: primary

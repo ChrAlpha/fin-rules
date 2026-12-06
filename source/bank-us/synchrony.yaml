@@ -3,6 +3,8 @@ name: Synchrony Financial
 category: bank-us
 region: US
 website: https://www.synchrony.com
+coverage: partial
+audit_note: Passive probe timed out on synchrony.com, synchronybank.com, and mysynchrony.com; manual/browser audit needed
 domains:
   - domain: synchrony.com
     role: primary

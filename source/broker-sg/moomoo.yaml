@@ -3,6 +3,7 @@ name: moomoo
 category: broker-sg
 region: SG
 website: https://www.moomoo.com
+coverage: stub
 domains:
   - domain: moomoo.com
     role: primary

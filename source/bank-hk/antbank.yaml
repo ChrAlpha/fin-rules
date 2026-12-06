@@ -3,6 +3,8 @@ name: Ant Bank (Hong Kong)
 category: bank-hk
 region: HK
 website: https://www.antbank.hk
+coverage: stub
+audit_note: "Passive HTTP probe failed (fetch failed); manual/browser audit needed"
 domains:
   - domain: antbank.hk
     role: primary

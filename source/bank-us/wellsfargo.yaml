@@ -3,6 +3,8 @@ name: Wells Fargo
 category: bank-us
 region: US
 website: https://www.wellsfargo.com
+coverage: partial
+audit_note: Passive probe timed out on wellsfargo.com, wf.com, and wellsfargoadvisors.com; manual/browser audit needed
 domains:
   - domain: wellsfargo.com
     role: primary

@@ -3,6 +3,7 @@ name: BILL
 category: fintech-us
 region: US
 website: https://www.bill.com
+coverage: stub
 domains:
   - domain: bill.com
     role: primary

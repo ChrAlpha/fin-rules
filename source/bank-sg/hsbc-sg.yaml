@@ -3,6 +3,8 @@ name: HSBC Singapore
 category: bank-sg
 region: SG
 website: https://www.hsbc.com.sg
+coverage: stub
+audit_note: "Passive probe timed out; manual/browser audit needed"
 domains:
   - domain: hsbc.com.sg
     role: primary

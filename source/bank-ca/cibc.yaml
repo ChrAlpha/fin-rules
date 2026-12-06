@@ -3,6 +3,7 @@ name: CIBC
 category: bank-ca
 region: CA
 website: https://www.cibc.com
+coverage: stub
 domains:
   - domain: cibc.com
     role: primary

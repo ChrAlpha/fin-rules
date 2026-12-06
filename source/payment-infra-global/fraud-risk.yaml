@@ -3,6 +3,7 @@ name: Fraud Detection & Risk Scoring
 category: payment-infra-global
 region: GLOBAL
 website: https://risk.lexisnexis.com
+coverage: partial
 domains:
   - domain: online-metrix.net
     role: auth

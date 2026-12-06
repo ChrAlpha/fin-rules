@@ -3,6 +3,7 @@ name: Brex
 category: fintech-us
 region: US
 website: https://www.brex.com
+coverage: stub
 domains:
   - domain: brex.com
     role: primary

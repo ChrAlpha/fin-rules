@@ -3,6 +3,7 @@ name: Scotiabank
 category: bank-ca
 region: CA
 website: https://www.scotiabank.com
+coverage: stub
 domains:
   - domain: scotiabank.com
     role: primary

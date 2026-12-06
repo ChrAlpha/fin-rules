@@ -2,6 +2,7 @@ id: open-banking-us
 name: US Open Banking & ACH Infrastructure
 category: payment-infra-us
 region: US
+coverage: partial
 domains:
   - domain: akoya.com
     role: api

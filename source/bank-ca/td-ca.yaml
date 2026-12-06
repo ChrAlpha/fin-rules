@@ -3,6 +3,7 @@ name: TD Canada Trust
 category: bank-ca
 region: CA
 website: https://www.td.com
+coverage: stub
 domains:
   - domain: td.com
     role: primary

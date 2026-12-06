@@ -3,6 +3,7 @@ name: Kraken
 category: crypto-us
 region: US
 website: https://www.kraken.com
+coverage: stub
 domains:
   - domain: kraken.com
     note: Primary exchange domain

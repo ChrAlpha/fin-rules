@@ -3,10 +3,19 @@ name: Deel
 category: fintech-global
 region: GLOBAL
 website: https://www.deel.com
+coverage: verified
+audited_at: "2026-12-06"
+audit_note: "Audited via passive CSP/HTML/auth redirect probe on deel.com and app.deel.com; all services hosted under deel.com and letsdeel.com"
 domains:
   - domain: deel.com
     role: primary
     note: Primary global payroll and contractor payments platform
+    provenance:
+      method: official-docs
+      ref: https://www.deel.com
   - domain: letsdeel.com
     role: legacy
     note: Legacy Deel application domain
+    provenance:
+      method: csp
+      ref: https://app.deel.com

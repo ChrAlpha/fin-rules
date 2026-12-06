@@ -3,6 +3,8 @@ name: Citibank
 category: bank-us
 region: US
 website: https://www.citi.com
+coverage: partial
+audit_note: Passive probe blocked by WAF (403/429) on citi.com and timed out on citibank.com/citicards.com; manual/browser audit needed
 domains:
   - domain: citi.com
     role: primary

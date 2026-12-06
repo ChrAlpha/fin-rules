@@ -3,6 +3,19 @@ name: Mox Bank
 category: bank-hk
 region: HK
 website: https://mox.com
+coverage: verified
+audited_at: "2026-12-06"
+audit_note: "Audited via passive CSP/HTML/auth redirect/DNS probe; added moxbank.com from DMARC record"
 domains:
   - domain: mox.com
+    role: primary
     note: Mox Bank primary domain
+    provenance:
+      method: official-docs
+      ref: https://mox.com
+  - domain: moxbank.com
+    role: legacy
+    note: Mox Bank alternate brand domain
+    provenance:
+      method: dns-spf
+      ref: DMARC record for mox.com

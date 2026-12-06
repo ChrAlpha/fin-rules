@@ -3,6 +3,7 @@ name: Bybit
 category: crypto-global
 region: GLOBAL
 website: https://www.bybit.com
+coverage: stub
 domains:
   - domain: bybit.com
     note: Primary exchange domain

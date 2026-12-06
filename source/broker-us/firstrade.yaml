@@ -3,6 +3,8 @@ name: Firstrade
 category: broker-us
 region: US
 website: https://www.firstrade.com
+coverage: stub
+audit_note: "Passive probe timed out; manual/browser audit needed"
 domains:
   - domain: firstrade.com
     role: primary

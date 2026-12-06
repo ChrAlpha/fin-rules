@@ -3,6 +3,7 @@ name: Longbridge Securities
 category: broker-hk
 region: HK
 website: https://longbridge.hk
+coverage: partial
 domains:
   - domain: longbridge.hk
     role: primary

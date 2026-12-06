@@ -12,7 +12,7 @@ This repository separates **atomic source data** from **compiled distribution ar
   - **Layer 3 — Banking & Brokerage by Jurisdiction**: `bank-us`, `bank-hk`, `bank-sg`, `bank-uk`, `bank-eu`, `bank-jp`, `bank-au`, `bank-ca`, `bank-tw`, `broker-us`, `broker-hk`, `broker-sg`, `broker-global`
   - **Layer 4 — Cryptocurrency Exchanges**: `crypto-global`, `crypto-us`
 - `config/`:
-  - `bundles.yaml`: Defines `1 + N` bundle compositions (per-category bundles plus composite fiat bundles such as `finance-us`, `finance-hk`, `finance-sg`, `finance-uk`, `finance-eu`, and `finance-fiat-all`) and mutually exclusive jurisdiction groups (`banking-jurisdictions`, `broker-jurisdictions`, `crypto-jurisdictions`).
+  - `bundles.yaml`: Defines `1 + N` bundle compositions (per-category bundles plus composite fiat bundles such as `finance-us`, `finance-hk`, `finance-sg`, `finance-uk`, `finance-eu`, and `finance-fiat-all`, as well as `*-verified` composite bundles that filter to `min_coverage: verified` entities: `finance-us-verified`, `finance-hk-verified`, `finance-sg-verified`, `finance-uk-verified`, `finance-eu-verified`, and `finance-fiat-verified`) and mutually exclusive jurisdiction groups (`banking-jurisdictions`, `broker-jurisdictions`, `crypto-jurisdictions`).
   - `denylist.yaml`: Two-tier guard against shared public CDN, cloud, and multi-tenant domains:
     - `block` (default): Any exact or suffix match on the domain or its subdomains fails CI validation.
     - `exact-only`: Suffix rules and exact rules on the root domain fail validation; only `exact` entries on a specific tenant subdomain (e.g., `pay.google.com`) are permitted.
@@ -26,9 +26,18 @@ This repository separates **atomic source data** from **compiled distribution ar
   - `formats/sing-box/`: Rule-set JSON v2 source format.
   - `metadata/index.json`: Machine-readable index of all entities, bundles, and counts.
 
-### Domain Metadata Schema
+### Entity Coverage Tiers & Domain Metadata Schema
 
-Each entry in `source/<category>/<entity>.yaml` supports optional provenance and classification metadata:
+Each entity file in `source/<category>/<entity>.yaml` declares a required `coverage` tier and optional audit metadata:
+
+- `coverage` (required): Audit completeness tier for the entity (`verified`, `partial`, or `stub`):
+  - `verified`: Cross-apex dependencies (auth, API, static assets, 3DS, KYC) have been audited. Requires `audited_at` on the entity and both `role` and `provenance` on every domain entry. Included in `*-verified` bundles.
+  - `partial`: Some auxiliary domains have been captured, but a full cross-apex audit has not been completed.
+  - `stub`: Covers primary apex domain(s) only. Using `stub` entities for strict egress routing may cause IP splitting; prefer `*-verified` bundles when strict routing consistency is required.
+- `audited_at` (required when `coverage: verified`): ISO date (`YYYY-MM-DD`) of the last coverage audit.
+- `audit_note` (optional): Brief note summarizing audit scope, findings, or known gaps.
+
+Each domain entry in `domains` supports optional provenance and classification metadata:
 
 - `role`: Functional role of the domain (`primary`, `api`, `static`, `auth`, `3ds`, `kyc`, `legacy`, `shortlink`).
 - `confidence`: Verification confidence level (`high`, `medium`, `low`).

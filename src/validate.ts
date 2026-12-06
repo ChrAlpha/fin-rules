@@ -19,6 +19,7 @@ const VALID_ROLES = new Set([
 ]);
 
 const VALID_CONFIDENCE_LEVELS = new Set(['high', 'medium', 'low']);
+const VALID_COVERAGE_LEVELS = new Set(['verified', 'partial', 'stub']);
 
 export function isValidDomain(domain: string): boolean {
   return domain.length <= 253 && DOMAIN_REGEX.test(domain);
@@ -96,6 +97,40 @@ export function validateDataset(
       });
     }
 
+    if (entity.coverage === undefined || entity.coverage === ('' as never)) {
+      issues.push({
+        level: 'error',
+        code: 'MISSING_COVERAGE',
+        message: 'Entity must define a coverage level (verified, partial, or stub)',
+        filePath: entity.filePath,
+      });
+    } else if (!VALID_COVERAGE_LEVELS.has(entity.coverage)) {
+      issues.push({
+        level: 'error',
+        code: 'INVALID_COVERAGE',
+        message: `Entity "${entity.id}" has invalid coverage "${entity.coverage}" (expected verified, partial, or stub)`,
+        filePath: entity.filePath,
+      });
+    }
+
+    if (entity.audited_at !== undefined && !DATE_YYYY_MM_DD_REGEX.test(entity.audited_at)) {
+      issues.push({
+        level: 'error',
+        code: 'INVALID_AUDITED_AT',
+        message: `Entity "${entity.id}" has invalid audited_at "${entity.audited_at}" (expected YYYY-MM-DD)`,
+        filePath: entity.filePath,
+      });
+    }
+
+    if (entity.coverage === 'verified' && !entity.audited_at) {
+      issues.push({
+        level: 'error',
+        code: 'VERIFIED_MISSING_AUDITED_AT',
+        message: `Verified entity "${entity.id}" must specify audited_at (YYYY-MM-DD)`,
+        filePath: entity.filePath,
+      });
+    }
+
     categories.add(entity.category);
 
     const seenInEntity = new Set<string>();
@@ -147,6 +182,18 @@ export function validateDataset(
           level: 'error',
           code: 'INVALID_VERIFIED_AT',
           message: `Domain "${entry.domain}" has invalid verified_at "${entry.verified_at}" (expected YYYY-MM-DD)`,
+          filePath: entity.filePath,
+        });
+      }
+
+      if (
+        entity.coverage === 'verified' &&
+        (!entry.role || !entry.provenance || !entry.provenance.method || !entry.provenance.ref)
+      ) {
+        issues.push({
+          level: 'error',
+          code: 'VERIFIED_DOMAIN_MISSING_METADATA',
+          message: `Domain "${entry.domain}" in verified entity "${entity.id}" must specify both role and provenance`,
           filePath: entity.filePath,
         });
       }
@@ -260,6 +307,13 @@ export function validateDataset(
 
   // Check bundle references.
   for (const [bundleName, def] of Object.entries(bundles.bundles)) {
+    if (def.min_coverage !== undefined && !VALID_COVERAGE_LEVELS.has(def.min_coverage)) {
+      issues.push({
+        level: 'error',
+        code: 'INVALID_BUNDLE_MIN_COVERAGE',
+        message: `Bundle "${bundleName}" has invalid min_coverage "${def.min_coverage}" (expected verified, partial, or stub)`,
+      });
+    }
     if (!Array.isArray(def.include_categories) || def.include_categories.length === 0) {
       issues.push({
         level: 'error',

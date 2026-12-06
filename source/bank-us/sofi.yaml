@@ -3,6 +3,8 @@ name: SoFi
 category: bank-us
 region: US
 website: https://www.sofi.com
+coverage: stub
+audit_note: Passive probe blocked by WAF (403/429) on sofi.com and timed out on sofi.org; manual/browser audit needed
 domains:
   - domain: sofi.com
     role: primary

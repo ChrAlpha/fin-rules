@@ -3,6 +3,7 @@ name: Barclays
 category: bank-uk
 region: UK
 website: https://www.barclays.co.uk
+coverage: stub
 domains:
   - domain: barclays.co.uk
     role: primary

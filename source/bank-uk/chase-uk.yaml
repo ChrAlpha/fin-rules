@@ -3,6 +3,7 @@ name: Chase UK
 category: bank-uk
 region: UK
 website: https://www.chase.co.uk
+coverage: stub
 domains:
   - domain: chase.co.uk
     role: primary

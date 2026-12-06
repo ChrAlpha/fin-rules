@@ -3,6 +3,7 @@ name: Identity Verification (KYC)
 category: payment-infra-global
 region: GLOBAL
 website: https://withpersona.com
+coverage: partial
 domains:
   - domain: withpersona.com
     role: kyc

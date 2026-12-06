@@ -3,6 +3,7 @@ name: CTBC Bank
 category: bank-tw
 region: TW
 website: https://www.ctbcbank.com
+coverage: stub
 domains:
   - domain: ctbcbank.com
     role: primary

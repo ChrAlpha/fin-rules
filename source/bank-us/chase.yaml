@@ -3,6 +3,8 @@ name: Chase / JPMorgan
 category: bank-us
 region: US
 website: https://www.chase.com
+coverage: partial
+audit_note: Passive probe timed out/failed on chase.com, jpmorganchase.com, and chasecdn.com; manual/browser audit needed
 domains:
   - domain: chase.com
     role: primary

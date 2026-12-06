@@ -3,6 +3,8 @@ name: PNC Bank
 category: bank-us
 region: US
 website: https://www.pnc.com
+coverage: stub
+audit_note: Passive probe blocked by WAF (403/429) and timed out on pnc.com; manual/browser audit needed
 domains:
   - domain: pnc.com
     role: primary

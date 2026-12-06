@@ -3,6 +3,7 @@ name: bunq
 category: bank-eu
 region: EU
 website: https://www.bunq.com
+coverage: stub
 domains:
   - domain: bunq.com
     role: primary

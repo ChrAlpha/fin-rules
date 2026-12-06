@@ -3,6 +3,8 @@ name: Airstar Bank
 category: bank-hk
 region: HK
 website: https://www.airstarbank.com
+coverage: stub
+audit_note: "Passive HTTP probe failed (fetch failed); manual/browser audit needed"
 domains:
   - domain: airstarbank.com
     role: primary

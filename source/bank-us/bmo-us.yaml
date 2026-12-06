@@ -3,6 +3,8 @@ name: BMO Bank (US)
 category: bank-us
 region: US
 website: https://www.bmo.com/en-us/main/personal/
+coverage: stub
+audit_note: Passive probe timed out on bmoharris.com; manual/browser audit needed
 domains:
   - domain: bmoharris.com
     role: primary

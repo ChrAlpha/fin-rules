@@ -3,10 +3,19 @@ name: tastytrade
 category: broker-us
 region: US
 website: https://tastytrade.com
+coverage: verified
+audited_at: "2026-12-06"
+audit_note: "Audited via passive CSP/HTML/auth redirect probe; all services hosted under primary and legacy apexes"
 domains:
   - domain: tastytrade.com
     role: primary
     note: Primary tastytrade brokerage domain
+    provenance:
+      method: official-docs
+      ref: https://tastytrade.com
   - domain: tastyworks.com
     role: legacy
     note: Legacy tastyworks brokerage and API domain
+    provenance:
+      method: manual
+      ref: Passive probe and legacy tastyworks rebrand domain

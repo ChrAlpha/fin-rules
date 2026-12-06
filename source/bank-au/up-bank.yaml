@@ -3,6 +3,7 @@ name: Up Bank
 category: bank-au
 region: AU
 website: https://up.com.au
+coverage: stub
 domains:
   - domain: up.com.au
     role: primary

@@ -3,6 +3,8 @@ name: Nium
 category: fintech-global
 region: GLOBAL
 website: https://www.nium.com
+coverage: stub
+audit_note: "Passive probe blocked by Cloudflare WAF (403) on instarem.com and no CSP on nium.com; manual/browser audit needed"
 domains:
   - domain: nium.com
     role: primary

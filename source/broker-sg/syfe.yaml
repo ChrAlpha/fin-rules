@@ -3,6 +3,7 @@ name: Syfe
 category: broker-sg
 region: SG
 website: https://www.syfe.com
+coverage: stub
 domains:
   - domain: syfe.com
     role: primary

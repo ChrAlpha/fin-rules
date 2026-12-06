@@ -3,6 +3,7 @@ name: Buy Now, Pay Later (BNPL)
 category: payment-infra-global
 region: GLOBAL
 website: https://www.klarna.com
+coverage: partial
 domains:
   - domain: klarna.com
     role: primary

@@ -3,6 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { buildDataset } from '../src/build.js';
+import { renderIndexHtml, type DatasetIndex } from '../src/pages.js';
 import {
   checkDiffGuardrail,
   parseClassicalList,
@@ -66,6 +67,7 @@ describe('validateDataset', () => {
         name: 'Test Bank',
         category: 'bank-us',
         region: 'US',
+        coverage: 'stub',
         filePath: '/repo/source/bank-us/testbank.yaml',
         domains: [
           { domain: 'd111.cloudfront.net', type: 'suffix' },
@@ -80,6 +82,7 @@ describe('validateDataset', () => {
         name: 'HK Bank',
         category: 'bank-hk',
         region: 'HK',
+        coverage: 'stub',
         filePath: '/repo/source/bank-hk/hkbank.yaml',
         domains: [{ domain: 'shared.example.com', type: 'suffix' }],
       },
@@ -100,6 +103,7 @@ describe('validateDataset', () => {
       name: 'Allowed Bank',
       category: 'bank-us',
       region: 'US',
+      coverage: 'stub',
       filePath: '/repo/source/bank-us/allowed.yaml',
       domains: [
         { domain: 'pay.google.com', type: 'exact' },
@@ -113,6 +117,7 @@ describe('validateDataset', () => {
       name: 'Rejected Bank',
       category: 'bank-us',
       region: 'US',
+      coverage: 'stub',
       filePath: '/repo/source/bank-us/rejected.yaml',
       domains: [
         { domain: 'pay.google.com', type: 'suffix' },
@@ -131,6 +136,7 @@ describe('validateDataset', () => {
       name: 'PSL Test',
       category: 'bank-us',
       region: 'US',
+      coverage: 'stub',
       filePath: '/repo/source/bank-us/psltest.yaml',
       domains: [
         { domain: 'co.uk', type: 'suffix' },
@@ -149,6 +155,7 @@ describe('validateDataset', () => {
       name: 'Meta Test',
       category: 'bank-us',
       region: 'US',
+      coverage: 'partial',
       filePath: '/repo/source/bank-us/metatest.yaml',
       domains: [
         {
@@ -173,6 +180,78 @@ describe('validateDataset', () => {
     expect(codes).toContain('INVALID_DOMAIN_ROLE');
     expect(codes).toContain('INVALID_CONFIDENCE_LEVEL');
     expect(codes).toContain('INVALID_VERIFIED_AT');
+  });
+
+  it('validates entity coverage, audited_at, verified metadata requirements, and bundle min_coverage', () => {
+    const validVerified: EntitySource = {
+      id: 'verifiedbank',
+      name: 'Verified Bank',
+      category: 'bank-us',
+      region: 'US',
+      coverage: 'verified',
+      audited_at: '2026-04-01',
+      audit_note: 'CSP and login redirect audited',
+      filePath: '/repo/source/bank-us/verifiedbank.yaml',
+      domains: [
+        {
+          domain: 'verifiedbank.com',
+          type: 'suffix',
+          role: 'primary',
+          provenance: { method: 'official-docs', ref: 'https://verifiedbank.com' },
+        },
+      ],
+    };
+    expect(validateDataset([validVerified], baseBundles, baseDenylist)).toEqual([]);
+
+    const invalidEntities: EntitySource[] = [
+      {
+        id: 'missingcov',
+        name: 'Missing Coverage',
+        category: 'bank-us',
+        region: 'US',
+        filePath: '/repo/source/bank-us/missingcov.yaml',
+        domains: [{ domain: 'missingcov.com', type: 'suffix' }],
+      },
+      {
+        id: 'badcov',
+        name: 'Bad Coverage',
+        category: 'bank-us',
+        region: 'US',
+        coverage: 'gold' as never,
+        audited_at: '2026/04/01',
+        filePath: '/repo/source/bank-us/badcov.yaml',
+        domains: [{ domain: 'badcov.com', type: 'suffix' }],
+      },
+      {
+        id: 'incompleteverified',
+        name: 'Incomplete Verified',
+        category: 'bank-us',
+        region: 'US',
+        coverage: 'verified',
+        filePath: '/repo/source/bank-us/incompleteverified.yaml',
+        domains: [{ domain: 'incompleteverified.com', type: 'suffix' }],
+      },
+    ];
+
+    const badBundles: BundlesConfig = {
+      exclusive_groups: [],
+      bundles: {
+        'bank-us': {
+          description: 'US banks',
+          include_categories: ['bank-us'],
+          min_coverage: 'platinum' as never,
+        },
+      },
+    };
+
+    const issues = validateDataset(invalidEntities, badBundles, baseDenylist);
+    const codes = issues.map((i) => i.code);
+    expect(codes).toContain('MISSING_COVERAGE');
+    expect(codes).toContain('INVALID_COVERAGE');
+    expect(codes).toContain('INVALID_AUDITED_AT');
+    expect(codes).toContain('VERIFIED_MISSING_AUDITED_AT');
+    expect(codes).toContain('VERIFIED_DOMAIN_MISSING_METADATA');
+    expect(codes).toContain('INVALID_BUNDLE_MIN_COVERAGE');
   });
 
   it('validates the repository dataset with zero issues', () => {
@@ -215,6 +294,157 @@ describe('buildDataset', () => {
       expect(fs.existsSync(path.join(tmpDir, '.nojekyll'))).toBe(true);
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it('filters bundles by min_coverage, emits valid empty bundles, and exposes coverage metadata', () => {
+    const tmpWorkspace = fs.mkdtempSync(path.join(os.tmpdir(), 'fin-rules-cov-ws-'));
+    const tmpOut = path.join(tmpWorkspace, 'dist');
+    try {
+      fs.mkdirSync(path.join(tmpWorkspace, 'config'), { recursive: true });
+      fs.mkdirSync(path.join(tmpWorkspace, 'source', 'bank-us'), { recursive: true });
+      fs.mkdirSync(path.join(tmpWorkspace, 'source', 'bank-hk'), { recursive: true });
+
+      fs.writeFileSync(
+        path.join(tmpWorkspace, 'config', 'denylist.yaml'),
+        'domains: []\n',
+        'utf8',
+      );
+      fs.writeFileSync(
+        path.join(tmpWorkspace, 'config', 'bundles.yaml'),
+        `exclusive_groups: []
+bundles:
+  us-all:
+    description: All US banks
+    include_categories: [bank-us]
+  us-partial:
+    description: Partial+ US banks
+    min_coverage: partial
+    include_categories: [bank-us]
+  us-verified:
+    description: Verified US banks
+    min_coverage: verified
+    include_categories: [bank-us]
+  hk-verified:
+    description: Verified HK banks (empty)
+    min_coverage: verified
+    include_categories: [bank-hk]
+`,
+        'utf8',
+      );
+
+      fs.writeFileSync(
+        path.join(tmpWorkspace, 'source', 'bank-us', 'alpha.yaml'),
+        `id: alpha
+name: Alpha Bank
+category: bank-us
+region: US
+coverage: verified
+audited_at: "2026-04-01"
+audit_note: Audited CSP and login
+domains:
+  - domain: alphabank.com
+    type: suffix
+    role: primary
+    provenance:
+      method: official-docs
+      ref: https://alphabank.com
+`,
+        'utf8',
+      );
+      fs.writeFileSync(
+        path.join(tmpWorkspace, 'source', 'bank-us', 'beta.yaml'),
+        `id: beta
+name: Beta Bank
+category: bank-us
+region: US
+coverage: partial
+domains:
+  - domain: betabank.com
+    type: suffix
+`,
+        'utf8',
+      );
+      fs.writeFileSync(
+        path.join(tmpWorkspace, 'source', 'bank-us', 'gamma.yaml'),
+        `id: gamma
+name: Gamma Bank
+category: bank-us
+region: US
+coverage: stub
+domains:
+  - domain: gammabank.com
+    type: suffix
+`,
+        'utf8',
+      );
+      fs.writeFileSync(
+        path.join(tmpWorkspace, 'source', 'bank-hk', 'delta.yaml'),
+        `id: delta
+name: Delta HK Bank
+category: bank-hk
+region: HK
+coverage: stub
+domains:
+  - domain: deltahk.com
+    type: suffix
+`,
+        'utf8',
+      );
+
+      buildDataset(tmpWorkspace, tmpOut);
+
+      expect(fs.readFileSync(path.join(tmpOut, 'plain', 'bundles', 'us-all.txt'), 'utf8')).toBe(
+        'alphabank.com\nbetabank.com\ngammabank.com\n',
+      );
+      expect(fs.readFileSync(path.join(tmpOut, 'plain', 'bundles', 'us-partial.txt'), 'utf8')).toBe(
+        'alphabank.com\nbetabank.com\n',
+      );
+      expect(fs.readFileSync(path.join(tmpOut, 'plain', 'bundles', 'us-verified.txt'), 'utf8')).toBe(
+        'alphabank.com\n',
+      );
+
+      // Empty verified bundle emits valid empty files across all 5 formats
+      expect(fs.readFileSync(path.join(tmpOut, 'plain', 'bundles', 'hk-verified.txt'), 'utf8')).toBe('');
+      expect(
+        fs.readFileSync(path.join(tmpOut, 'formats', 'domainset', 'bundles', 'hk-verified.txt'), 'utf8'),
+      ).toBe('');
+      expect(
+        fs.readFileSync(path.join(tmpOut, 'formats', 'classical', 'bundles', 'hk-verified.list'), 'utf8'),
+      ).toBe('');
+      expect(
+        fs.readFileSync(path.join(tmpOut, 'formats', 'mihomo', 'bundles', 'hk-verified.yaml'), 'utf8'),
+      ).toBe('payload: []\n');
+      expect(
+        JSON.parse(
+          fs.readFileSync(path.join(tmpOut, 'formats', 'sing-box', 'bundles', 'hk-verified.json'), 'utf8'),
+        ),
+      ).toEqual({ version: 2, rules: [] });
+
+      const index = JSON.parse(
+        fs.readFileSync(path.join(tmpOut, 'metadata', 'index.json'), 'utf8'),
+      ) as DatasetIndex;
+      expect(index.coverage_summary).toEqual({ verified: 1, partial: 1, stub: 2 });
+
+      const alphaMeta = index.entities.find((e) => e.id === 'alpha');
+      expect(alphaMeta?.coverage).toBe('verified');
+      expect(alphaMeta?.audited_at).toBe('2026-04-01');
+      expect(alphaMeta?.audit_note).toBe('Audited CSP and login');
+
+      const usVerifiedBundle = index.bundles.find((b) => b.id === 'us-verified');
+      expect(usVerifiedBundle?.min_coverage).toBe('verified');
+      expect(usVerifiedBundle?.coverage_summary).toEqual({ verified: 1, partial: 0, stub: 0 });
+
+      const hkVerifiedBundle = index.bundles.find((b) => b.id === 'hk-verified');
+      expect(hkVerifiedBundle?.domain_count).toBe(0);
+      expect(hkVerifiedBundle?.coverage_summary).toEqual({ verified: 0, partial: 0, stub: 0 });
+
+      const html = renderIndexHtml(index);
+      expect(html).toContain('Coverage notice:');
+      expect(html).toContain('IP splitting');
+      expect(html).toContain('badge-verified');
+    } finally {
+      fs.rmSync(tmpWorkspace, { recursive: true, force: true });
     }
   });
 });

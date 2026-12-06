@@ -3,6 +3,7 @@ name: Commerzbank
 category: bank-eu
 region: EU
 website: https://www.commerzbank.de
+coverage: stub
 domains:
   - domain: commerzbank.de
     role: primary

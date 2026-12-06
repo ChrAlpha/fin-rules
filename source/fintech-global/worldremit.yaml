@@ -3,7 +3,13 @@ name: WorldRemit
 category: fintech-global
 region: GLOBAL
 website: https://www.worldremit.com
+coverage: verified
+audited_at: "2026-12-06"
+audit_note: "Audited via passive CSP/auth redirect probe on worldremit.com; all services hosted under primary apex"
 domains:
   - domain: worldremit.com
     role: primary
     note: Primary international money transfer platform
+    provenance:
+      method: official-docs
+      ref: https://www.worldremit.com

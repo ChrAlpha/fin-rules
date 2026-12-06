@@ -3,6 +3,7 @@ name: Royal Bank of Canada
 category: bank-ca
 region: CA
 website: https://www.rbcroyalbank.com
+coverage: stub
 domains:
   - domain: rbcroyalbank.com
     role: primary

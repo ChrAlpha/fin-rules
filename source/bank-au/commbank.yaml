@@ -3,6 +3,7 @@ name: Commonwealth Bank
 category: bank-au
 region: AU
 website: https://www.commbank.com.au
+coverage: stub
 domains:
   - domain: commbank.com.au
     role: primary

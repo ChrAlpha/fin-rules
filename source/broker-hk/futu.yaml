@@ -3,6 +3,7 @@ name: Futu Securities
 category: broker-hk
 region: HK
 website: https://www.futuhk.com
+coverage: partial
 domains:
   - domain: futunn.com
     role: primary

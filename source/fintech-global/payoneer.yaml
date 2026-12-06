@@ -3,10 +3,25 @@ name: Payoneer
 category: fintech-global
 region: GLOBAL
 website: https://www.payoneer.com
+coverage: verified
+audited_at: "2026-12-06"
+audit_note: "Audited via passive CSP/auth redirect probe on payoneer.com and myaccount.payoneer.com; added payoneer.com.cn"
 domains:
   - domain: payoneer.com
     role: primary
     note: Primary cross-border payments platform
+    provenance:
+      method: official-docs
+      ref: https://www.payoneer.com
   - domain: optile.net
     role: api
     note: Payoneer Checkout payment gateway (formerly optile)
+    provenance:
+      method: official-docs
+      ref: https://www.payoneer.com
+  - domain: payoneer.com.cn
+    role: primary
+    note: Payoneer China regional domain
+    provenance:
+      method: csp
+      ref: https://www.payoneer.com

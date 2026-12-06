@@ -3,6 +3,7 @@ name: OKX
 category: crypto-global
 region: GLOBAL
 website: https://www.okx.com
+coverage: stub
 domains:
   - domain: okx.com
     note: Primary exchange domain

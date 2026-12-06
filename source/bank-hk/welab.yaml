@@ -3,6 +3,8 @@ name: WeLab Bank
 category: bank-hk
 region: HK
 website: https://www.welab.bank
+coverage: stub
+audit_note: "Passive HTTP probe timed out; manual/browser audit needed"
 domains:
   - domain: welab.bank
     role: primary

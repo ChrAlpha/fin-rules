@@ -30,3 +30,15 @@ body:
       placeholder: https://developer.example.com/docs/domains
     validations:
       required: true
+
+  - type: textarea
+    id: cross_apex_evidence
+    attributes:
+      label: Cross-Apex Check Evidence (CSP / Login Redirect / Official Docs)
+      description: Optional evidence of auxiliary apex domains (auth, API, static CDN, 3DS, KYC) observed via Content-Security-Policy headers, login redirect chains, or official allowlist documentation. Required to promote an entity to `verified` coverage.
+      placeholder: |
+        - Login redirect: login.example.com -> auth.example-id.com
+        - CSP connect-src/script-src: api.example-assets.com
+        - Official docs: https://developer.example.com/docs/allowlist
+    validations:
+      required: false
