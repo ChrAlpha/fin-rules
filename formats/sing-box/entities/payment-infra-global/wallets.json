@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain": [
+        "apple-pay-gateway.apple.com",
+        "pay.google.com",
+        "payments.amazon.com"
+      ]
+    }
+  ]
+}

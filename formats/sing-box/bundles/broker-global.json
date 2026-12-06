@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain_suffix": [
+        "degiro.eu",
+        "degiro.nl",
+        "etoro.com",
+        "home.saxo",
+        "ig.com",
+        "saxobank.com",
+        "trading212.com"
+      ]
+    }
+  ]
+}

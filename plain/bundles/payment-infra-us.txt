@@ -1,0 +1,9 @@
+akoya.com
+dwolla.com
+envestnet.com
+finicity.com
+mx.com
+nacha.org
+plaid.com
+yodlee.com
+zellepay.com

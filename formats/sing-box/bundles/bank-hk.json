@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain_suffix": [
+        "airstarbank.com",
+        "antbank.hk",
+        "bochk.com",
+        "citibank.com.hk",
+        "dbs.com.hk",
+        "fusionbank.com",
+        "hangseng.com",
+        "hkbea.com",
+        "hsbc.com.hk",
+        "livibank.com",
+        "mox.com",
+        "moxbank.com",
+        "paob.com.hk",
+        "pingandb.com",
+        "welab.bank",
+        "za.group",
+        "zabank.com",
+        "zaticdn.com"
+      ]
+    }
+  ]
+}

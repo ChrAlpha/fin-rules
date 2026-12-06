@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain_suffix": [
+        "anz.com.au",
+        "commbank.com.au",
+        "nab.com.au",
+        "up.com.au",
+        "westpac.com.au"
+      ]
+    }
+  ]
+}

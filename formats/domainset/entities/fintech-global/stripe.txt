@@ -1,0 +1,10 @@
+.link.com
+.stripe.com
+.stripe.dev
+.stripe.global
+.stripe.network
+.stripe.partners
+.stripeassets.com
+.stripecdn.com
+.stripeextensions.com
+.stripeusercontent.com

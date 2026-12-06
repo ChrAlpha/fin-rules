@@ -1,0 +1,6 @@
+.affirm.com
+.afterpay.com
+.clearpay.co.uk
+.klarna.com
+.klarnacdn.net
+.sezzle.com

@@ -1,0 +1,8 @@
+payload:
+  - '+.braintreegateway.com'
+  - '+.braintreepayments.com'
+  - '+.paypal.com'
+  - '+.paypal.me'
+  - '+.paypalobjects.com'
+  - '+.venmo.com'
+  - '+.xoom.com'

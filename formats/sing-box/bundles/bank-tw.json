@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain_suffix": [
+        "cathaybk.com.tw",
+        "ctbcbank.com",
+        "esunbank.com.tw",
+        "linebank.com.tw",
+        "taishinbank.com.tw"
+      ]
+    }
+  ]
+}

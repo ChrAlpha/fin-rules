@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain_suffix": [
+        "discover.com",
+        "discoverbank.com",
+        "discovercard.com"
+      ]
+    }
+  ]
+}

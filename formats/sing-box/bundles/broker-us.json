@@ -1,0 +1,30 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain_suffix": [
+        "betterment.com",
+        "etrade.com",
+        "etradecdn.com",
+        "fidelity-usa.com",
+        "fidelity.com",
+        "firstrade.com",
+        "ibkr.com",
+        "ibllc.com",
+        "interactivebrokers.com",
+        "netbenefits.com",
+        "robinhood.com",
+        "robinhood.net",
+        "schwab.com",
+        "schwabcdn.com",
+        "tastytrade.com",
+        "tastyworks.com",
+        "thinkorswim.com",
+        "vanguard.com",
+        "wealthfront.com",
+        "webull.com",
+        "webullfintech.com"
+      ]
+    }
+  ]
+}

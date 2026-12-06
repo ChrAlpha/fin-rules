@@ -1,0 +1,2986 @@
+{
+  "generated_at": "2026-12-06T09:13:21.137Z",
+  "entity_count": 137,
+  "bundle_count": 32,
+  "coverage_summary": {
+    "verified": 13,
+    "partial": 24,
+    "stub": 100
+  },
+  "bundles": [
+    {
+      "id": "finance-us",
+      "description": "US banking, US brokerage, US & global fintech platforms, and US & global payment/KYC infrastructure.",
+      "include_categories": [
+        "payment-infra-global",
+        "payment-infra-us",
+        "fintech-us",
+        "fintech-global",
+        "bank-us",
+        "broker-us"
+      ],
+      "coverage_summary": {
+        "verified": 10,
+        "partial": 20,
+        "stub": 26
+      },
+      "domain_count": 175,
+      "files": {
+        "plain": "plain/bundles/finance-us.txt",
+        "domainset": "formats/domainset/bundles/finance-us.txt",
+        "classical": "formats/classical/bundles/finance-us.list",
+        "mihomo": "formats/mihomo/bundles/finance-us.yaml",
+        "sing_box": "formats/sing-box/bundles/finance-us.json"
+      }
+    },
+    {
+      "id": "finance-hk",
+      "description": "Hong Kong banking, Hong Kong brokerage, and global payment/KYC infrastructure.",
+      "include_categories": [
+        "payment-infra-global",
+        "bank-hk",
+        "broker-hk"
+      ],
+      "coverage_summary": {
+        "verified": 2,
+        "partial": 9,
+        "stub": 13
+      },
+      "domain_count": 74,
+      "files": {
+        "plain": "plain/bundles/finance-hk.txt",
+        "domainset": "formats/domainset/bundles/finance-hk.txt",
+        "classical": "formats/classical/bundles/finance-hk.list",
+        "mihomo": "formats/mihomo/bundles/finance-hk.yaml",
+        "sing_box": "formats/sing-box/bundles/finance-hk.json"
+      }
+    },
+    {
+      "id": "finance-sg",
+      "description": "Singapore banking, Singapore brokerage, and global payment/KYC infrastructure.",
+      "include_categories": [
+        "payment-infra-global",
+        "bank-sg",
+        "broker-sg"
+      ],
+      "coverage_summary": {
+        "verified": 1,
+        "partial": 6,
+        "stub": 12
+      },
+      "domain_count": 63,
+      "files": {
+        "plain": "plain/bundles/finance-sg.txt",
+        "domainset": "formats/domainset/bundles/finance-sg.txt",
+        "classical": "formats/classical/bundles/finance-sg.list",
+        "mihomo": "formats/mihomo/bundles/finance-sg.yaml",
+        "sing_box": "formats/sing-box/bundles/finance-sg.json"
+      }
+    },
+    {
+      "id": "finance-uk",
+      "description": "United Kingdom banking, European Open Banking, and global payment/KYC infrastructure.",
+      "include_categories": [
+        "payment-infra-global",
+        "payment-infra-eu",
+        "bank-uk"
+      ],
+      "coverage_summary": {
+        "verified": 0,
+        "partial": 7,
+        "stub": 9
+      },
+      "domain_count": 62,
+      "files": {
+        "plain": "plain/bundles/finance-uk.txt",
+        "domainset": "formats/domainset/bundles/finance-uk.txt",
+        "classical": "formats/classical/bundles/finance-uk.list",
+        "mihomo": "formats/mihomo/bundles/finance-uk.yaml",
+        "sing_box": "formats/sing-box/bundles/finance-uk.json"
+      }
+    },
+    {
+      "id": "finance-eu",
+      "description": "European Union banking, European Open Banking, and global payment/KYC infrastructure.",
+      "include_categories": [
+        "payment-infra-global",
+        "payment-infra-eu",
+        "bank-eu"
+      ],
+      "coverage_summary": {
+        "verified": 0,
+        "partial": 7,
+        "stub": 9
+      },
+      "domain_count": 66,
+      "files": {
+        "plain": "plain/bundles/finance-eu.txt",
+        "domainset": "formats/domainset/bundles/finance-eu.txt",
+        "classical": "formats/classical/bundles/finance-eu.list",
+        "mihomo": "formats/mihomo/bundles/finance-eu.yaml",
+        "sing_box": "formats/sing-box/bundles/finance-eu.json"
+      }
+    },
+    {
+      "id": "finance-fiat-all",
+      "description": "All fiat financial categories combined (explicitly excludes cryptocurrency platforms).",
+      "include_categories": [
+        "payment-infra-global",
+        "payment-infra-us",
+        "payment-infra-eu",
+        "fintech-global",
+        "fintech-us",
+        "bank-us",
+        "bank-hk",
+        "bank-sg",
+        "bank-uk",
+        "bank-eu",
+        "bank-jp",
+        "bank-au",
+        "bank-ca",
+        "bank-tw",
+        "broker-us",
+        "broker-hk",
+        "broker-sg",
+        "broker-global"
+      ],
+      "coverage_summary": {
+        "verified": 13,
+        "partial": 24,
+        "stub": 95
+      },
+      "domain_count": 284,
+      "files": {
+        "plain": "plain/bundles/finance-fiat-all.txt",
+        "domainset": "formats/domainset/bundles/finance-fiat-all.txt",
+        "classical": "formats/classical/bundles/finance-fiat-all.list",
+        "mihomo": "formats/mihomo/bundles/finance-fiat-all.yaml",
+        "sing_box": "formats/sing-box/bundles/finance-fiat-all.json"
+      }
+    },
+    {
+      "id": "finance-us-verified",
+      "description": "Verified-only US banking, US brokerage, US & global fintech platforms, and US & global payment/KYC infrastructure.",
+      "include_categories": [
+        "payment-infra-global",
+        "payment-infra-us",
+        "fintech-us",
+        "fintech-global",
+        "bank-us",
+        "broker-us"
+      ],
+      "coverage_summary": {
+        "verified": 10,
+        "partial": 0,
+        "stub": 0
+      },
+      "domain_count": 38,
+      "files": {
+        "plain": "plain/bundles/finance-us-verified.txt",
+        "domainset": "formats/domainset/bundles/finance-us-verified.txt",
+        "classical": "formats/classical/bundles/finance-us-verified.list",
+        "mihomo": "formats/mihomo/bundles/finance-us-verified.yaml",
+        "sing_box": "formats/sing-box/bundles/finance-us-verified.json"
+      },
+      "min_coverage": "verified"
+    },
+    {
+      "id": "finance-hk-verified",
+      "description": "Verified-only Hong Kong banking, Hong Kong brokerage, and global payment/KYC infrastructure.",
+      "include_categories": [
+        "payment-infra-global",
+        "bank-hk",
+        "broker-hk"
+      ],
+      "coverage_summary": {
+        "verified": 2,
+        "partial": 0,
+        "stub": 0
+      },
+      "domain_count": 5,
+      "files": {
+        "plain": "plain/bundles/finance-hk-verified.txt",
+        "domainset": "formats/domainset/bundles/finance-hk-verified.txt",
+        "classical": "formats/classical/bundles/finance-hk-verified.list",
+        "mihomo": "formats/mihomo/bundles/finance-hk-verified.yaml",
+        "sing_box": "formats/sing-box/bundles/finance-hk-verified.json"
+      },
+      "min_coverage": "verified"
+    },
+    {
+      "id": "finance-sg-verified",
+      "description": "Verified-only Singapore banking, Singapore brokerage, and global payment/KYC infrastructure.",
+      "include_categories": [
+        "payment-infra-global",
+        "bank-sg",
+        "broker-sg"
+      ],
+      "coverage_summary": {
+        "verified": 1,
+        "partial": 0,
+        "stub": 0
+      },
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/bundles/finance-sg-verified.txt",
+        "domainset": "formats/domainset/bundles/finance-sg-verified.txt",
+        "classical": "formats/classical/bundles/finance-sg-verified.list",
+        "mihomo": "formats/mihomo/bundles/finance-sg-verified.yaml",
+        "sing_box": "formats/sing-box/bundles/finance-sg-verified.json"
+      },
+      "min_coverage": "verified"
+    },
+    {
+      "id": "finance-uk-verified",
+      "description": "Verified-only United Kingdom banking, European Open Banking, and global payment/KYC infrastructure.",
+      "include_categories": [
+        "payment-infra-global",
+        "payment-infra-eu",
+        "bank-uk"
+      ],
+      "coverage_summary": {
+        "verified": 0,
+        "partial": 0,
+        "stub": 0
+      },
+      "domain_count": 0,
+      "files": {
+        "plain": "plain/bundles/finance-uk-verified.txt",
+        "domainset": "formats/domainset/bundles/finance-uk-verified.txt",
+        "classical": "formats/classical/bundles/finance-uk-verified.list",
+        "mihomo": "formats/mihomo/bundles/finance-uk-verified.yaml",
+        "sing_box": "formats/sing-box/bundles/finance-uk-verified.json"
+      },
+      "min_coverage": "verified"
+    },
+    {
+      "id": "finance-eu-verified",
+      "description": "Verified-only European Union banking, European Open Banking, and global payment/KYC infrastructure.",
+      "include_categories": [
+        "payment-infra-global",
+        "payment-infra-eu",
+        "bank-eu"
+      ],
+      "coverage_summary": {
+        "verified": 0,
+        "partial": 0,
+        "stub": 0
+      },
+      "domain_count": 0,
+      "files": {
+        "plain": "plain/bundles/finance-eu-verified.txt",
+        "domainset": "formats/domainset/bundles/finance-eu-verified.txt",
+        "classical": "formats/classical/bundles/finance-eu-verified.list",
+        "mihomo": "formats/mihomo/bundles/finance-eu-verified.yaml",
+        "sing_box": "formats/sing-box/bundles/finance-eu-verified.json"
+      },
+      "min_coverage": "verified"
+    },
+    {
+      "id": "finance-fiat-verified",
+      "description": "All verified fiat financial categories combined (explicitly excludes cryptocurrency platforms and non-verified entities).",
+      "include_categories": [
+        "payment-infra-global",
+        "payment-infra-us",
+        "payment-infra-eu",
+        "fintech-global",
+        "fintech-us",
+        "bank-us",
+        "bank-hk",
+        "bank-sg",
+        "bank-uk",
+        "bank-eu",
+        "bank-jp",
+        "bank-au",
+        "bank-ca",
+        "bank-tw",
+        "broker-us",
+        "broker-hk",
+        "broker-sg",
+        "broker-global"
+      ],
+      "coverage_summary": {
+        "verified": 13,
+        "partial": 0,
+        "stub": 0
+      },
+      "domain_count": 44,
+      "files": {
+        "plain": "plain/bundles/finance-fiat-verified.txt",
+        "domainset": "formats/domainset/bundles/finance-fiat-verified.txt",
+        "classical": "formats/classical/bundles/finance-fiat-verified.list",
+        "mihomo": "formats/mihomo/bundles/finance-fiat-verified.yaml",
+        "sing_box": "formats/sing-box/bundles/finance-fiat-verified.json"
+      },
+      "min_coverage": "verified"
+    },
+    {
+      "id": "payment-infra-global",
+      "description": "Global payment rails, identity verification (KYC), and 3-D Secure domains.",
+      "include_categories": [
+        "payment-infra-global"
+      ],
+      "coverage_summary": {
+        "verified": 0,
+        "partial": 6,
+        "stub": 0
+      },
+      "domain_count": 45,
+      "files": {
+        "plain": "plain/bundles/payment-infra-global.txt",
+        "domainset": "formats/domainset/bundles/payment-infra-global.txt",
+        "classical": "formats/classical/bundles/payment-infra-global.list",
+        "mihomo": "formats/mihomo/bundles/payment-infra-global.yaml",
+        "sing_box": "formats/sing-box/bundles/payment-infra-global.json"
+      }
+    },
+    {
+      "id": "payment-infra-us",
+      "description": "US-specific payment rails and account linking infrastructure.",
+      "include_categories": [
+        "payment-infra-us"
+      ],
+      "coverage_summary": {
+        "verified": 0,
+        "partial": 1,
+        "stub": 2
+      },
+      "domain_count": 9,
+      "files": {
+        "plain": "plain/bundles/payment-infra-us.txt",
+        "domainset": "formats/domainset/bundles/payment-infra-us.txt",
+        "classical": "formats/classical/bundles/payment-infra-us.list",
+        "mihomo": "formats/mihomo/bundles/payment-infra-us.yaml",
+        "sing_box": "formats/sing-box/bundles/payment-infra-us.json"
+      }
+    },
+    {
+      "id": "payment-infra-eu",
+      "description": "European and UK Open Banking infrastructure.",
+      "include_categories": [
+        "payment-infra-eu"
+      ],
+      "coverage_summary": {
+        "verified": 0,
+        "partial": 1,
+        "stub": 0
+      },
+      "domain_count": 7,
+      "files": {
+        "plain": "plain/bundles/payment-infra-eu.txt",
+        "domainset": "formats/domainset/bundles/payment-infra-eu.txt",
+        "classical": "formats/classical/bundles/payment-infra-eu.list",
+        "mihomo": "formats/mihomo/bundles/payment-infra-eu.yaml",
+        "sing_box": "formats/sing-box/bundles/payment-infra-eu.json"
+      }
+    },
+    {
+      "id": "fintech-global",
+      "description": "Global fintech platforms, payment processors, and cross-border transfer services.",
+      "include_categories": [
+        "fintech-global"
+      ],
+      "coverage_summary": {
+        "verified": 9,
+        "partial": 0,
+        "stub": 2
+      },
+      "domain_count": 41,
+      "files": {
+        "plain": "plain/bundles/fintech-global.txt",
+        "domainset": "formats/domainset/bundles/fintech-global.txt",
+        "classical": "formats/classical/bundles/fintech-global.list",
+        "mihomo": "formats/mihomo/bundles/fintech-global.yaml",
+        "sing_box": "formats/sing-box/bundles/fintech-global.json"
+      }
+    },
+    {
+      "id": "fintech-us",
+      "description": "US-focused fintech platforms and neobanks.",
+      "include_categories": [
+        "fintech-us"
+      ],
+      "coverage_summary": {
+        "verified": 0,
+        "partial": 0,
+        "stub": 6
+      },
+      "domain_count": 8,
+      "files": {
+        "plain": "plain/bundles/fintech-us.txt",
+        "domainset": "formats/domainset/bundles/fintech-us.txt",
+        "classical": "formats/classical/bundles/fintech-us.list",
+        "mihomo": "formats/mihomo/bundles/fintech-us.yaml",
+        "sing_box": "formats/sing-box/bundles/fintech-us.json"
+      }
+    },
+    {
+      "id": "bank-us",
+      "description": "Major United States retail and commercial banks and card issuers.",
+      "include_categories": [
+        "bank-us"
+      ],
+      "coverage_summary": {
+        "verified": 0,
+        "partial": 7,
+        "stub": 12
+      },
+      "domain_count": 51,
+      "files": {
+        "plain": "plain/bundles/bank-us.txt",
+        "domainset": "formats/domainset/bundles/bank-us.txt",
+        "classical": "formats/classical/bundles/bank-us.list",
+        "mihomo": "formats/mihomo/bundles/bank-us.yaml",
+        "sing_box": "formats/sing-box/bundles/bank-us.json"
+      }
+    },
+    {
+      "id": "bank-hk",
+      "description": "Hong Kong retail and digital banks.",
+      "include_categories": [
+        "bank-hk"
+      ],
+      "coverage_summary": {
+        "verified": 2,
+        "partial": 1,
+        "stub": 11
+      },
+      "domain_count": 18,
+      "files": {
+        "plain": "plain/bundles/bank-hk.txt",
+        "domainset": "formats/domainset/bundles/bank-hk.txt",
+        "classical": "formats/classical/bundles/bank-hk.list",
+        "mihomo": "formats/mihomo/bundles/bank-hk.yaml",
+        "sing_box": "formats/sing-box/bundles/bank-hk.json"
+      }
+    },
+    {
+      "id": "bank-sg",
+      "description": "Singapore retail and commercial banks.",
+      "include_categories": [
+        "bank-sg"
+      ],
+      "coverage_summary": {
+        "verified": 1,
+        "partial": 0,
+        "stub": 8
+      },
+      "domain_count": 12,
+      "files": {
+        "plain": "plain/bundles/bank-sg.txt",
+        "domainset": "formats/domainset/bundles/bank-sg.txt",
+        "classical": "formats/classical/bundles/bank-sg.list",
+        "mihomo": "formats/mihomo/bundles/bank-sg.yaml",
+        "sing_box": "formats/sing-box/bundles/bank-sg.json"
+      }
+    },
+    {
+      "id": "bank-uk",
+      "description": "United Kingdom retail, commercial, and digital banks.",
+      "include_categories": [
+        "bank-uk"
+      ],
+      "coverage_summary": {
+        "verified": 0,
+        "partial": 0,
+        "stub": 9
+      },
+      "domain_count": 10,
+      "files": {
+        "plain": "plain/bundles/bank-uk.txt",
+        "domainset": "formats/domainset/bundles/bank-uk.txt",
+        "classical": "formats/classical/bundles/bank-uk.list",
+        "mihomo": "formats/mihomo/bundles/bank-uk.yaml",
+        "sing_box": "formats/sing-box/bundles/bank-uk.json"
+      }
+    },
+    {
+      "id": "bank-eu",
+      "description": "European Union retail, commercial, and digital banks.",
+      "include_categories": [
+        "bank-eu"
+      ],
+      "coverage_summary": {
+        "verified": 0,
+        "partial": 0,
+        "stub": 9
+      },
+      "domain_count": 14,
+      "files": {
+        "plain": "plain/bundles/bank-eu.txt",
+        "domainset": "formats/domainset/bundles/bank-eu.txt",
+        "classical": "formats/classical/bundles/bank-eu.list",
+        "mihomo": "formats/mihomo/bundles/bank-eu.yaml",
+        "sing_box": "formats/sing-box/bundles/bank-eu.json"
+      }
+    },
+    {
+      "id": "bank-jp",
+      "description": "Japanese retail, commercial, and digital banks.",
+      "include_categories": [
+        "bank-jp"
+      ],
+      "coverage_summary": {
+        "verified": 0,
+        "partial": 0,
+        "stub": 5
+      },
+      "domain_count": 6,
+      "files": {
+        "plain": "plain/bundles/bank-jp.txt",
+        "domainset": "formats/domainset/bundles/bank-jp.txt",
+        "classical": "formats/classical/bundles/bank-jp.list",
+        "mihomo": "formats/mihomo/bundles/bank-jp.yaml",
+        "sing_box": "formats/sing-box/bundles/bank-jp.json"
+      }
+    },
+    {
+      "id": "bank-au",
+      "description": "Australian retail, commercial, and digital banks.",
+      "include_categories": [
+        "bank-au"
+      ],
+      "coverage_summary": {
+        "verified": 0,
+        "partial": 0,
+        "stub": 5
+      },
+      "domain_count": 5,
+      "files": {
+        "plain": "plain/bundles/bank-au.txt",
+        "domainset": "formats/domainset/bundles/bank-au.txt",
+        "classical": "formats/classical/bundles/bank-au.list",
+        "mihomo": "formats/mihomo/bundles/bank-au.yaml",
+        "sing_box": "formats/sing-box/bundles/bank-au.json"
+      }
+    },
+    {
+      "id": "bank-ca",
+      "description": "Canadian retail, commercial, and digital banks.",
+      "include_categories": [
+        "bank-ca"
+      ],
+      "coverage_summary": {
+        "verified": 0,
+        "partial": 0,
+        "stub": 6
+      },
+      "domain_count": 8,
+      "files": {
+        "plain": "plain/bundles/bank-ca.txt",
+        "domainset": "formats/domainset/bundles/bank-ca.txt",
+        "classical": "formats/classical/bundles/bank-ca.list",
+        "mihomo": "formats/mihomo/bundles/bank-ca.yaml",
+        "sing_box": "formats/sing-box/bundles/bank-ca.json"
+      }
+    },
+    {
+      "id": "bank-tw",
+      "description": "Taiwanese retail, commercial, and digital banks.",
+      "include_categories": [
+        "bank-tw"
+      ],
+      "coverage_summary": {
+        "verified": 0,
+        "partial": 0,
+        "stub": 5
+      },
+      "domain_count": 5,
+      "files": {
+        "plain": "plain/bundles/bank-tw.txt",
+        "domainset": "formats/domainset/bundles/bank-tw.txt",
+        "classical": "formats/classical/bundles/bank-tw.list",
+        "mihomo": "formats/mihomo/bundles/bank-tw.yaml",
+        "sing_box": "formats/sing-box/bundles/bank-tw.json"
+      }
+    },
+    {
+      "id": "broker-us",
+      "description": "United States brokerage and wealth management platforms.",
+      "include_categories": [
+        "broker-us"
+      ],
+      "coverage_summary": {
+        "verified": 1,
+        "partial": 6,
+        "stub": 4
+      },
+      "domain_count": 21,
+      "files": {
+        "plain": "plain/bundles/broker-us.txt",
+        "domainset": "formats/domainset/bundles/broker-us.txt",
+        "classical": "formats/classical/bundles/broker-us.list",
+        "mihomo": "formats/mihomo/bundles/broker-us.yaml",
+        "sing_box": "formats/sing-box/bundles/broker-us.json"
+      }
+    },
+    {
+      "id": "broker-hk",
+      "description": "Hong Kong brokerage and securities platforms.",
+      "include_categories": [
+        "broker-hk"
+      ],
+      "coverage_summary": {
+        "verified": 0,
+        "partial": 2,
+        "stub": 2
+      },
+      "domain_count": 11,
+      "files": {
+        "plain": "plain/bundles/broker-hk.txt",
+        "domainset": "formats/domainset/bundles/broker-hk.txt",
+        "classical": "formats/classical/bundles/broker-hk.list",
+        "mihomo": "formats/mihomo/bundles/broker-hk.yaml",
+        "sing_box": "formats/sing-box/bundles/broker-hk.json"
+      }
+    },
+    {
+      "id": "broker-sg",
+      "description": "Singapore brokerage and securities platforms.",
+      "include_categories": [
+        "broker-sg"
+      ],
+      "coverage_summary": {
+        "verified": 0,
+        "partial": 0,
+        "stub": 4
+      },
+      "domain_count": 6,
+      "files": {
+        "plain": "plain/bundles/broker-sg.txt",
+        "domainset": "formats/domainset/bundles/broker-sg.txt",
+        "classical": "formats/classical/bundles/broker-sg.list",
+        "mihomo": "formats/mihomo/bundles/broker-sg.yaml",
+        "sing_box": "formats/sing-box/bundles/broker-sg.json"
+      }
+    },
+    {
+      "id": "broker-global",
+      "description": "Global multi-jurisdiction brokerage platforms.",
+      "include_categories": [
+        "broker-global"
+      ],
+      "coverage_summary": {
+        "verified": 0,
+        "partial": 0,
+        "stub": 5
+      },
+      "domain_count": 7,
+      "files": {
+        "plain": "plain/bundles/broker-global.txt",
+        "domainset": "formats/domainset/bundles/broker-global.txt",
+        "classical": "formats/classical/bundles/broker-global.list",
+        "mihomo": "formats/mihomo/bundles/broker-global.yaml",
+        "sing_box": "formats/sing-box/bundles/broker-global.json"
+      }
+    },
+    {
+      "id": "crypto-global",
+      "description": "International cryptocurrency exchanges (non-US primary jurisdiction).",
+      "include_categories": [
+        "crypto-global"
+      ],
+      "coverage_summary": {
+        "verified": 0,
+        "partial": 0,
+        "stub": 3
+      },
+      "domain_count": 7,
+      "files": {
+        "plain": "plain/bundles/crypto-global.txt",
+        "domainset": "formats/domainset/bundles/crypto-global.txt",
+        "classical": "formats/classical/bundles/crypto-global.list",
+        "mihomo": "formats/mihomo/bundles/crypto-global.yaml",
+        "sing_box": "formats/sing-box/bundles/crypto-global.json"
+      }
+    },
+    {
+      "id": "crypto-us",
+      "description": "US-regulated cryptocurrency exchanges.",
+      "include_categories": [
+        "crypto-us"
+      ],
+      "coverage_summary": {
+        "verified": 0,
+        "partial": 0,
+        "stub": 2
+      },
+      "domain_count": 3,
+      "files": {
+        "plain": "plain/bundles/crypto-us.txt",
+        "domainset": "formats/domainset/bundles/crypto-us.txt",
+        "classical": "formats/classical/bundles/crypto-us.list",
+        "mihomo": "formats/mihomo/bundles/crypto-us.yaml",
+        "sing_box": "formats/sing-box/bundles/crypto-us.json"
+      }
+    }
+  ],
+  "entities": [
+    {
+      "id": "anz",
+      "name": "ANZ Bank",
+      "category": "bank-au",
+      "region": "AU",
+      "website": "https://www.anz.com.au",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-au/anz.txt",
+        "domainset": "formats/domainset/entities/bank-au/anz.txt",
+        "classical": "formats/classical/entities/bank-au/anz.list",
+        "mihomo": "formats/mihomo/entities/bank-au/anz.yaml",
+        "sing_box": "formats/sing-box/entities/bank-au/anz.json"
+      }
+    },
+    {
+      "id": "commbank",
+      "name": "Commonwealth Bank",
+      "category": "bank-au",
+      "region": "AU",
+      "website": "https://www.commbank.com.au",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-au/commbank.txt",
+        "domainset": "formats/domainset/entities/bank-au/commbank.txt",
+        "classical": "formats/classical/entities/bank-au/commbank.list",
+        "mihomo": "formats/mihomo/entities/bank-au/commbank.yaml",
+        "sing_box": "formats/sing-box/entities/bank-au/commbank.json"
+      }
+    },
+    {
+      "id": "nab",
+      "name": "National Australia Bank",
+      "category": "bank-au",
+      "region": "AU",
+      "website": "https://www.nab.com.au",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-au/nab.txt",
+        "domainset": "formats/domainset/entities/bank-au/nab.txt",
+        "classical": "formats/classical/entities/bank-au/nab.list",
+        "mihomo": "formats/mihomo/entities/bank-au/nab.yaml",
+        "sing_box": "formats/sing-box/entities/bank-au/nab.json"
+      }
+    },
+    {
+      "id": "up-bank",
+      "name": "Up Bank",
+      "category": "bank-au",
+      "region": "AU",
+      "website": "https://up.com.au",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-au/up-bank.txt",
+        "domainset": "formats/domainset/entities/bank-au/up-bank.txt",
+        "classical": "formats/classical/entities/bank-au/up-bank.list",
+        "mihomo": "formats/mihomo/entities/bank-au/up-bank.yaml",
+        "sing_box": "formats/sing-box/entities/bank-au/up-bank.json"
+      }
+    },
+    {
+      "id": "westpac",
+      "name": "Westpac",
+      "category": "bank-au",
+      "region": "AU",
+      "website": "https://www.westpac.com.au",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-au/westpac.txt",
+        "domainset": "formats/domainset/entities/bank-au/westpac.txt",
+        "classical": "formats/classical/entities/bank-au/westpac.list",
+        "mihomo": "formats/mihomo/entities/bank-au/westpac.yaml",
+        "sing_box": "formats/sing-box/entities/bank-au/westpac.json"
+      }
+    },
+    {
+      "id": "bmo-ca",
+      "name": "Bank of Montreal",
+      "category": "bank-ca",
+      "region": "CA",
+      "website": "https://www.bmo.com",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-ca/bmo-ca.txt",
+        "domainset": "formats/domainset/entities/bank-ca/bmo-ca.txt",
+        "classical": "formats/classical/entities/bank-ca/bmo-ca.list",
+        "mihomo": "formats/mihomo/entities/bank-ca/bmo-ca.yaml",
+        "sing_box": "formats/sing-box/entities/bank-ca/bmo-ca.json"
+      }
+    },
+    {
+      "id": "cibc",
+      "name": "CIBC",
+      "category": "bank-ca",
+      "region": "CA",
+      "website": "https://www.cibc.com",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-ca/cibc.txt",
+        "domainset": "formats/domainset/entities/bank-ca/cibc.txt",
+        "classical": "formats/classical/entities/bank-ca/cibc.list",
+        "mihomo": "formats/mihomo/entities/bank-ca/cibc.yaml",
+        "sing_box": "formats/sing-box/entities/bank-ca/cibc.json"
+      }
+    },
+    {
+      "id": "rbc",
+      "name": "Royal Bank of Canada",
+      "category": "bank-ca",
+      "region": "CA",
+      "website": "https://www.rbcroyalbank.com",
+      "coverage": "stub",
+      "domain_count": 2,
+      "files": {
+        "plain": "plain/entities/bank-ca/rbc.txt",
+        "domainset": "formats/domainset/entities/bank-ca/rbc.txt",
+        "classical": "formats/classical/entities/bank-ca/rbc.list",
+        "mihomo": "formats/mihomo/entities/bank-ca/rbc.yaml",
+        "sing_box": "formats/sing-box/entities/bank-ca/rbc.json"
+      }
+    },
+    {
+      "id": "scotiabank",
+      "name": "Scotiabank",
+      "category": "bank-ca",
+      "region": "CA",
+      "website": "https://www.scotiabank.com",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-ca/scotiabank.txt",
+        "domainset": "formats/domainset/entities/bank-ca/scotiabank.txt",
+        "classical": "formats/classical/entities/bank-ca/scotiabank.list",
+        "mihomo": "formats/mihomo/entities/bank-ca/scotiabank.yaml",
+        "sing_box": "formats/sing-box/entities/bank-ca/scotiabank.json"
+      }
+    },
+    {
+      "id": "td-ca",
+      "name": "TD Canada Trust",
+      "category": "bank-ca",
+      "region": "CA",
+      "website": "https://www.td.com",
+      "coverage": "stub",
+      "domain_count": 2,
+      "files": {
+        "plain": "plain/entities/bank-ca/td-ca.txt",
+        "domainset": "formats/domainset/entities/bank-ca/td-ca.txt",
+        "classical": "formats/classical/entities/bank-ca/td-ca.list",
+        "mihomo": "formats/mihomo/entities/bank-ca/td-ca.yaml",
+        "sing_box": "formats/sing-box/entities/bank-ca/td-ca.json"
+      }
+    },
+    {
+      "id": "wealthsimple",
+      "name": "Wealthsimple",
+      "category": "bank-ca",
+      "region": "CA",
+      "website": "https://www.wealthsimple.com",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-ca/wealthsimple.txt",
+        "domainset": "formats/domainset/entities/bank-ca/wealthsimple.txt",
+        "classical": "formats/classical/entities/bank-ca/wealthsimple.list",
+        "mihomo": "formats/mihomo/entities/bank-ca/wealthsimple.yaml",
+        "sing_box": "formats/sing-box/entities/bank-ca/wealthsimple.json"
+      }
+    },
+    {
+      "id": "abnamro",
+      "name": "ABN AMRO",
+      "category": "bank-eu",
+      "region": "EU",
+      "website": "https://www.abnamro.nl",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-eu/abnamro.txt",
+        "domainset": "formats/domainset/entities/bank-eu/abnamro.txt",
+        "classical": "formats/classical/entities/bank-eu/abnamro.list",
+        "mihomo": "formats/mihomo/entities/bank-eu/abnamro.yaml",
+        "sing_box": "formats/sing-box/entities/bank-eu/abnamro.json"
+      }
+    },
+    {
+      "id": "bbva",
+      "name": "BBVA",
+      "category": "bank-eu",
+      "region": "EU",
+      "website": "https://www.bbva.es",
+      "coverage": "stub",
+      "domain_count": 2,
+      "files": {
+        "plain": "plain/entities/bank-eu/bbva.txt",
+        "domainset": "formats/domainset/entities/bank-eu/bbva.txt",
+        "classical": "formats/classical/entities/bank-eu/bbva.list",
+        "mihomo": "formats/mihomo/entities/bank-eu/bbva.yaml",
+        "sing_box": "formats/sing-box/entities/bank-eu/bbva.json"
+      }
+    },
+    {
+      "id": "bnpparibas",
+      "name": "BNP Paribas",
+      "category": "bank-eu",
+      "region": "EU",
+      "website": "https://group.bnpparibas",
+      "coverage": "stub",
+      "domain_count": 2,
+      "files": {
+        "plain": "plain/entities/bank-eu/bnpparibas.txt",
+        "domainset": "formats/domainset/entities/bank-eu/bnpparibas.txt",
+        "classical": "formats/classical/entities/bank-eu/bnpparibas.list",
+        "mihomo": "formats/mihomo/entities/bank-eu/bnpparibas.yaml",
+        "sing_box": "formats/sing-box/entities/bank-eu/bnpparibas.json"
+      }
+    },
+    {
+      "id": "bunq",
+      "name": "bunq",
+      "category": "bank-eu",
+      "region": "EU",
+      "website": "https://www.bunq.com",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-eu/bunq.txt",
+        "domainset": "formats/domainset/entities/bank-eu/bunq.txt",
+        "classical": "formats/classical/entities/bank-eu/bunq.list",
+        "mihomo": "formats/mihomo/entities/bank-eu/bunq.yaml",
+        "sing_box": "formats/sing-box/entities/bank-eu/bunq.json"
+      }
+    },
+    {
+      "id": "commerzbank",
+      "name": "Commerzbank",
+      "category": "bank-eu",
+      "region": "EU",
+      "website": "https://www.commerzbank.de",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-eu/commerzbank.txt",
+        "domainset": "formats/domainset/entities/bank-eu/commerzbank.txt",
+        "classical": "formats/classical/entities/bank-eu/commerzbank.list",
+        "mihomo": "formats/mihomo/entities/bank-eu/commerzbank.yaml",
+        "sing_box": "formats/sing-box/entities/bank-eu/commerzbank.json"
+      }
+    },
+    {
+      "id": "deutsche-bank",
+      "name": "Deutsche Bank",
+      "category": "bank-eu",
+      "region": "EU",
+      "website": "https://www.db.com",
+      "coverage": "stub",
+      "domain_count": 2,
+      "files": {
+        "plain": "plain/entities/bank-eu/deutsche-bank.txt",
+        "domainset": "formats/domainset/entities/bank-eu/deutsche-bank.txt",
+        "classical": "formats/classical/entities/bank-eu/deutsche-bank.list",
+        "mihomo": "formats/mihomo/entities/bank-eu/deutsche-bank.yaml",
+        "sing_box": "formats/sing-box/entities/bank-eu/deutsche-bank.json"
+      }
+    },
+    {
+      "id": "dkb",
+      "name": "DKB",
+      "category": "bank-eu",
+      "region": "EU",
+      "website": "https://www.dkb.de",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-eu/dkb.txt",
+        "domainset": "formats/domainset/entities/bank-eu/dkb.txt",
+        "classical": "formats/classical/entities/bank-eu/dkb.list",
+        "mihomo": "formats/mihomo/entities/bank-eu/dkb.yaml",
+        "sing_box": "formats/sing-box/entities/bank-eu/dkb.json"
+      }
+    },
+    {
+      "id": "ing",
+      "name": "ING",
+      "category": "bank-eu",
+      "region": "EU",
+      "website": "https://www.ing.com",
+      "coverage": "stub",
+      "domain_count": 3,
+      "files": {
+        "plain": "plain/entities/bank-eu/ing.txt",
+        "domainset": "formats/domainset/entities/bank-eu/ing.txt",
+        "classical": "formats/classical/entities/bank-eu/ing.list",
+        "mihomo": "formats/mihomo/entities/bank-eu/ing.yaml",
+        "sing_box": "formats/sing-box/entities/bank-eu/ing.json"
+      }
+    },
+    {
+      "id": "n26",
+      "name": "N26",
+      "category": "bank-eu",
+      "region": "EU",
+      "website": "https://n26.com",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-eu/n26.txt",
+        "domainset": "formats/domainset/entities/bank-eu/n26.txt",
+        "classical": "formats/classical/entities/bank-eu/n26.list",
+        "mihomo": "formats/mihomo/entities/bank-eu/n26.yaml",
+        "sing_box": "formats/sing-box/entities/bank-eu/n26.json"
+      }
+    },
+    {
+      "id": "airstar",
+      "name": "Airstar Bank",
+      "category": "bank-hk",
+      "region": "HK",
+      "website": "https://www.airstarbank.com",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-hk/airstar.txt",
+        "domainset": "formats/domainset/entities/bank-hk/airstar.txt",
+        "classical": "formats/classical/entities/bank-hk/airstar.list",
+        "mihomo": "formats/mihomo/entities/bank-hk/airstar.yaml",
+        "sing_box": "formats/sing-box/entities/bank-hk/airstar.json"
+      },
+      "audit_note": "Passive HTTP probe failed (fetch failed); manual/browser audit needed"
+    },
+    {
+      "id": "antbank",
+      "name": "Ant Bank (Hong Kong)",
+      "category": "bank-hk",
+      "region": "HK",
+      "website": "https://www.antbank.hk",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-hk/antbank.txt",
+        "domainset": "formats/domainset/entities/bank-hk/antbank.txt",
+        "classical": "formats/classical/entities/bank-hk/antbank.list",
+        "mihomo": "formats/mihomo/entities/bank-hk/antbank.yaml",
+        "sing_box": "formats/sing-box/entities/bank-hk/antbank.json"
+      },
+      "audit_note": "Passive HTTP probe failed (fetch failed); manual/browser audit needed"
+    },
+    {
+      "id": "bea",
+      "name": "Bank of East Asia",
+      "category": "bank-hk",
+      "region": "HK",
+      "website": "https://www.hkbea.com",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-hk/bea.txt",
+        "domainset": "formats/domainset/entities/bank-hk/bea.txt",
+        "classical": "formats/classical/entities/bank-hk/bea.list",
+        "mihomo": "formats/mihomo/entities/bank-hk/bea.yaml",
+        "sing_box": "formats/sing-box/entities/bank-hk/bea.json"
+      },
+      "audit_note": "Passive HTTP probe failed (fetch failed); manual/browser audit needed"
+    },
+    {
+      "id": "bochk",
+      "name": "Bank of China (Hong Kong)",
+      "category": "bank-hk",
+      "region": "HK",
+      "website": "https://www.bochk.com",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-hk/bochk.txt",
+        "domainset": "formats/domainset/entities/bank-hk/bochk.txt",
+        "classical": "formats/classical/entities/bank-hk/bochk.list",
+        "mihomo": "formats/mihomo/entities/bank-hk/bochk.yaml",
+        "sing_box": "formats/sing-box/entities/bank-hk/bochk.json"
+      },
+      "audit_note": "Passive HTTP probe failed (fetch failed); manual/browser audit needed"
+    },
+    {
+      "id": "citibank-hk",
+      "name": "Citibank Hong Kong",
+      "category": "bank-hk",
+      "region": "HK",
+      "website": "https://www.citibank.com.hk",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-hk/citibank-hk.txt",
+        "domainset": "formats/domainset/entities/bank-hk/citibank-hk.txt",
+        "classical": "formats/classical/entities/bank-hk/citibank-hk.list",
+        "mihomo": "formats/mihomo/entities/bank-hk/citibank-hk.yaml",
+        "sing_box": "formats/sing-box/entities/bank-hk/citibank-hk.json"
+      },
+      "audit_note": "Passive HTTP probe timed out; manual/browser audit needed"
+    },
+    {
+      "id": "dbs-hk",
+      "name": "DBS Bank Hong Kong",
+      "category": "bank-hk",
+      "region": "HK",
+      "website": "https://www.dbs.com.hk",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-hk/dbs-hk.txt",
+        "domainset": "formats/domainset/entities/bank-hk/dbs-hk.txt",
+        "classical": "formats/classical/entities/bank-hk/dbs-hk.list",
+        "mihomo": "formats/mihomo/entities/bank-hk/dbs-hk.yaml",
+        "sing_box": "formats/sing-box/entities/bank-hk/dbs-hk.json"
+      },
+      "audit_note": "Passive HTTP probe timed out; manual/browser audit needed"
+    },
+    {
+      "id": "fusionbank",
+      "name": "Fusion Bank",
+      "category": "bank-hk",
+      "region": "HK",
+      "website": "https://www.fusionbank.com",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-hk/fusionbank.txt",
+        "domainset": "formats/domainset/entities/bank-hk/fusionbank.txt",
+        "classical": "formats/classical/entities/bank-hk/fusionbank.list",
+        "mihomo": "formats/mihomo/entities/bank-hk/fusionbank.yaml",
+        "sing_box": "formats/sing-box/entities/bank-hk/fusionbank.json"
+      },
+      "audit_note": "Passive HTTP probe timed out; manual/browser audit needed"
+    },
+    {
+      "id": "hangseng",
+      "name": "Hang Seng Bank",
+      "category": "bank-hk",
+      "region": "HK",
+      "website": "https://www.hangseng.com",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-hk/hangseng.txt",
+        "domainset": "formats/domainset/entities/bank-hk/hangseng.txt",
+        "classical": "formats/classical/entities/bank-hk/hangseng.list",
+        "mihomo": "formats/mihomo/entities/bank-hk/hangseng.yaml",
+        "sing_box": "formats/sing-box/entities/bank-hk/hangseng.json"
+      },
+      "audit_note": "Passive HTTP probe timed out; manual/browser audit needed"
+    },
+    {
+      "id": "hsbc-hk",
+      "name": "HSBC Hong Kong",
+      "category": "bank-hk",
+      "region": "HK",
+      "website": "https://www.hsbc.com.hk",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-hk/hsbc-hk.txt",
+        "domainset": "formats/domainset/entities/bank-hk/hsbc-hk.txt",
+        "classical": "formats/classical/entities/bank-hk/hsbc-hk.list",
+        "mihomo": "formats/mihomo/entities/bank-hk/hsbc-hk.yaml",
+        "sing_box": "formats/sing-box/entities/bank-hk/hsbc-hk.json"
+      },
+      "audit_note": "Passive HTTP probe timed out; manual/browser audit needed"
+    },
+    {
+      "id": "livi",
+      "name": "livi bank",
+      "category": "bank-hk",
+      "region": "HK",
+      "website": "https://www.livibank.com",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-hk/livi.txt",
+        "domainset": "formats/domainset/entities/bank-hk/livi.txt",
+        "classical": "formats/classical/entities/bank-hk/livi.list",
+        "mihomo": "formats/mihomo/entities/bank-hk/livi.yaml",
+        "sing_box": "formats/sing-box/entities/bank-hk/livi.json"
+      },
+      "audit_note": "Passive HTTP probe timed out; manual/browser audit needed"
+    },
+    {
+      "id": "mox",
+      "name": "Mox Bank",
+      "category": "bank-hk",
+      "region": "HK",
+      "website": "https://mox.com",
+      "coverage": "verified",
+      "domain_count": 2,
+      "files": {
+        "plain": "plain/entities/bank-hk/mox.txt",
+        "domainset": "formats/domainset/entities/bank-hk/mox.txt",
+        "classical": "formats/classical/entities/bank-hk/mox.list",
+        "mihomo": "formats/mihomo/entities/bank-hk/mox.yaml",
+        "sing_box": "formats/sing-box/entities/bank-hk/mox.json"
+      },
+      "audited_at": "2026-12-06",
+      "audit_note": "Audited via passive CSP/HTML/auth redirect/DNS probe; added moxbank.com from DMARC record"
+    },
+    {
+      "id": "paob",
+      "name": "PAObank",
+      "category": "bank-hk",
+      "region": "HK",
+      "website": "https://www.paob.com.hk",
+      "coverage": "partial",
+      "domain_count": 2,
+      "files": {
+        "plain": "plain/entities/bank-hk/paob.txt",
+        "domainset": "formats/domainset/entities/bank-hk/paob.txt",
+        "classical": "formats/classical/entities/bank-hk/paob.list",
+        "mihomo": "formats/mihomo/entities/bank-hk/paob.yaml",
+        "sing_box": "formats/sing-box/entities/bank-hk/paob.json"
+      },
+      "audit_note": "Passive probe blocked by WAF / timed out; auth-redirect discovered pingandb.com; manual/browser audit needed"
+    },
+    {
+      "id": "welab",
+      "name": "WeLab Bank",
+      "category": "bank-hk",
+      "region": "HK",
+      "website": "https://www.welab.bank",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-hk/welab.txt",
+        "domainset": "formats/domainset/entities/bank-hk/welab.txt",
+        "classical": "formats/classical/entities/bank-hk/welab.list",
+        "mihomo": "formats/mihomo/entities/bank-hk/welab.yaml",
+        "sing_box": "formats/sing-box/entities/bank-hk/welab.json"
+      },
+      "audit_note": "Passive HTTP probe timed out; manual/browser audit needed"
+    },
+    {
+      "id": "za-bank",
+      "name": "ZA Bank",
+      "category": "bank-hk",
+      "region": "HK",
+      "website": "https://bank.za.group",
+      "coverage": "verified",
+      "domain_count": 3,
+      "files": {
+        "plain": "plain/entities/bank-hk/za-bank.txt",
+        "domainset": "formats/domainset/entities/bank-hk/za-bank.txt",
+        "classical": "formats/classical/entities/bank-hk/za-bank.list",
+        "mihomo": "formats/mihomo/entities/bank-hk/za-bank.yaml",
+        "sing_box": "formats/sing-box/entities/bank-hk/za-bank.json"
+      },
+      "audited_at": "2026-12-06",
+      "audit_note": "Audited via passive CSP/HTML/auth redirect probe on za.group (zabank.com timed out); added zaticdn.com"
+    },
+    {
+      "id": "mizuho",
+      "name": "Mizuho Bank",
+      "category": "bank-jp",
+      "region": "JP",
+      "website": "https://www.mizuhobank.co.jp",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-jp/mizuho.txt",
+        "domainset": "formats/domainset/entities/bank-jp/mizuho.txt",
+        "classical": "formats/classical/entities/bank-jp/mizuho.list",
+        "mihomo": "formats/mihomo/entities/bank-jp/mizuho.yaml",
+        "sing_box": "formats/sing-box/entities/bank-jp/mizuho.json"
+      }
+    },
+    {
+      "id": "mufg",
+      "name": "MUFG Bank",
+      "category": "bank-jp",
+      "region": "JP",
+      "website": "https://www.bk.mufg.jp",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-jp/mufg.txt",
+        "domainset": "formats/domainset/entities/bank-jp/mufg.txt",
+        "classical": "formats/classical/entities/bank-jp/mufg.list",
+        "mihomo": "formats/mihomo/entities/bank-jp/mufg.yaml",
+        "sing_box": "formats/sing-box/entities/bank-jp/mufg.json"
+      }
+    },
+    {
+      "id": "rakuten-bank",
+      "name": "Rakuten Bank",
+      "category": "bank-jp",
+      "region": "JP",
+      "website": "https://www.rakuten-bank.co.jp",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-jp/rakuten-bank.txt",
+        "domainset": "formats/domainset/entities/bank-jp/rakuten-bank.txt",
+        "classical": "formats/classical/entities/bank-jp/rakuten-bank.list",
+        "mihomo": "formats/mihomo/entities/bank-jp/rakuten-bank.yaml",
+        "sing_box": "formats/sing-box/entities/bank-jp/rakuten-bank.json"
+      }
+    },
+    {
+      "id": "smbc",
+      "name": "Sumitomo Mitsui Banking Corporation",
+      "category": "bank-jp",
+      "region": "JP",
+      "website": "https://www.smbc.co.jp",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-jp/smbc.txt",
+        "domainset": "formats/domainset/entities/bank-jp/smbc.txt",
+        "classical": "formats/classical/entities/bank-jp/smbc.list",
+        "mihomo": "formats/mihomo/entities/bank-jp/smbc.yaml",
+        "sing_box": "formats/sing-box/entities/bank-jp/smbc.json"
+      }
+    },
+    {
+      "id": "sonybank",
+      "name": "Sony Bank",
+      "category": "bank-jp",
+      "region": "JP",
+      "website": "https://moneykit.net",
+      "coverage": "stub",
+      "domain_count": 2,
+      "files": {
+        "plain": "plain/entities/bank-jp/sonybank.txt",
+        "domainset": "formats/domainset/entities/bank-jp/sonybank.txt",
+        "classical": "formats/classical/entities/bank-jp/sonybank.list",
+        "mihomo": "formats/mihomo/entities/bank-jp/sonybank.yaml",
+        "sing_box": "formats/sing-box/entities/bank-jp/sonybank.json"
+      }
+    },
+    {
+      "id": "citibank-sg",
+      "name": "Citibank Singapore",
+      "category": "bank-sg",
+      "region": "SG",
+      "website": "https://www.citibank.com.sg",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-sg/citibank-sg.txt",
+        "domainset": "formats/domainset/entities/bank-sg/citibank-sg.txt",
+        "classical": "formats/classical/entities/bank-sg/citibank-sg.list",
+        "mihomo": "formats/mihomo/entities/bank-sg/citibank-sg.yaml",
+        "sing_box": "formats/sing-box/entities/bank-sg/citibank-sg.json"
+      },
+      "audit_note": "Passive probe timed out; manual/browser audit needed"
+    },
+    {
+      "id": "dbs",
+      "name": "DBS Bank",
+      "category": "bank-sg",
+      "region": "SG",
+      "website": "https://www.dbs.com.sg",
+      "coverage": "stub",
+      "domain_count": 3,
+      "files": {
+        "plain": "plain/entities/bank-sg/dbs.txt",
+        "domainset": "formats/domainset/entities/bank-sg/dbs.txt",
+        "classical": "formats/classical/entities/bank-sg/dbs.list",
+        "mihomo": "formats/mihomo/entities/bank-sg/dbs.yaml",
+        "sing_box": "formats/sing-box/entities/bank-sg/dbs.json"
+      },
+      "audit_note": "Passive probe timed out; manual/browser audit needed"
+    },
+    {
+      "id": "gxs",
+      "name": "GXS Bank",
+      "category": "bank-sg",
+      "region": "SG",
+      "website": "https://www.gxs.com.sg",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-sg/gxs.txt",
+        "domainset": "formats/domainset/entities/bank-sg/gxs.txt",
+        "classical": "formats/classical/entities/bank-sg/gxs.list",
+        "mihomo": "formats/mihomo/entities/bank-sg/gxs.yaml",
+        "sing_box": "formats/sing-box/entities/bank-sg/gxs.json"
+      },
+      "audit_note": "Passive probe timed out; manual/browser audit needed"
+    },
+    {
+      "id": "hsbc-sg",
+      "name": "HSBC Singapore",
+      "category": "bank-sg",
+      "region": "SG",
+      "website": "https://www.hsbc.com.sg",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-sg/hsbc-sg.txt",
+        "domainset": "formats/domainset/entities/bank-sg/hsbc-sg.txt",
+        "classical": "formats/classical/entities/bank-sg/hsbc-sg.list",
+        "mihomo": "formats/mihomo/entities/bank-sg/hsbc-sg.yaml",
+        "sing_box": "formats/sing-box/entities/bank-sg/hsbc-sg.json"
+      },
+      "audit_note": "Passive probe timed out; manual/browser audit needed"
+    },
+    {
+      "id": "maribank",
+      "name": "MariBank",
+      "category": "bank-sg",
+      "region": "SG",
+      "website": "https://www.maribank.sg",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-sg/maribank.txt",
+        "domainset": "formats/domainset/entities/bank-sg/maribank.txt",
+        "classical": "formats/classical/entities/bank-sg/maribank.list",
+        "mihomo": "formats/mihomo/entities/bank-sg/maribank.yaml",
+        "sing_box": "formats/sing-box/entities/bank-sg/maribank.json"
+      },
+      "audit_note": "Passive probe timed out; manual/browser audit needed"
+    },
+    {
+      "id": "maybank-sg",
+      "name": "Maybank Singapore",
+      "category": "bank-sg",
+      "region": "SG",
+      "website": "https://www.maybank2u.com.sg",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-sg/maybank-sg.txt",
+        "domainset": "formats/domainset/entities/bank-sg/maybank-sg.txt",
+        "classical": "formats/classical/entities/bank-sg/maybank-sg.list",
+        "mihomo": "formats/mihomo/entities/bank-sg/maybank-sg.yaml",
+        "sing_box": "formats/sing-box/entities/bank-sg/maybank-sg.json"
+      },
+      "audit_note": "Passive probe timed out; manual/browser audit needed"
+    },
+    {
+      "id": "ocbc",
+      "name": "OCBC Bank",
+      "category": "bank-sg",
+      "region": "SG",
+      "website": "https://www.ocbc.com",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-sg/ocbc.txt",
+        "domainset": "formats/domainset/entities/bank-sg/ocbc.txt",
+        "classical": "formats/classical/entities/bank-sg/ocbc.list",
+        "mihomo": "formats/mihomo/entities/bank-sg/ocbc.yaml",
+        "sing_box": "formats/sing-box/entities/bank-sg/ocbc.json"
+      },
+      "audit_note": "Passive probe timed out; manual/browser audit needed"
+    },
+    {
+      "id": "trustbank",
+      "name": "Trust Bank",
+      "category": "bank-sg",
+      "region": "SG",
+      "website": "https://trustbank.sg",
+      "coverage": "verified",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-sg/trustbank.txt",
+        "domainset": "formats/domainset/entities/bank-sg/trustbank.txt",
+        "classical": "formats/classical/entities/bank-sg/trustbank.list",
+        "mihomo": "formats/mihomo/entities/bank-sg/trustbank.yaml",
+        "sing_box": "formats/sing-box/entities/bank-sg/trustbank.json"
+      },
+      "audited_at": "2026-12-06",
+      "audit_note": "Audited via passive CSP/HTML/auth redirect probe; all services hosted under primary apex"
+    },
+    {
+      "id": "uob",
+      "name": "United Overseas Bank",
+      "category": "bank-sg",
+      "region": "SG",
+      "website": "https://www.uob.com.sg",
+      "coverage": "stub",
+      "domain_count": 2,
+      "files": {
+        "plain": "plain/entities/bank-sg/uob.txt",
+        "domainset": "formats/domainset/entities/bank-sg/uob.txt",
+        "classical": "formats/classical/entities/bank-sg/uob.list",
+        "mihomo": "formats/mihomo/entities/bank-sg/uob.yaml",
+        "sing_box": "formats/sing-box/entities/bank-sg/uob.json"
+      },
+      "audit_note": "Passive probe timed out; manual/browser audit needed"
+    },
+    {
+      "id": "cathaybk",
+      "name": "Cathay United Bank",
+      "category": "bank-tw",
+      "region": "TW",
+      "website": "https://www.cathaybk.com.tw",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-tw/cathaybk.txt",
+        "domainset": "formats/domainset/entities/bank-tw/cathaybk.txt",
+        "classical": "formats/classical/entities/bank-tw/cathaybk.list",
+        "mihomo": "formats/mihomo/entities/bank-tw/cathaybk.yaml",
+        "sing_box": "formats/sing-box/entities/bank-tw/cathaybk.json"
+      }
+    },
+    {
+      "id": "ctbc",
+      "name": "CTBC Bank",
+      "category": "bank-tw",
+      "region": "TW",
+      "website": "https://www.ctbcbank.com",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-tw/ctbc.txt",
+        "domainset": "formats/domainset/entities/bank-tw/ctbc.txt",
+        "classical": "formats/classical/entities/bank-tw/ctbc.list",
+        "mihomo": "formats/mihomo/entities/bank-tw/ctbc.yaml",
+        "sing_box": "formats/sing-box/entities/bank-tw/ctbc.json"
+      }
+    },
+    {
+      "id": "esunbank",
+      "name": "E.SUN Bank",
+      "category": "bank-tw",
+      "region": "TW",
+      "website": "https://www.esunbank.com.tw",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-tw/esunbank.txt",
+        "domainset": "formats/domainset/entities/bank-tw/esunbank.txt",
+        "classical": "formats/classical/entities/bank-tw/esunbank.list",
+        "mihomo": "formats/mihomo/entities/bank-tw/esunbank.yaml",
+        "sing_box": "formats/sing-box/entities/bank-tw/esunbank.json"
+      }
+    },
+    {
+      "id": "linebank-tw",
+      "name": "LINE Bank Taiwan",
+      "category": "bank-tw",
+      "region": "TW",
+      "website": "https://www.linebank.com.tw",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-tw/linebank-tw.txt",
+        "domainset": "formats/domainset/entities/bank-tw/linebank-tw.txt",
+        "classical": "formats/classical/entities/bank-tw/linebank-tw.list",
+        "mihomo": "formats/mihomo/entities/bank-tw/linebank-tw.yaml",
+        "sing_box": "formats/sing-box/entities/bank-tw/linebank-tw.json"
+      }
+    },
+    {
+      "id": "taishin",
+      "name": "Taishin Bank",
+      "category": "bank-tw",
+      "region": "TW",
+      "website": "https://www.taishinbank.com.tw",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-tw/taishin.txt",
+        "domainset": "formats/domainset/entities/bank-tw/taishin.txt",
+        "classical": "formats/classical/entities/bank-tw/taishin.list",
+        "mihomo": "formats/mihomo/entities/bank-tw/taishin.yaml",
+        "sing_box": "formats/sing-box/entities/bank-tw/taishin.json"
+      }
+    },
+    {
+      "id": "barclays",
+      "name": "Barclays",
+      "category": "bank-uk",
+      "region": "UK",
+      "website": "https://www.barclays.co.uk",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-uk/barclays.txt",
+        "domainset": "formats/domainset/entities/bank-uk/barclays.txt",
+        "classical": "formats/classical/entities/bank-uk/barclays.list",
+        "mihomo": "formats/mihomo/entities/bank-uk/barclays.yaml",
+        "sing_box": "formats/sing-box/entities/bank-uk/barclays.json"
+      }
+    },
+    {
+      "id": "chase-uk",
+      "name": "Chase UK",
+      "category": "bank-uk",
+      "region": "UK",
+      "website": "https://www.chase.co.uk",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-uk/chase-uk.txt",
+        "domainset": "formats/domainset/entities/bank-uk/chase-uk.txt",
+        "classical": "formats/classical/entities/bank-uk/chase-uk.list",
+        "mihomo": "formats/mihomo/entities/bank-uk/chase-uk.yaml",
+        "sing_box": "formats/sing-box/entities/bank-uk/chase-uk.json"
+      }
+    },
+    {
+      "id": "hsbc-uk",
+      "name": "HSBC UK",
+      "category": "bank-uk",
+      "region": "UK",
+      "website": "https://www.hsbc.co.uk",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-uk/hsbc-uk.txt",
+        "domainset": "formats/domainset/entities/bank-uk/hsbc-uk.txt",
+        "classical": "formats/classical/entities/bank-uk/hsbc-uk.list",
+        "mihomo": "formats/mihomo/entities/bank-uk/hsbc-uk.yaml",
+        "sing_box": "formats/sing-box/entities/bank-uk/hsbc-uk.json"
+      }
+    },
+    {
+      "id": "lloyds",
+      "name": "Lloyds Bank",
+      "category": "bank-uk",
+      "region": "UK",
+      "website": "https://www.lloydsbank.com",
+      "coverage": "stub",
+      "domain_count": 2,
+      "files": {
+        "plain": "plain/entities/bank-uk/lloyds.txt",
+        "domainset": "formats/domainset/entities/bank-uk/lloyds.txt",
+        "classical": "formats/classical/entities/bank-uk/lloyds.list",
+        "mihomo": "formats/mihomo/entities/bank-uk/lloyds.yaml",
+        "sing_box": "formats/sing-box/entities/bank-uk/lloyds.json"
+      }
+    },
+    {
+      "id": "monzo",
+      "name": "Monzo",
+      "category": "bank-uk",
+      "region": "UK",
+      "website": "https://monzo.com",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-uk/monzo.txt",
+        "domainset": "formats/domainset/entities/bank-uk/monzo.txt",
+        "classical": "formats/classical/entities/bank-uk/monzo.list",
+        "mihomo": "formats/mihomo/entities/bank-uk/monzo.yaml",
+        "sing_box": "formats/sing-box/entities/bank-uk/monzo.json"
+      }
+    },
+    {
+      "id": "nationwide",
+      "name": "Nationwide Building Society",
+      "category": "bank-uk",
+      "region": "UK",
+      "website": "https://www.nationwide.co.uk",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-uk/nationwide.txt",
+        "domainset": "formats/domainset/entities/bank-uk/nationwide.txt",
+        "classical": "formats/classical/entities/bank-uk/nationwide.list",
+        "mihomo": "formats/mihomo/entities/bank-uk/nationwide.yaml",
+        "sing_box": "formats/sing-box/entities/bank-uk/nationwide.json"
+      }
+    },
+    {
+      "id": "natwest",
+      "name": "NatWest",
+      "category": "bank-uk",
+      "region": "UK",
+      "website": "https://www.natwest.com",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-uk/natwest.txt",
+        "domainset": "formats/domainset/entities/bank-uk/natwest.txt",
+        "classical": "formats/classical/entities/bank-uk/natwest.list",
+        "mihomo": "formats/mihomo/entities/bank-uk/natwest.yaml",
+        "sing_box": "formats/sing-box/entities/bank-uk/natwest.json"
+      }
+    },
+    {
+      "id": "santander-uk",
+      "name": "Santander UK",
+      "category": "bank-uk",
+      "region": "UK",
+      "website": "https://www.santander.co.uk",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-uk/santander-uk.txt",
+        "domainset": "formats/domainset/entities/bank-uk/santander-uk.txt",
+        "classical": "formats/classical/entities/bank-uk/santander-uk.list",
+        "mihomo": "formats/mihomo/entities/bank-uk/santander-uk.yaml",
+        "sing_box": "formats/sing-box/entities/bank-uk/santander-uk.json"
+      }
+    },
+    {
+      "id": "starling",
+      "name": "Starling Bank",
+      "category": "bank-uk",
+      "region": "UK",
+      "website": "https://www.starlingbank.com",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-uk/starling.txt",
+        "domainset": "formats/domainset/entities/bank-uk/starling.txt",
+        "classical": "formats/classical/entities/bank-uk/starling.list",
+        "mihomo": "formats/mihomo/entities/bank-uk/starling.yaml",
+        "sing_box": "formats/sing-box/entities/bank-uk/starling.json"
+      }
+    },
+    {
+      "id": "ally",
+      "name": "Ally Bank",
+      "category": "bank-us",
+      "region": "US",
+      "website": "https://www.ally.com",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-us/ally.txt",
+        "domainset": "formats/domainset/entities/bank-us/ally.txt",
+        "classical": "formats/classical/entities/bank-us/ally.list",
+        "mihomo": "formats/mihomo/entities/bank-us/ally.yaml",
+        "sing_box": "formats/sing-box/entities/bank-us/ally.json"
+      },
+      "audit_note": "Passive probe timed out on ally.com; manual/browser audit needed"
+    },
+    {
+      "id": "amex",
+      "name": "American Express",
+      "category": "bank-us",
+      "region": "US",
+      "website": "https://www.americanexpress.com",
+      "coverage": "partial",
+      "domain_count": 4,
+      "files": {
+        "plain": "plain/entities/bank-us/amex.txt",
+        "domainset": "formats/domainset/entities/bank-us/amex.txt",
+        "classical": "formats/classical/entities/bank-us/amex.list",
+        "mihomo": "formats/mihomo/entities/bank-us/amex.yaml",
+        "sing_box": "formats/sing-box/entities/bank-us/amex.json"
+      },
+      "audit_note": "Passive probe timed out/failed on americanexpress.com, amex.com, and aexp-static.com; manual/browser audit needed"
+    },
+    {
+      "id": "bmo-us",
+      "name": "BMO Bank (US)",
+      "category": "bank-us",
+      "region": "US",
+      "website": "https://www.bmo.com/en-us/main/personal/",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-us/bmo-us.txt",
+        "domainset": "formats/domainset/entities/bank-us/bmo-us.txt",
+        "classical": "formats/classical/entities/bank-us/bmo-us.list",
+        "mihomo": "formats/mihomo/entities/bank-us/bmo-us.yaml",
+        "sing_box": "formats/sing-box/entities/bank-us/bmo-us.json"
+      },
+      "audit_note": "Passive probe timed out on bmoharris.com; manual/browser audit needed"
+    },
+    {
+      "id": "bofa",
+      "name": "Bank of America",
+      "category": "bank-us",
+      "region": "US",
+      "website": "https://www.bankofamerica.com",
+      "coverage": "partial",
+      "domain_count": 5,
+      "files": {
+        "plain": "plain/entities/bank-us/bofa.txt",
+        "domainset": "formats/domainset/entities/bank-us/bofa.txt",
+        "classical": "formats/classical/entities/bank-us/bofa.list",
+        "mihomo": "formats/mihomo/entities/bank-us/bofa.yaml",
+        "sing_box": "formats/sing-box/entities/bank-us/bofa.json"
+      },
+      "audit_note": "Passive probe timed out on bankofamerica.com, ml.com, and merrilledge.com; manual/browser audit needed"
+    },
+    {
+      "id": "capitalone",
+      "name": "Capital One",
+      "category": "bank-us",
+      "region": "US",
+      "website": "https://www.capitalone.com",
+      "coverage": "partial",
+      "domain_count": 3,
+      "files": {
+        "plain": "plain/entities/bank-us/capitalone.txt",
+        "domainset": "formats/domainset/entities/bank-us/capitalone.txt",
+        "classical": "formats/classical/entities/bank-us/capitalone.list",
+        "mihomo": "formats/mihomo/entities/bank-us/capitalone.yaml",
+        "sing_box": "formats/sing-box/entities/bank-us/capitalone.json"
+      },
+      "audit_note": "Passive probe timed out/failed on capitalone.com, capitalone360.com, and capitalone.io; manual/browser audit needed"
+    },
+    {
+      "id": "chase",
+      "name": "Chase / JPMorgan",
+      "category": "bank-us",
+      "region": "US",
+      "website": "https://www.chase.com",
+      "coverage": "partial",
+      "domain_count": 5,
+      "files": {
+        "plain": "plain/entities/bank-us/chase.txt",
+        "domainset": "formats/domainset/entities/bank-us/chase.txt",
+        "classical": "formats/classical/entities/bank-us/chase.list",
+        "mihomo": "formats/mihomo/entities/bank-us/chase.yaml",
+        "sing_box": "formats/sing-box/entities/bank-us/chase.json"
+      },
+      "audit_note": "Passive probe timed out/failed on chase.com, jpmorganchase.com, and chasecdn.com; manual/browser audit needed"
+    },
+    {
+      "id": "chime",
+      "name": "Chime",
+      "category": "bank-us",
+      "region": "US",
+      "website": "https://www.chime.com",
+      "coverage": "stub",
+      "domain_count": 2,
+      "files": {
+        "plain": "plain/entities/bank-us/chime.txt",
+        "domainset": "formats/domainset/entities/bank-us/chime.txt",
+        "classical": "formats/classical/entities/bank-us/chime.list",
+        "mihomo": "formats/mihomo/entities/bank-us/chime.yaml",
+        "sing_box": "formats/sing-box/entities/bank-us/chime.json"
+      },
+      "audit_note": "Passive probe blocked by WAF (403/429) on chime.com and chimebank.com; manual/browser audit needed"
+    },
+    {
+      "id": "citi",
+      "name": "Citibank",
+      "category": "bank-us",
+      "region": "US",
+      "website": "https://www.citi.com",
+      "coverage": "partial",
+      "domain_count": 4,
+      "files": {
+        "plain": "plain/entities/bank-us/citi.txt",
+        "domainset": "formats/domainset/entities/bank-us/citi.txt",
+        "classical": "formats/classical/entities/bank-us/citi.list",
+        "mihomo": "formats/mihomo/entities/bank-us/citi.yaml",
+        "sing_box": "formats/sing-box/entities/bank-us/citi.json"
+      },
+      "audit_note": "Passive probe blocked by WAF (403/429) on citi.com and timed out on citibank.com/citicards.com; manual/browser audit needed"
+    },
+    {
+      "id": "discover",
+      "name": "Discover",
+      "category": "bank-us",
+      "region": "US",
+      "website": "https://www.discover.com",
+      "coverage": "stub",
+      "domain_count": 3,
+      "files": {
+        "plain": "plain/entities/bank-us/discover.txt",
+        "domainset": "formats/domainset/entities/bank-us/discover.txt",
+        "classical": "formats/classical/entities/bank-us/discover.list",
+        "mihomo": "formats/mihomo/entities/bank-us/discover.yaml",
+        "sing_box": "formats/sing-box/entities/bank-us/discover.json"
+      },
+      "audit_note": "Passive probe timed out on discover.com, discovercard.com, and discoverbank.com; manual/browser audit needed"
+    },
+    {
+      "id": "marcus",
+      "name": "Marcus by Goldman Sachs",
+      "category": "bank-us",
+      "region": "US",
+      "website": "https://www.marcus.com",
+      "coverage": "stub",
+      "domain_count": 3,
+      "files": {
+        "plain": "plain/entities/bank-us/marcus.txt",
+        "domainset": "formats/domainset/entities/bank-us/marcus.txt",
+        "classical": "formats/classical/entities/bank-us/marcus.list",
+        "mihomo": "formats/mihomo/entities/bank-us/marcus.yaml",
+        "sing_box": "formats/sing-box/entities/bank-us/marcus.json"
+      },
+      "audit_note": "Passive probe failed/timed out on marcus.com and gs.com (auth-redirect observed goldmansachs.com); manual/browser audit needed"
+    },
+    {
+      "id": "navyfederal",
+      "name": "Navy Federal Credit Union",
+      "category": "bank-us",
+      "region": "US",
+      "website": "https://www.navyfederal.org",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-us/navyfederal.txt",
+        "domainset": "formats/domainset/entities/bank-us/navyfederal.txt",
+        "classical": "formats/classical/entities/bank-us/navyfederal.list",
+        "mihomo": "formats/mihomo/entities/bank-us/navyfederal.yaml",
+        "sing_box": "formats/sing-box/entities/bank-us/navyfederal.json"
+      },
+      "audit_note": "Passive probe timed out on navyfederal.org; manual/browser audit needed"
+    },
+    {
+      "id": "pnc",
+      "name": "PNC Bank",
+      "category": "bank-us",
+      "region": "US",
+      "website": "https://www.pnc.com",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-us/pnc.txt",
+        "domainset": "formats/domainset/entities/bank-us/pnc.txt",
+        "classical": "formats/classical/entities/bank-us/pnc.list",
+        "mihomo": "formats/mihomo/entities/bank-us/pnc.yaml",
+        "sing_box": "formats/sing-box/entities/bank-us/pnc.json"
+      },
+      "audit_note": "Passive probe blocked by WAF (403/429) and timed out on pnc.com; manual/browser audit needed"
+    },
+    {
+      "id": "sofi",
+      "name": "SoFi",
+      "category": "bank-us",
+      "region": "US",
+      "website": "https://www.sofi.com",
+      "coverage": "stub",
+      "domain_count": 2,
+      "files": {
+        "plain": "plain/entities/bank-us/sofi.txt",
+        "domainset": "formats/domainset/entities/bank-us/sofi.txt",
+        "classical": "formats/classical/entities/bank-us/sofi.list",
+        "mihomo": "formats/mihomo/entities/bank-us/sofi.yaml",
+        "sing_box": "formats/sing-box/entities/bank-us/sofi.json"
+      },
+      "audit_note": "Passive probe blocked by WAF (403/429) on sofi.com and timed out on sofi.org; manual/browser audit needed"
+    },
+    {
+      "id": "synchrony",
+      "name": "Synchrony Financial",
+      "category": "bank-us",
+      "region": "US",
+      "website": "https://www.synchrony.com",
+      "coverage": "partial",
+      "domain_count": 4,
+      "files": {
+        "plain": "plain/entities/bank-us/synchrony.txt",
+        "domainset": "formats/domainset/entities/bank-us/synchrony.txt",
+        "classical": "formats/classical/entities/bank-us/synchrony.list",
+        "mihomo": "formats/mihomo/entities/bank-us/synchrony.yaml",
+        "sing_box": "formats/sing-box/entities/bank-us/synchrony.json"
+      },
+      "audit_note": "Passive probe timed out on synchrony.com, synchronybank.com, and mysynchrony.com; manual/browser audit needed"
+    },
+    {
+      "id": "td-us",
+      "name": "TD Bank (US)",
+      "category": "bank-us",
+      "region": "US",
+      "website": "https://www.td.com/us/en/personal-banking",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-us/td-us.txt",
+        "domainset": "formats/domainset/entities/bank-us/td-us.txt",
+        "classical": "formats/classical/entities/bank-us/td-us.list",
+        "mihomo": "formats/mihomo/entities/bank-us/td-us.yaml",
+        "sing_box": "formats/sing-box/entities/bank-us/td-us.json"
+      },
+      "audit_note": "Passive probe timed out on tdbank.com; manual/browser audit needed"
+    },
+    {
+      "id": "truist",
+      "name": "Truist Bank",
+      "category": "bank-us",
+      "region": "US",
+      "website": "https://www.truist.com",
+      "coverage": "stub",
+      "domain_count": 3,
+      "files": {
+        "plain": "plain/entities/bank-us/truist.txt",
+        "domainset": "formats/domainset/entities/bank-us/truist.txt",
+        "classical": "formats/classical/entities/bank-us/truist.list",
+        "mihomo": "formats/mihomo/entities/bank-us/truist.yaml",
+        "sing_box": "formats/sing-box/entities/bank-us/truist.json"
+      },
+      "audit_note": "Passive probe timed out/failed on truist.com, bbt.com, and suntrust.com; manual/browser audit needed"
+    },
+    {
+      "id": "usaa",
+      "name": "USAA",
+      "category": "bank-us",
+      "region": "US",
+      "website": "https://www.usaa.com",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/bank-us/usaa.txt",
+        "domainset": "formats/domainset/entities/bank-us/usaa.txt",
+        "classical": "formats/classical/entities/bank-us/usaa.list",
+        "mihomo": "formats/mihomo/entities/bank-us/usaa.yaml",
+        "sing_box": "formats/sing-box/entities/bank-us/usaa.json"
+      },
+      "audit_note": "Passive probe timed out on usaa.com; manual/browser audit needed"
+    },
+    {
+      "id": "usbank",
+      "name": "U.S. Bank",
+      "category": "bank-us",
+      "region": "US",
+      "website": "https://www.usbank.com",
+      "coverage": "stub",
+      "domain_count": 3,
+      "files": {
+        "plain": "plain/entities/bank-us/usbank.txt",
+        "domainset": "formats/domainset/entities/bank-us/usbank.txt",
+        "classical": "formats/classical/entities/bank-us/usbank.list",
+        "mihomo": "formats/mihomo/entities/bank-us/usbank.yaml",
+        "sing_box": "formats/sing-box/entities/bank-us/usbank.json"
+      },
+      "audit_note": "Passive probe timed out on usbank.com, usbancorp.com, and elanfinancialservices.com; manual/browser audit needed"
+    },
+    {
+      "id": "wellsfargo",
+      "name": "Wells Fargo",
+      "category": "bank-us",
+      "region": "US",
+      "website": "https://www.wellsfargo.com",
+      "coverage": "partial",
+      "domain_count": 4,
+      "files": {
+        "plain": "plain/entities/bank-us/wellsfargo.txt",
+        "domainset": "formats/domainset/entities/bank-us/wellsfargo.txt",
+        "classical": "formats/classical/entities/bank-us/wellsfargo.list",
+        "mihomo": "formats/mihomo/entities/bank-us/wellsfargo.yaml",
+        "sing_box": "formats/sing-box/entities/bank-us/wellsfargo.json"
+      },
+      "audit_note": "Passive probe timed out on wellsfargo.com, wf.com, and wellsfargoadvisors.com; manual/browser audit needed"
+    },
+    {
+      "id": "degiro",
+      "name": "DEGIRO",
+      "category": "broker-global",
+      "region": "GLOBAL",
+      "website": "https://www.degiro.eu",
+      "coverage": "stub",
+      "domain_count": 2,
+      "files": {
+        "plain": "plain/entities/broker-global/degiro.txt",
+        "domainset": "formats/domainset/entities/broker-global/degiro.txt",
+        "classical": "formats/classical/entities/broker-global/degiro.list",
+        "mihomo": "formats/mihomo/entities/broker-global/degiro.yaml",
+        "sing_box": "formats/sing-box/entities/broker-global/degiro.json"
+      }
+    },
+    {
+      "id": "etoro",
+      "name": "eToro",
+      "category": "broker-global",
+      "region": "GLOBAL",
+      "website": "https://www.etoro.com",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/broker-global/etoro.txt",
+        "domainset": "formats/domainset/entities/broker-global/etoro.txt",
+        "classical": "formats/classical/entities/broker-global/etoro.list",
+        "mihomo": "formats/mihomo/entities/broker-global/etoro.yaml",
+        "sing_box": "formats/sing-box/entities/broker-global/etoro.json"
+      }
+    },
+    {
+      "id": "ig",
+      "name": "IG Group",
+      "category": "broker-global",
+      "region": "GLOBAL",
+      "website": "https://www.ig.com",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/broker-global/ig.txt",
+        "domainset": "formats/domainset/entities/broker-global/ig.txt",
+        "classical": "formats/classical/entities/broker-global/ig.list",
+        "mihomo": "formats/mihomo/entities/broker-global/ig.yaml",
+        "sing_box": "formats/sing-box/entities/broker-global/ig.json"
+      }
+    },
+    {
+      "id": "saxo",
+      "name": "Saxo Bank",
+      "category": "broker-global",
+      "region": "GLOBAL",
+      "website": "https://www.home.saxo",
+      "coverage": "stub",
+      "domain_count": 2,
+      "files": {
+        "plain": "plain/entities/broker-global/saxo.txt",
+        "domainset": "formats/domainset/entities/broker-global/saxo.txt",
+        "classical": "formats/classical/entities/broker-global/saxo.list",
+        "mihomo": "formats/mihomo/entities/broker-global/saxo.yaml",
+        "sing_box": "formats/sing-box/entities/broker-global/saxo.json"
+      }
+    },
+    {
+      "id": "trading212",
+      "name": "Trading 212",
+      "category": "broker-global",
+      "region": "GLOBAL",
+      "website": "https://www.trading212.com",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/broker-global/trading212.txt",
+        "domainset": "formats/domainset/entities/broker-global/trading212.txt",
+        "classical": "formats/classical/entities/broker-global/trading212.list",
+        "mihomo": "formats/mihomo/entities/broker-global/trading212.yaml",
+        "sing_box": "formats/sing-box/entities/broker-global/trading212.json"
+      }
+    },
+    {
+      "id": "futu",
+      "name": "Futu Securities",
+      "category": "broker-hk",
+      "region": "HK",
+      "website": "https://www.futuhk.com",
+      "coverage": "partial",
+      "domain_count": 3,
+      "files": {
+        "plain": "plain/entities/broker-hk/futu.txt",
+        "domainset": "formats/domainset/entities/broker-hk/futu.txt",
+        "classical": "formats/classical/entities/broker-hk/futu.list",
+        "mihomo": "formats/mihomo/entities/broker-hk/futu.yaml",
+        "sing_box": "formats/sing-box/entities/broker-hk/futu.json"
+      }
+    },
+    {
+      "id": "longbridge",
+      "name": "Longbridge Securities",
+      "category": "broker-hk",
+      "region": "HK",
+      "website": "https://longbridge.hk",
+      "coverage": "partial",
+      "domain_count": 3,
+      "files": {
+        "plain": "plain/entities/broker-hk/longbridge.txt",
+        "domainset": "formats/domainset/entities/broker-hk/longbridge.txt",
+        "classical": "formats/classical/entities/broker-hk/longbridge.list",
+        "mihomo": "formats/mihomo/entities/broker-hk/longbridge.yaml",
+        "sing_box": "formats/sing-box/entities/broker-hk/longbridge.json"
+      }
+    },
+    {
+      "id": "tiger",
+      "name": "Tiger Brokers",
+      "category": "broker-hk",
+      "region": "HK",
+      "website": "https://www.tigerbrokers.com.hk",
+      "coverage": "stub",
+      "domain_count": 3,
+      "files": {
+        "plain": "plain/entities/broker-hk/tiger.txt",
+        "domainset": "formats/domainset/entities/broker-hk/tiger.txt",
+        "classical": "formats/classical/entities/broker-hk/tiger.list",
+        "mihomo": "formats/mihomo/entities/broker-hk/tiger.yaml",
+        "sing_box": "formats/sing-box/entities/broker-hk/tiger.json"
+      }
+    },
+    {
+      "id": "usmart",
+      "name": "uSMART Securities",
+      "category": "broker-hk",
+      "region": "HK",
+      "website": "https://www.usmart.hk",
+      "coverage": "stub",
+      "domain_count": 2,
+      "files": {
+        "plain": "plain/entities/broker-hk/usmart.txt",
+        "domainset": "formats/domainset/entities/broker-hk/usmart.txt",
+        "classical": "formats/classical/entities/broker-hk/usmart.list",
+        "mihomo": "formats/mihomo/entities/broker-hk/usmart.yaml",
+        "sing_box": "formats/sing-box/entities/broker-hk/usmart.json"
+      }
+    },
+    {
+      "id": "endowus",
+      "name": "Endowus",
+      "category": "broker-sg",
+      "region": "SG",
+      "website": "https://endowus.com",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/broker-sg/endowus.txt",
+        "domainset": "formats/domainset/entities/broker-sg/endowus.txt",
+        "classical": "formats/classical/entities/broker-sg/endowus.list",
+        "mihomo": "formats/mihomo/entities/broker-sg/endowus.yaml",
+        "sing_box": "formats/sing-box/entities/broker-sg/endowus.json"
+      }
+    },
+    {
+      "id": "moomoo",
+      "name": "moomoo",
+      "category": "broker-sg",
+      "region": "SG",
+      "website": "https://www.moomoo.com",
+      "coverage": "stub",
+      "domain_count": 2,
+      "files": {
+        "plain": "plain/entities/broker-sg/moomoo.txt",
+        "domainset": "formats/domainset/entities/broker-sg/moomoo.txt",
+        "classical": "formats/classical/entities/broker-sg/moomoo.list",
+        "mihomo": "formats/mihomo/entities/broker-sg/moomoo.yaml",
+        "sing_box": "formats/sing-box/entities/broker-sg/moomoo.json"
+      }
+    },
+    {
+      "id": "poems",
+      "name": "PhillipCapital POEMS",
+      "category": "broker-sg",
+      "region": "SG",
+      "website": "https://www.poems.com.sg",
+      "coverage": "stub",
+      "domain_count": 2,
+      "files": {
+        "plain": "plain/entities/broker-sg/poems.txt",
+        "domainset": "formats/domainset/entities/broker-sg/poems.txt",
+        "classical": "formats/classical/entities/broker-sg/poems.list",
+        "mihomo": "formats/mihomo/entities/broker-sg/poems.yaml",
+        "sing_box": "formats/sing-box/entities/broker-sg/poems.json"
+      }
+    },
+    {
+      "id": "syfe",
+      "name": "Syfe",
+      "category": "broker-sg",
+      "region": "SG",
+      "website": "https://www.syfe.com",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/broker-sg/syfe.txt",
+        "domainset": "formats/domainset/entities/broker-sg/syfe.txt",
+        "classical": "formats/classical/entities/broker-sg/syfe.list",
+        "mihomo": "formats/mihomo/entities/broker-sg/syfe.yaml",
+        "sing_box": "formats/sing-box/entities/broker-sg/syfe.json"
+      }
+    },
+    {
+      "id": "betterment",
+      "name": "Betterment",
+      "category": "broker-us",
+      "region": "US",
+      "website": "https://www.betterment.com",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/broker-us/betterment.txt",
+        "domainset": "formats/domainset/entities/broker-us/betterment.txt",
+        "classical": "formats/classical/entities/broker-us/betterment.list",
+        "mihomo": "formats/mihomo/entities/broker-us/betterment.yaml",
+        "sing_box": "formats/sing-box/entities/broker-us/betterment.json"
+      },
+      "audit_note": "Passive probe timed out; manual/browser audit needed"
+    },
+    {
+      "id": "etrade",
+      "name": "E*TRADE",
+      "category": "broker-us",
+      "region": "US",
+      "website": "https://us.etrade.com",
+      "coverage": "partial",
+      "domain_count": 2,
+      "files": {
+        "plain": "plain/entities/broker-us/etrade.txt",
+        "domainset": "formats/domainset/entities/broker-us/etrade.txt",
+        "classical": "formats/classical/entities/broker-us/etrade.list",
+        "mihomo": "formats/mihomo/entities/broker-us/etrade.yaml",
+        "sing_box": "formats/sing-box/entities/broker-us/etrade.json"
+      },
+      "audit_note": "Passive probe timed out / fetch failed; manual/browser audit needed"
+    },
+    {
+      "id": "fidelity",
+      "name": "Fidelity Investments",
+      "category": "broker-us",
+      "region": "US",
+      "website": "https://www.fidelity.com",
+      "coverage": "partial",
+      "domain_count": 3,
+      "files": {
+        "plain": "plain/entities/broker-us/fidelity.txt",
+        "domainset": "formats/domainset/entities/broker-us/fidelity.txt",
+        "classical": "formats/classical/entities/broker-us/fidelity.list",
+        "mihomo": "formats/mihomo/entities/broker-us/fidelity.yaml",
+        "sing_box": "formats/sing-box/entities/broker-us/fidelity.json"
+      },
+      "audit_note": "Passive probe timed out; manual/browser audit needed"
+    },
+    {
+      "id": "firstrade",
+      "name": "Firstrade",
+      "category": "broker-us",
+      "region": "US",
+      "website": "https://www.firstrade.com",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/broker-us/firstrade.txt",
+        "domainset": "formats/domainset/entities/broker-us/firstrade.txt",
+        "classical": "formats/classical/entities/broker-us/firstrade.list",
+        "mihomo": "formats/mihomo/entities/broker-us/firstrade.yaml",
+        "sing_box": "formats/sing-box/entities/broker-us/firstrade.json"
+      },
+      "audit_note": "Passive probe timed out; manual/browser audit needed"
+    },
+    {
+      "id": "ibkr",
+      "name": "Interactive Brokers",
+      "category": "broker-us",
+      "region": "US",
+      "website": "https://www.interactivebrokers.com",
+      "coverage": "partial",
+      "domain_count": 3,
+      "files": {
+        "plain": "plain/entities/broker-us/ibkr.txt",
+        "domainset": "formats/domainset/entities/broker-us/ibkr.txt",
+        "classical": "formats/classical/entities/broker-us/ibkr.list",
+        "mihomo": "formats/mihomo/entities/broker-us/ibkr.yaml",
+        "sing_box": "formats/sing-box/entities/broker-us/ibkr.json"
+      },
+      "audit_note": "Passive probe timed out / fetch failed; manual/browser audit needed"
+    },
+    {
+      "id": "robinhood",
+      "name": "Robinhood",
+      "category": "broker-us",
+      "region": "US",
+      "website": "https://robinhood.com",
+      "coverage": "partial",
+      "domain_count": 2,
+      "files": {
+        "plain": "plain/entities/broker-us/robinhood.txt",
+        "domainset": "formats/domainset/entities/broker-us/robinhood.txt",
+        "classical": "formats/classical/entities/broker-us/robinhood.list",
+        "mihomo": "formats/mihomo/entities/broker-us/robinhood.yaml",
+        "sing_box": "formats/sing-box/entities/broker-us/robinhood.json"
+      },
+      "audit_note": "Passive probe timed out / fetch failed; manual/browser audit needed"
+    },
+    {
+      "id": "schwab",
+      "name": "Charles Schwab",
+      "category": "broker-us",
+      "region": "US",
+      "website": "https://www.schwab.com",
+      "coverage": "partial",
+      "domain_count": 3,
+      "files": {
+        "plain": "plain/entities/broker-us/schwab.txt",
+        "domainset": "formats/domainset/entities/broker-us/schwab.txt",
+        "classical": "formats/classical/entities/broker-us/schwab.list",
+        "mihomo": "formats/mihomo/entities/broker-us/schwab.yaml",
+        "sing_box": "formats/sing-box/entities/broker-us/schwab.json"
+      },
+      "audit_note": "Passive probe timed out / fetch failed; manual/browser audit needed"
+    },
+    {
+      "id": "tastytrade",
+      "name": "tastytrade",
+      "category": "broker-us",
+      "region": "US",
+      "website": "https://tastytrade.com",
+      "coverage": "verified",
+      "domain_count": 2,
+      "files": {
+        "plain": "plain/entities/broker-us/tastytrade.txt",
+        "domainset": "formats/domainset/entities/broker-us/tastytrade.txt",
+        "classical": "formats/classical/entities/broker-us/tastytrade.list",
+        "mihomo": "formats/mihomo/entities/broker-us/tastytrade.yaml",
+        "sing_box": "formats/sing-box/entities/broker-us/tastytrade.json"
+      },
+      "audited_at": "2026-12-06",
+      "audit_note": "Audited via passive CSP/HTML/auth redirect probe; all services hosted under primary and legacy apexes"
+    },
+    {
+      "id": "vanguard",
+      "name": "Vanguard",
+      "category": "broker-us",
+      "region": "US",
+      "website": "https://investor.vanguard.com",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/broker-us/vanguard.txt",
+        "domainset": "formats/domainset/entities/broker-us/vanguard.txt",
+        "classical": "formats/classical/entities/broker-us/vanguard.list",
+        "mihomo": "formats/mihomo/entities/broker-us/vanguard.yaml",
+        "sing_box": "formats/sing-box/entities/broker-us/vanguard.json"
+      },
+      "audit_note": "Passive probe timed out; manual/browser audit needed"
+    },
+    {
+      "id": "wealthfront",
+      "name": "Wealthfront",
+      "category": "broker-us",
+      "region": "US",
+      "website": "https://www.wealthfront.com",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/broker-us/wealthfront.txt",
+        "domainset": "formats/domainset/entities/broker-us/wealthfront.txt",
+        "classical": "formats/classical/entities/broker-us/wealthfront.list",
+        "mihomo": "formats/mihomo/entities/broker-us/wealthfront.yaml",
+        "sing_box": "formats/sing-box/entities/broker-us/wealthfront.json"
+      },
+      "audit_note": "Passive probe timed out; manual/browser audit needed"
+    },
+    {
+      "id": "webull",
+      "name": "Webull",
+      "category": "broker-us",
+      "region": "US",
+      "website": "https://www.webull.com",
+      "coverage": "partial",
+      "domain_count": 2,
+      "files": {
+        "plain": "plain/entities/broker-us/webull.txt",
+        "domainset": "formats/domainset/entities/broker-us/webull.txt",
+        "classical": "formats/classical/entities/broker-us/webull.list",
+        "mihomo": "formats/mihomo/entities/broker-us/webull.yaml",
+        "sing_box": "formats/sing-box/entities/broker-us/webull.json"
+      },
+      "audit_note": "Passive probe timed out / fetch failed; manual/browser audit needed"
+    },
+    {
+      "id": "binance",
+      "name": "Binance",
+      "category": "crypto-global",
+      "region": "GLOBAL",
+      "website": "https://www.binance.com",
+      "coverage": "stub",
+      "domain_count": 3,
+      "files": {
+        "plain": "plain/entities/crypto-global/binance.txt",
+        "domainset": "formats/domainset/entities/crypto-global/binance.txt",
+        "classical": "formats/classical/entities/crypto-global/binance.list",
+        "mihomo": "formats/mihomo/entities/crypto-global/binance.yaml",
+        "sing_box": "formats/sing-box/entities/crypto-global/binance.json"
+      }
+    },
+    {
+      "id": "bybit",
+      "name": "Bybit",
+      "category": "crypto-global",
+      "region": "GLOBAL",
+      "website": "https://www.bybit.com",
+      "coverage": "stub",
+      "domain_count": 2,
+      "files": {
+        "plain": "plain/entities/crypto-global/bybit.txt",
+        "domainset": "formats/domainset/entities/crypto-global/bybit.txt",
+        "classical": "formats/classical/entities/crypto-global/bybit.list",
+        "mihomo": "formats/mihomo/entities/crypto-global/bybit.yaml",
+        "sing_box": "formats/sing-box/entities/crypto-global/bybit.json"
+      }
+    },
+    {
+      "id": "okx",
+      "name": "OKX",
+      "category": "crypto-global",
+      "region": "GLOBAL",
+      "website": "https://www.okx.com",
+      "coverage": "stub",
+      "domain_count": 2,
+      "files": {
+        "plain": "plain/entities/crypto-global/okx.txt",
+        "domainset": "formats/domainset/entities/crypto-global/okx.txt",
+        "classical": "formats/classical/entities/crypto-global/okx.list",
+        "mihomo": "formats/mihomo/entities/crypto-global/okx.yaml",
+        "sing_box": "formats/sing-box/entities/crypto-global/okx.json"
+      }
+    },
+    {
+      "id": "coinbase",
+      "name": "Coinbase",
+      "category": "crypto-us",
+      "region": "US",
+      "website": "https://www.coinbase.com",
+      "coverage": "stub",
+      "domain_count": 2,
+      "files": {
+        "plain": "plain/entities/crypto-us/coinbase.txt",
+        "domainset": "formats/domainset/entities/crypto-us/coinbase.txt",
+        "classical": "formats/classical/entities/crypto-us/coinbase.list",
+        "mihomo": "formats/mihomo/entities/crypto-us/coinbase.yaml",
+        "sing_box": "formats/sing-box/entities/crypto-us/coinbase.json"
+      }
+    },
+    {
+      "id": "kraken",
+      "name": "Kraken",
+      "category": "crypto-us",
+      "region": "US",
+      "website": "https://www.kraken.com",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/crypto-us/kraken.txt",
+        "domainset": "formats/domainset/entities/crypto-us/kraken.txt",
+        "classical": "formats/classical/entities/crypto-us/kraken.list",
+        "mihomo": "formats/mihomo/entities/crypto-us/kraken.yaml",
+        "sing_box": "formats/sing-box/entities/crypto-us/kraken.json"
+      }
+    },
+    {
+      "id": "airwallex",
+      "name": "Airwallex",
+      "category": "fintech-global",
+      "region": "GLOBAL",
+      "website": "https://www.airwallex.com",
+      "coverage": "verified",
+      "domain_count": 2,
+      "files": {
+        "plain": "plain/entities/fintech-global/airwallex.txt",
+        "domainset": "formats/domainset/entities/fintech-global/airwallex.txt",
+        "classical": "formats/classical/entities/fintech-global/airwallex.list",
+        "mihomo": "formats/mihomo/entities/fintech-global/airwallex.yaml",
+        "sing_box": "formats/sing-box/entities/fintech-global/airwallex.json"
+      },
+      "audited_at": "2026-12-06",
+      "audit_note": "Audited via passive HTTP/CSP/auth redirect probe; all services hosted under primary apex"
+    },
+    {
+      "id": "deel",
+      "name": "Deel",
+      "category": "fintech-global",
+      "region": "GLOBAL",
+      "website": "https://www.deel.com",
+      "coverage": "verified",
+      "domain_count": 2,
+      "files": {
+        "plain": "plain/entities/fintech-global/deel.txt",
+        "domainset": "formats/domainset/entities/fintech-global/deel.txt",
+        "classical": "formats/classical/entities/fintech-global/deel.list",
+        "mihomo": "formats/mihomo/entities/fintech-global/deel.yaml",
+        "sing_box": "formats/sing-box/entities/fintech-global/deel.json"
+      },
+      "audited_at": "2026-12-06",
+      "audit_note": "Audited via passive CSP/HTML/auth redirect probe on deel.com and app.deel.com; all services hosted under deel.com and letsdeel.com"
+    },
+    {
+      "id": "nium",
+      "name": "Nium",
+      "category": "fintech-global",
+      "region": "GLOBAL",
+      "website": "https://www.nium.com",
+      "coverage": "stub",
+      "domain_count": 2,
+      "files": {
+        "plain": "plain/entities/fintech-global/nium.txt",
+        "domainset": "formats/domainset/entities/fintech-global/nium.txt",
+        "classical": "formats/classical/entities/fintech-global/nium.list",
+        "mihomo": "formats/mihomo/entities/fintech-global/nium.yaml",
+        "sing_box": "formats/sing-box/entities/fintech-global/nium.json"
+      },
+      "audit_note": "Passive probe blocked by Cloudflare WAF (403) on instarem.com and no CSP on nium.com; manual/browser audit needed"
+    },
+    {
+      "id": "ofx",
+      "name": "OFX",
+      "category": "fintech-global",
+      "region": "GLOBAL",
+      "website": "https://www.ofx.com",
+      "coverage": "verified",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/fintech-global/ofx.txt",
+        "domainset": "formats/domainset/entities/fintech-global/ofx.txt",
+        "classical": "formats/classical/entities/fintech-global/ofx.list",
+        "mihomo": "formats/mihomo/entities/fintech-global/ofx.yaml",
+        "sing_box": "formats/sing-box/entities/fintech-global/ofx.json"
+      },
+      "audited_at": "2026-12-06",
+      "audit_note": "Audited via passive CSP/auth redirect probe on ofx.com and secure.ofx.com (OIDC via identity.ofx.com); all services hosted under primary apex"
+    },
+    {
+      "id": "payoneer",
+      "name": "Payoneer",
+      "category": "fintech-global",
+      "region": "GLOBAL",
+      "website": "https://www.payoneer.com",
+      "coverage": "verified",
+      "domain_count": 3,
+      "files": {
+        "plain": "plain/entities/fintech-global/payoneer.txt",
+        "domainset": "formats/domainset/entities/fintech-global/payoneer.txt",
+        "classical": "formats/classical/entities/fintech-global/payoneer.list",
+        "mihomo": "formats/mihomo/entities/fintech-global/payoneer.yaml",
+        "sing_box": "formats/sing-box/entities/fintech-global/payoneer.json"
+      },
+      "audited_at": "2026-12-06",
+      "audit_note": "Audited via passive CSP/auth redirect probe on payoneer.com and myaccount.payoneer.com; added payoneer.com.cn"
+    },
+    {
+      "id": "paypal",
+      "name": "PayPal",
+      "category": "fintech-global",
+      "region": "GLOBAL",
+      "website": "https://www.paypal.com",
+      "coverage": "verified",
+      "domain_count": 7,
+      "files": {
+        "plain": "plain/entities/fintech-global/paypal.txt",
+        "domainset": "formats/domainset/entities/fintech-global/paypal.txt",
+        "classical": "formats/classical/entities/fintech-global/paypal.list",
+        "mihomo": "formats/mihomo/entities/fintech-global/paypal.yaml",
+        "sing_box": "formats/sing-box/entities/fintech-global/paypal.json"
+      },
+      "audited_at": "2026-12-06",
+      "audit_note": "Audited via passive CSP/HTML/auth redirect probe on paypal.com and venmo.com; confirmed paypalobjects.com and existing brand domains"
+    },
+    {
+      "id": "remitly",
+      "name": "Remitly",
+      "category": "fintech-global",
+      "region": "GLOBAL",
+      "website": "https://www.remitly.com",
+      "coverage": "verified",
+      "domain_count": 3,
+      "files": {
+        "plain": "plain/entities/fintech-global/remitly.txt",
+        "domainset": "formats/domainset/entities/fintech-global/remitly.txt",
+        "classical": "formats/classical/entities/fintech-global/remitly.list",
+        "mihomo": "formats/mihomo/entities/fintech-global/remitly.yaml",
+        "sing_box": "formats/sing-box/entities/fintech-global/remitly.json"
+      },
+      "audited_at": "2026-12-06",
+      "audit_note": "Audited via passive CSP/auth redirect probe on remitly.com and login page; added remitly.io and remitly-3pjs.com"
+    },
+    {
+      "id": "revolut",
+      "name": "Revolut",
+      "category": "fintech-global",
+      "region": "GLOBAL",
+      "website": "https://www.revolut.com",
+      "coverage": "stub",
+      "domain_count": 3,
+      "files": {
+        "plain": "plain/entities/fintech-global/revolut.txt",
+        "domainset": "formats/domainset/entities/fintech-global/revolut.txt",
+        "classical": "formats/classical/entities/fintech-global/revolut.list",
+        "mihomo": "formats/mihomo/entities/fintech-global/revolut.yaml",
+        "sing_box": "formats/sing-box/entities/fintech-global/revolut.json"
+      },
+      "audit_note": "Passive probe blocked by WAF (403) on revolut.com; manual/browser audit needed"
+    },
+    {
+      "id": "stripe",
+      "name": "Stripe",
+      "category": "fintech-global",
+      "region": "GLOBAL",
+      "website": "https://stripe.com",
+      "coverage": "verified",
+      "domain_count": 10,
+      "files": {
+        "plain": "plain/entities/fintech-global/stripe.txt",
+        "domainset": "formats/domainset/entities/fintech-global/stripe.txt",
+        "classical": "formats/classical/entities/fintech-global/stripe.list",
+        "mihomo": "formats/mihomo/entities/fintech-global/stripe.yaml",
+        "sing_box": "formats/sing-box/entities/fintech-global/stripe.json"
+      },
+      "audited_at": "2026-12-06",
+      "audit_note": "Audited via passive CSP/HTML probe on stripe.com, dashboard.stripe.com/login, and stripe.dev; added stripeassets.com, stripeusercontent.com, stripeextensions.com, stripe.global, stripe.partners"
+    },
+    {
+      "id": "wise",
+      "name": "Wise",
+      "category": "fintech-global",
+      "region": "GLOBAL",
+      "website": "https://wise.com",
+      "coverage": "verified",
+      "domain_count": 7,
+      "files": {
+        "plain": "plain/entities/fintech-global/wise.txt",
+        "domainset": "formats/domainset/entities/fintech-global/wise.txt",
+        "classical": "formats/classical/entities/fintech-global/wise.list",
+        "mihomo": "formats/mihomo/entities/fintech-global/wise.yaml",
+        "sing_box": "formats/sing-box/entities/fintech-global/wise.json"
+      },
+      "audited_at": "2026-12-06",
+      "audit_note": "Audited via passive CSP/HTML probe on wise.com and wise.com/login; added wi.se, wise-sandbox.com, wiseturkiye.com.tr, transferwiseturkiye.com.tr"
+    },
+    {
+      "id": "worldremit",
+      "name": "WorldRemit",
+      "category": "fintech-global",
+      "region": "GLOBAL",
+      "website": "https://www.worldremit.com",
+      "coverage": "verified",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/fintech-global/worldremit.txt",
+        "domainset": "formats/domainset/entities/fintech-global/worldremit.txt",
+        "classical": "formats/classical/entities/fintech-global/worldremit.list",
+        "mihomo": "formats/mihomo/entities/fintech-global/worldremit.yaml",
+        "sing_box": "formats/sing-box/entities/fintech-global/worldremit.json"
+      },
+      "audited_at": "2026-12-06",
+      "audit_note": "Audited via passive CSP/auth redirect probe on worldremit.com; all services hosted under primary apex"
+    },
+    {
+      "id": "bill",
+      "name": "BILL",
+      "category": "fintech-us",
+      "region": "US",
+      "website": "https://www.bill.com",
+      "coverage": "stub",
+      "domain_count": 2,
+      "files": {
+        "plain": "plain/entities/fintech-us/bill.txt",
+        "domainset": "formats/domainset/entities/fintech-us/bill.txt",
+        "classical": "formats/classical/entities/fintech-us/bill.list",
+        "mihomo": "formats/mihomo/entities/fintech-us/bill.yaml",
+        "sing_box": "formats/sing-box/entities/fintech-us/bill.json"
+      }
+    },
+    {
+      "id": "brex",
+      "name": "Brex",
+      "category": "fintech-us",
+      "region": "US",
+      "website": "https://www.brex.com",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/fintech-us/brex.txt",
+        "domainset": "formats/domainset/entities/fintech-us/brex.txt",
+        "classical": "formats/classical/entities/fintech-us/brex.list",
+        "mihomo": "formats/mihomo/entities/fintech-us/brex.yaml",
+        "sing_box": "formats/sing-box/entities/fintech-us/brex.json"
+      }
+    },
+    {
+      "id": "cashapp",
+      "name": "Cash App",
+      "category": "fintech-us",
+      "region": "US",
+      "website": "https://cash.app",
+      "coverage": "stub",
+      "domain_count": 2,
+      "files": {
+        "plain": "plain/entities/fintech-us/cashapp.txt",
+        "domainset": "formats/domainset/entities/fintech-us/cashapp.txt",
+        "classical": "formats/classical/entities/fintech-us/cashapp.list",
+        "mihomo": "formats/mihomo/entities/fintech-us/cashapp.yaml",
+        "sing_box": "formats/sing-box/entities/fintech-us/cashapp.json"
+      }
+    },
+    {
+      "id": "mercury",
+      "name": "Mercury",
+      "category": "fintech-us",
+      "region": "US",
+      "website": "https://mercury.com",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/fintech-us/mercury.txt",
+        "domainset": "formats/domainset/entities/fintech-us/mercury.txt",
+        "classical": "formats/classical/entities/fintech-us/mercury.list",
+        "mihomo": "formats/mihomo/entities/fintech-us/mercury.yaml",
+        "sing_box": "formats/sing-box/entities/fintech-us/mercury.json"
+      }
+    },
+    {
+      "id": "ramp",
+      "name": "Ramp",
+      "category": "fintech-us",
+      "region": "US",
+      "website": "https://ramp.com",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/fintech-us/ramp.txt",
+        "domainset": "formats/domainset/entities/fintech-us/ramp.txt",
+        "classical": "formats/classical/entities/fintech-us/ramp.list",
+        "mihomo": "formats/mihomo/entities/fintech-us/ramp.yaml",
+        "sing_box": "formats/sing-box/entities/fintech-us/ramp.json"
+      }
+    },
+    {
+      "id": "relay",
+      "name": "Relay Financial",
+      "category": "fintech-us",
+      "region": "US",
+      "website": "https://relayfi.com",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/fintech-us/relay.txt",
+        "domainset": "formats/domainset/entities/fintech-us/relay.txt",
+        "classical": "formats/classical/entities/fintech-us/relay.list",
+        "mihomo": "formats/mihomo/entities/fintech-us/relay.yaml",
+        "sing_box": "formats/sing-box/entities/fintech-us/relay.json"
+      }
+    },
+    {
+      "id": "open-banking-eu",
+      "name": "European Open Banking Infrastructure",
+      "category": "payment-infra-eu",
+      "region": "EU",
+      "coverage": "partial",
+      "domain_count": 7,
+      "files": {
+        "plain": "plain/entities/payment-infra-eu/open-banking-eu.txt",
+        "domainset": "formats/domainset/entities/payment-infra-eu/open-banking-eu.txt",
+        "classical": "formats/classical/entities/payment-infra-eu/open-banking-eu.list",
+        "mihomo": "formats/mihomo/entities/payment-infra-eu/open-banking-eu.yaml",
+        "sing_box": "formats/sing-box/entities/payment-infra-eu/open-banking-eu.json"
+      }
+    },
+    {
+      "id": "3ds",
+      "name": "3-D Secure Authentication",
+      "category": "payment-infra-global",
+      "region": "GLOBAL",
+      "website": "https://www.cardinalcommerce.com",
+      "coverage": "partial",
+      "domain_count": 5,
+      "files": {
+        "plain": "plain/entities/payment-infra-global/3ds.txt",
+        "domainset": "formats/domainset/entities/payment-infra-global/3ds.txt",
+        "classical": "formats/classical/entities/payment-infra-global/3ds.list",
+        "mihomo": "formats/mihomo/entities/payment-infra-global/3ds.yaml",
+        "sing_box": "formats/sing-box/entities/payment-infra-global/3ds.json"
+      }
+    },
+    {
+      "id": "bnpl",
+      "name": "Buy Now, Pay Later (BNPL)",
+      "category": "payment-infra-global",
+      "region": "GLOBAL",
+      "website": "https://www.klarna.com",
+      "coverage": "partial",
+      "domain_count": 6,
+      "files": {
+        "plain": "plain/entities/payment-infra-global/bnpl.txt",
+        "domainset": "formats/domainset/entities/payment-infra-global/bnpl.txt",
+        "classical": "formats/classical/entities/payment-infra-global/bnpl.list",
+        "mihomo": "formats/mihomo/entities/payment-infra-global/bnpl.yaml",
+        "sing_box": "formats/sing-box/entities/payment-infra-global/bnpl.json"
+      }
+    },
+    {
+      "id": "fraud-risk",
+      "name": "Fraud Detection & Risk Scoring",
+      "category": "payment-infra-global",
+      "region": "GLOBAL",
+      "website": "https://risk.lexisnexis.com",
+      "coverage": "partial",
+      "domain_count": 9,
+      "files": {
+        "plain": "plain/entities/payment-infra-global/fraud-risk.txt",
+        "domainset": "formats/domainset/entities/payment-infra-global/fraud-risk.txt",
+        "classical": "formats/classical/entities/payment-infra-global/fraud-risk.list",
+        "mihomo": "formats/mihomo/entities/payment-infra-global/fraud-risk.yaml",
+        "sing_box": "formats/sing-box/entities/payment-infra-global/fraud-risk.json"
+      }
+    },
+    {
+      "id": "kyc",
+      "name": "Identity Verification (KYC)",
+      "category": "payment-infra-global",
+      "region": "GLOBAL",
+      "website": "https://withpersona.com",
+      "coverage": "partial",
+      "domain_count": 8,
+      "files": {
+        "plain": "plain/entities/payment-infra-global/kyc.txt",
+        "domainset": "formats/domainset/entities/payment-infra-global/kyc.txt",
+        "classical": "formats/classical/entities/payment-infra-global/kyc.list",
+        "mihomo": "formats/mihomo/entities/payment-infra-global/kyc.yaml",
+        "sing_box": "formats/sing-box/entities/payment-infra-global/kyc.json"
+      }
+    },
+    {
+      "id": "psp",
+      "name": "Global Payment Service Providers (PSP)",
+      "category": "payment-infra-global",
+      "region": "GLOBAL",
+      "website": "https://www.adyen.com",
+      "coverage": "partial",
+      "domain_count": 14,
+      "files": {
+        "plain": "plain/entities/payment-infra-global/psp.txt",
+        "domainset": "formats/domainset/entities/payment-infra-global/psp.txt",
+        "classical": "formats/classical/entities/payment-infra-global/psp.list",
+        "mihomo": "formats/mihomo/entities/payment-infra-global/psp.yaml",
+        "sing_box": "formats/sing-box/entities/payment-infra-global/psp.json"
+      }
+    },
+    {
+      "id": "wallets",
+      "name": "Digital Wallet Gateways",
+      "category": "payment-infra-global",
+      "region": "GLOBAL",
+      "coverage": "partial",
+      "domain_count": 3,
+      "files": {
+        "plain": "plain/entities/payment-infra-global/wallets.txt",
+        "domainset": "formats/domainset/entities/payment-infra-global/wallets.txt",
+        "classical": "formats/classical/entities/payment-infra-global/wallets.list",
+        "mihomo": "formats/mihomo/entities/payment-infra-global/wallets.yaml",
+        "sing_box": "formats/sing-box/entities/payment-infra-global/wallets.json"
+      }
+    },
+    {
+      "id": "open-banking-us",
+      "name": "US Open Banking & ACH Infrastructure",
+      "category": "payment-infra-us",
+      "region": "US",
+      "coverage": "partial",
+      "domain_count": 7,
+      "files": {
+        "plain": "plain/entities/payment-infra-us/open-banking-us.txt",
+        "domainset": "formats/domainset/entities/payment-infra-us/open-banking-us.txt",
+        "classical": "formats/classical/entities/payment-infra-us/open-banking-us.list",
+        "mihomo": "formats/mihomo/entities/payment-infra-us/open-banking-us.yaml",
+        "sing_box": "formats/sing-box/entities/payment-infra-us/open-banking-us.json"
+      }
+    },
+    {
+      "id": "plaid",
+      "name": "Plaid",
+      "category": "payment-infra-us",
+      "region": "US",
+      "website": "https://plaid.com",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/payment-infra-us/plaid.txt",
+        "domainset": "formats/domainset/entities/payment-infra-us/plaid.txt",
+        "classical": "formats/classical/entities/payment-infra-us/plaid.list",
+        "mihomo": "formats/mihomo/entities/payment-infra-us/plaid.yaml",
+        "sing_box": "formats/sing-box/entities/payment-infra-us/plaid.json"
+      }
+    },
+    {
+      "id": "zelle",
+      "name": "Zelle",
+      "category": "payment-infra-us",
+      "region": "US",
+      "website": "https://www.zellepay.com",
+      "coverage": "stub",
+      "domain_count": 1,
+      "files": {
+        "plain": "plain/entities/payment-infra-us/zelle.txt",
+        "domainset": "formats/domainset/entities/payment-infra-us/zelle.txt",
+        "classical": "formats/classical/entities/payment-infra-us/zelle.list",
+        "mihomo": "formats/mihomo/entities/payment-infra-us/zelle.yaml",
+        "sing_box": "formats/sing-box/entities/payment-infra-us/zelle.json"
+      }
+    }
+  ]
+}

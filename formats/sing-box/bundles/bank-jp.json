@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain_suffix": [
+        "mizuhobank.co.jp",
+        "moneykit.net",
+        "mufg.jp",
+        "rakuten-bank.co.jp",
+        "smbc.co.jp",
+        "sonybank.jp"
+      ]
+    }
+  ]
+}

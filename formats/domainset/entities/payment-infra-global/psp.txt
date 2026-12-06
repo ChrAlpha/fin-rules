@@ -1,0 +1,14 @@
+.adyen.com
+.adyenpayments.com
+.authorize.net
+.block.xyz
+.chargebee.com
+.checkout.com
+.clover.com
+.cybersource.com
+.fiserv.com
+.recurly.com
+.squarecdn.com
+.squareup.com
+.vantiv.com
+.worldpay.com

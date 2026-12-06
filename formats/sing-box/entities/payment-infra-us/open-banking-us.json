@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain_suffix": [
+        "akoya.com",
+        "dwolla.com",
+        "envestnet.com",
+        "finicity.com",
+        "mx.com",
+        "nacha.org",
+        "yodlee.com"
+      ]
+    }
+  ]
+}

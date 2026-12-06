@@ -1,0 +1,7 @@
+degiro.eu
+degiro.nl
+etoro.com
+home.saxo
+ig.com
+saxobank.com
+trading212.com

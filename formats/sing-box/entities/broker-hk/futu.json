@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain_suffix": [
+        "futuhk.com",
+        "futunn.com",
+        "futustatic.com"
+      ]
+    }
+  ]
+}

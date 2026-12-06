@@ -1,0 +1,10 @@
+.barclays.co.uk
+.chase.co.uk
+.hsbc.co.uk
+.lloydsbank.co.uk
+.lloydsbank.com
+.monzo.com
+.nationwide.co.uk
+.natwest.com
+.santander.co.uk
+.starlingbank.com

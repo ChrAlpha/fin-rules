@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain_suffix": [
+        "bmo.com",
+        "cibc.com",
+        "rbc.com",
+        "rbcroyalbank.com",
+        "scotiabank.com",
+        "td.com",
+        "tdcanadatrust.com",
+        "wealthsimple.com"
+      ]
+    }
+  ]
+}

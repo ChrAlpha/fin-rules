@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain_suffix": [
+        "chase.com",
+        "chasecdn.com",
+        "chasepaymentech.com",
+        "jpmorgan.com",
+        "jpmorganchase.com"
+      ]
+    }
+  ]
+}

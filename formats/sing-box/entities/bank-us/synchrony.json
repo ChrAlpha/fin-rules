@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain_suffix": [
+        "mysynchrony.com",
+        "syf.com",
+        "synchrony.com",
+        "synchronybank.com"
+      ]
+    }
+  ]
+}

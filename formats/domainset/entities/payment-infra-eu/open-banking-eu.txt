@@ -1,0 +1,7 @@
+.gocardless.com
+.saltedge.com
+.tink.com
+.tink.se
+.truelayer-sandbox.com
+.truelayer.com
+.yapily.com

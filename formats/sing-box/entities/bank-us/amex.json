@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain_suffix": [
+        "aexp-static.com",
+        "aexp.com",
+        "americanexpress.com",
+        "amex.com"
+      ]
+    }
+  ]
+}

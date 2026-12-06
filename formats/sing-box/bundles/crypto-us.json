@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain_suffix": [
+        "coinbase-corp.com",
+        "coinbase.com",
+        "kraken.com"
+      ]
+    }
+  ]
+}

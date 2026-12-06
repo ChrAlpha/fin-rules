@@ -1,0 +1,8 @@
+.bill.com
+.brex.com
+.cash.app
+.cash.me
+.divvy.co
+.mercury.com
+.ramp.com
+.relayfi.com

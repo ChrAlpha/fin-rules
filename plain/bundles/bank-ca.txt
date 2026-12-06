@@ -1,0 +1,8 @@
+bmo.com
+cibc.com
+rbc.com
+rbcroyalbank.com
+scotiabank.com
+td.com
+tdcanadatrust.com
+wealthsimple.com

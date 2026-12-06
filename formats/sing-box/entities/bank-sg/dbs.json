@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain_suffix": [
+        "dbs.com",
+        "dbs.com.sg",
+        "posb.com.sg"
+      ]
+    }
+  ]
+}

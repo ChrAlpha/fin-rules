@@ -1,0 +1,18 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain_suffix": [
+        "alloy.com",
+        "arkoselabs.com",
+        "forter.com",
+        "kount.com",
+        "online-metrix.net",
+        "riskified.com",
+        "sardine.ai",
+        "sift.com",
+        "socure.com"
+      ]
+    }
+  ]
+}

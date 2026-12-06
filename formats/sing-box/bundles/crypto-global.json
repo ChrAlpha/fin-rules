@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain_suffix": [
+        "binance.com",
+        "binance.me",
+        "bnbstatic.com",
+        "bybit.com",
+        "bycsi.com",
+        "okex.com",
+        "okx.com"
+      ]
+    }
+  ]
+}

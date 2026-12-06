@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain_suffix": [
+        "futuhk.com",
+        "futunn.com",
+        "futustatic.com",
+        "itiger.com",
+        "laohu8.com",
+        "lbkrs.com",
+        "longbridge.hk",
+        "longbridge.sg",
+        "tigerbrokers.com.hk",
+        "usmart.hk",
+        "yxzq.com"
+      ]
+    }
+  ]
+}

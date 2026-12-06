@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain_suffix": [
+        "mox.com",
+        "moxbank.com",
+        "za.group",
+        "zabank.com",
+        "zaticdn.com"
+      ]
+    }
+  ]
+}
