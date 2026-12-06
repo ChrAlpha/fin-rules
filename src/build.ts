@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadBundles, loadDenylist, loadEntities } from './loader.js';
+import { renderIndexHtml, type DatasetIndex, type IndexBundleItem, type IndexEntityItem } from './pages.js';
 import { minimizeDomainSet } from './trie.js';
 import { validateDataset } from './validate.js';
 import type { DomainEntry } from './types.js';
@@ -96,7 +97,7 @@ export function buildDataset(rootDir: string, outDir = path.join(rootDir, 'dist'
   fs.rmSync(outDir, { recursive: true, force: true });
   fs.mkdirSync(outDir, { recursive: true });
 
-  const entityMetadata: Array<Record<string, unknown>> = [];
+  const entityMetadata: IndexEntityItem[] = [];
   const entitiesByCategory = new Map<string, DomainEntry[]>();
 
   for (const entity of entities) {
@@ -124,7 +125,7 @@ export function buildDataset(rootDir: string, outDir = path.join(rootDir, 'dist'
     entitiesByCategory.set(entity.category, catList);
   }
 
-  const bundleMetadata: Array<Record<string, unknown>> = [];
+  const bundleMetadata: IndexBundleItem[] = [];
   for (const [bundleName, def] of Object.entries(bundles.bundles)) {
     const combined: DomainEntry[] = [];
     for (const cat of def.include_categories) {
@@ -149,7 +150,7 @@ export function buildDataset(rootDir: string, outDir = path.join(rootDir, 'dist'
     });
   }
 
-  const index = {
+  const index: DatasetIndex = {
     generated_at: new Date().toISOString(),
     entity_count: entityMetadata.length,
     bundle_count: bundleMetadata.length,
@@ -158,6 +159,8 @@ export function buildDataset(rootDir: string, outDir = path.join(rootDir, 'dist'
   };
 
   writeFileEnsureDir(path.join(outDir, 'metadata', 'index.json'), JSON.stringify(index, null, 2) + '\n');
+  writeFileEnsureDir(path.join(outDir, 'index.html'), renderIndexHtml(index));
+  writeFileEnsureDir(path.join(outDir, '.nojekyll'), '');
 
   return {
     entityCount: entityMetadata.length,
