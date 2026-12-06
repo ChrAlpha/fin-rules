@@ -1,0 +1,9 @@
+id: endowus
+name: Endowus
+category: broker-sg
+region: SG
+website: https://endowus.com
+domains:
+  - domain: endowus.com
+    role: primary
+    note: Endowus primary domain

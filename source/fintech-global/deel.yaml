@@ -1,0 +1,12 @@
+id: deel
+name: Deel
+category: fintech-global
+region: GLOBAL
+website: https://www.deel.com
+domains:
+  - domain: deel.com
+    role: primary
+    note: Primary global payroll and contractor payments platform
+  - domain: letsdeel.com
+    role: legacy
+    note: Legacy Deel application domain

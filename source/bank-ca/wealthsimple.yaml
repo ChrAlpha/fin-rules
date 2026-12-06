@@ -1,0 +1,9 @@
+id: wealthsimple
+name: Wealthsimple
+category: bank-ca
+region: CA
+website: https://www.wealthsimple.com
+domains:
+  - domain: wealthsimple.com
+    role: primary
+    note: Wealthsimple primary domain

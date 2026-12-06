@@ -1,0 +1,9 @@
+id: nab
+name: National Australia Bank
+category: bank-au
+region: AU
+website: https://www.nab.com.au
+domains:
+  - domain: nab.com.au
+    role: primary
+    note: NAB Australia primary domain

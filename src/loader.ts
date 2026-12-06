@@ -3,9 +3,17 @@ import path from 'node:path';
 import { parse } from 'yaml';
 import type {
   BundlesConfig,
+  ConfidenceLevel,
   DenylistConfig,
+  DenylistEntry,
+  DenylistPolicy,
   DomainEntry,
+  DomainRole,
   EntitySource,
+  Provenance,
+  ProvenanceMethod,
+  UpstreamEntry,
+  UpstreamProvider,
   UpstreamsConfig,
 } from './types.js';
 
@@ -15,10 +23,16 @@ function readYamlFile<T>(filePath: string): T {
 }
 
 export function loadDenylist(rootDir: string): DenylistConfig {
-  const data = readYamlFile<DenylistConfig>(path.join(rootDir, 'config', 'denylist.yaml'));
-  return {
-    domains: Array.isArray(data?.domains) ? data.domains : [],
-  };
+  const data = readYamlFile<{ domains?: Array<Record<string, unknown>> }>(
+    path.join(rootDir, 'config', 'denylist.yaml'),
+  );
+  const rawDomains = Array.isArray(data?.domains) ? data.domains : [];
+  const domains: DenylistEntry[] = rawDomains.map((item) => ({
+    domain: String(item.domain ?? ''),
+    reason: String(item.reason ?? ''),
+    policy: (item.policy === 'exact-only' ? 'exact-only' : 'block') as DenylistPolicy,
+  }));
+  return { domains };
 }
 
 export function loadBundles(rootDir: string): BundlesConfig {
@@ -30,9 +44,41 @@ export function loadBundles(rootDir: string): BundlesConfig {
 }
 
 export function loadUpstreams(rootDir: string): UpstreamsConfig {
-  const data = readYamlFile<UpstreamsConfig>(path.join(rootDir, 'config', 'upstreams.yaml'));
+  const data = readYamlFile<{ upstreams?: Array<Record<string, unknown>> }>(
+    path.join(rootDir, 'config', 'upstreams.yaml'),
+  );
+  const rawUpstreams = Array.isArray(data?.upstreams) ? data.upstreams : [];
+  const upstreams: UpstreamEntry[] = rawUpstreams.map((item) => {
+    const entry: UpstreamEntry = {
+      entity: String(item.entity ?? ''),
+      provider: String(item.provider ?? 'v2fly-dlc') as UpstreamProvider,
+      url: String(item.url ?? ''),
+    };
+    if (typeof item.followIncludes === 'boolean') {
+      entry.followIncludes = item.followIncludes;
+    }
+    if (Array.isArray(item.allowTlds)) {
+      entry.allowTlds = item.allowTlds.map(String);
+    }
+    if (Array.isArray(item.excludePatterns)) {
+      entry.excludePatterns = item.excludePatterns.map(String);
+    }
+    return entry;
+  });
+  return { upstreams };
+}
+
+function parseProvenance(raw: unknown): Provenance | undefined {
+  if (!raw || typeof raw !== 'object') {
+    return undefined;
+  }
+  const obj = raw as Record<string, unknown>;
+  if (obj.method === undefined && obj.ref === undefined) {
+    return undefined;
+  }
   return {
-    upstreams: Array.isArray(data?.upstreams) ? data.upstreams : [],
+    method: String(obj.method ?? '') as ProvenanceMethod,
+    ref: String(obj.ref ?? ''),
   };
 }
 
@@ -72,6 +118,13 @@ export function loadEntities(rootDir: string): EntitySource[] {
           type: entry.type === 'exact' ? 'exact' : 'suffix',
           note: entry.note ? String(entry.note) : undefined,
           source: entry.source ? String(entry.source) : undefined,
+          role: entry.role !== undefined ? (String(entry.role) as DomainRole) : undefined,
+          confidence:
+            entry.confidence !== undefined
+              ? (String(entry.confidence) as ConfidenceLevel)
+              : undefined,
+          verified_at: entry.verified_at !== undefined ? String(entry.verified_at) : undefined,
+          provenance: parseProvenance(entry.provenance),
         };
       });
 

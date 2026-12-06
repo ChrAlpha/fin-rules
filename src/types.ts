@@ -1,10 +1,41 @@
 export type DomainMatchType = 'suffix' | 'exact';
 
+export type DomainRole =
+  | 'primary'
+  | 'api'
+  | 'static'
+  | 'auth'
+  | '3ds'
+  | 'kyc'
+  | 'legacy'
+  | 'shortlink';
+
+export type ConfidenceLevel = 'high' | 'medium' | 'low';
+
+export type ProvenanceMethod =
+  | 'official-docs'
+  | 'ct-log'
+  | 'upstream-dlc'
+  | 'upstream-list'
+  | 'csp'
+  | 'dns-spf'
+  | 'registry'
+  | 'manual';
+
+export interface Provenance {
+  method: ProvenanceMethod;
+  ref: string;
+}
+
 export interface DomainEntry {
   domain: string;
   type: DomainMatchType;
   note?: string;
   source?: string;
+  role?: DomainRole;
+  confidence?: ConfidenceLevel;
+  verified_at?: string;
+  provenance?: Provenance;
 }
 
 export interface EntitySource {
@@ -32,19 +63,31 @@ export interface BundlesConfig {
   bundles: Record<string, BundleDefinition>;
 }
 
+export type DenylistPolicy = 'block' | 'exact-only';
+
 export interface DenylistEntry {
   domain: string;
   reason: string;
+  policy?: DenylistPolicy;
 }
 
 export interface DenylistConfig {
   domains: DenylistEntry[];
 }
 
+export type UpstreamProvider =
+  | 'v2fly-dlc'
+  | 'classical-list'
+  | 'plain-domain'
+  | 'vendor-json';
+
 export interface UpstreamEntry {
   entity: string;
-  provider: 'v2fly-dlc';
+  provider: UpstreamProvider;
   url: string;
+  followIncludes?: boolean;
+  allowTlds?: string[];
+  excludePatterns?: string[];
 }
 
 export interface UpstreamsConfig {

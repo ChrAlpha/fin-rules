@@ -1,0 +1,9 @@
+id: wealthfront
+name: Wealthfront
+category: broker-us
+region: US
+website: https://www.wealthfront.com
+domains:
+  - domain: wealthfront.com
+    role: primary
+    note: Primary Wealthfront investing and cash account domain

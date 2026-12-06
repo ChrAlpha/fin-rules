@@ -1,0 +1,9 @@
+id: firstrade
+name: Firstrade
+category: broker-us
+region: US
+website: https://www.firstrade.com
+domains:
+  - domain: firstrade.com
+    role: primary
+    note: Primary Firstrade brokerage domain

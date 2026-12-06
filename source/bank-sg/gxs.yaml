@@ -1,0 +1,9 @@
+id: gxs
+name: GXS Bank
+category: bank-sg
+region: SG
+website: https://www.gxs.com.sg
+domains:
+  - domain: gxs.com.sg
+    role: primary
+    note: GXS Bank Singapore primary domain

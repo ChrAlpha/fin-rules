@@ -1,0 +1,9 @@
+id: citibank-sg
+name: Citibank Singapore
+category: bank-sg
+region: SG
+website: https://www.citibank.com.sg
+domains:
+  - domain: citibank.com.sg
+    role: primary
+    note: Citibank Singapore primary domain

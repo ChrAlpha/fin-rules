@@ -1,0 +1,18 @@
+id: synchrony
+name: Synchrony Financial
+category: bank-us
+region: US
+website: https://www.synchrony.com
+domains:
+  - domain: synchrony.com
+    role: primary
+    note: Primary Synchrony Financial domain
+  - domain: synchronybank.com
+    role: primary
+    note: Synchrony Bank online banking
+  - domain: mysynchrony.com
+    role: auth
+    note: Synchrony cardholder account portal
+  - domain: syf.com
+    role: shortlink
+    note: Synchrony short and corporate domain

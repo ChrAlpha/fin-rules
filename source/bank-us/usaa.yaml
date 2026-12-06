@@ -1,0 +1,9 @@
+id: usaa
+name: USAA
+category: bank-us
+region: US
+website: https://www.usaa.com
+domains:
+  - domain: usaa.com
+    role: primary
+    note: Primary USAA banking and insurance domain

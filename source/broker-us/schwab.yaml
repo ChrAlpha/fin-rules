@@ -5,4 +5,11 @@ region: US
 website: https://www.schwab.com
 domains:
   - domain: schwab.com
+    role: primary
     note: Primary brokerage domain
+  - domain: schwabcdn.com
+    role: static
+    note: Schwab static assets and web resources
+  - domain: thinkorswim.com
+    role: primary
+    note: thinkorswim trading platform (Charles Schwab)

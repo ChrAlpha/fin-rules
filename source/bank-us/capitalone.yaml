@@ -5,6 +5,11 @@ region: US
 website: https://www.capitalone.com
 domains:
   - domain: capitalone.com
+    role: primary
     note: Primary banking domain
   - domain: capitalone360.com
+    role: primary
     note: Capital One 360 online banking
+  - domain: capitalone.io
+    role: api
+    note: Capital One developer and API endpoints

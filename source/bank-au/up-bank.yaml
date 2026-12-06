@@ -1,0 +1,9 @@
+id: up-bank
+name: Up Bank
+category: bank-au
+region: AU
+website: https://up.com.au
+domains:
+  - domain: up.com.au
+    role: primary
+    note: Up Bank Australia primary domain

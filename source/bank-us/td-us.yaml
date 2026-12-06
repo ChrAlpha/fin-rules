@@ -1,0 +1,9 @@
+id: td-us
+name: TD Bank (US)
+category: bank-us
+region: US
+website: https://www.td.com/us/en/personal-banking
+domains:
+  - domain: tdbank.com
+    role: primary
+    note: TD Bank US retail banking domain

@@ -1,0 +1,9 @@
+id: mufg
+name: MUFG Bank
+category: bank-jp
+region: JP
+website: https://www.bk.mufg.jp
+domains:
+  - domain: mufg.jp
+    role: primary
+    note: MUFG Group and MUFG Bank (bk.mufg.jp) primary domain

@@ -1,0 +1,9 @@
+id: abnamro
+name: ABN AMRO
+category: bank-eu
+region: EU
+website: https://www.abnamro.nl
+domains:
+  - domain: abnamro.nl
+    role: primary
+    note: ABN AMRO Netherlands primary domain

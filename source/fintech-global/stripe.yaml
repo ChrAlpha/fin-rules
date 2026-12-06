@@ -1,0 +1,21 @@
+id: stripe
+name: Stripe
+category: fintech-global
+region: GLOBAL
+website: https://stripe.com
+domains:
+  - domain: stripe.com
+    role: primary
+    note: Primary platform and API domain
+  - domain: stripe.network
+    role: api
+    note: Stripe.js telemetry and fraud signals
+  - domain: stripecdn.com
+    role: static
+    note: Static assets and checkout resources
+  - domain: link.com
+    role: auth
+    note: Stripe Link one-click checkout
+  - domain: stripe.dev
+    role: primary
+    note: Stripe developer documentation and tools

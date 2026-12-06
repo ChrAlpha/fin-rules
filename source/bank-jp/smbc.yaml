@@ -1,0 +1,9 @@
+id: smbc
+name: Sumitomo Mitsui Banking Corporation
+category: bank-jp
+region: JP
+website: https://www.smbc.co.jp
+domains:
+  - domain: smbc.co.jp
+    role: primary
+    note: SMBC primary domain

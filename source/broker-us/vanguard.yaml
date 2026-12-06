@@ -1,0 +1,9 @@
+id: vanguard
+name: Vanguard
+category: broker-us
+region: US
+website: https://investor.vanguard.com
+domains:
+  - domain: vanguard.com
+    role: primary
+    note: Primary Vanguard brokerage and funds domain

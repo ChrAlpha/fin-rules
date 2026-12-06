@@ -1,0 +1,9 @@
+id: ig
+name: IG Group
+category: broker-global
+region: GLOBAL
+website: https://www.ig.com
+domains:
+  - domain: ig.com
+    role: primary
+    note: IG Group primary domain

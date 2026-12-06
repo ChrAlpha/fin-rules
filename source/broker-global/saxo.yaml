@@ -1,0 +1,12 @@
+id: saxo
+name: Saxo Bank
+category: broker-global
+region: GLOBAL
+website: https://www.home.saxo
+domains:
+  - domain: home.saxo
+    role: primary
+    note: Saxo Bank primary portal domain
+  - domain: saxobank.com
+    role: primary
+    note: Saxo Bank corporate domain

@@ -1,0 +1,9 @@
+id: brex
+name: Brex
+category: fintech-us
+region: US
+website: https://www.brex.com
+domains:
+  - domain: brex.com
+    role: primary
+    note: Primary corporate spend and treasury platform

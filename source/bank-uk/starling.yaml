@@ -1,0 +1,9 @@
+id: starling
+name: Starling Bank
+category: bank-uk
+region: UK
+website: https://www.starlingbank.com
+domains:
+  - domain: starlingbank.com
+    role: primary
+    note: Starling Bank primary domain

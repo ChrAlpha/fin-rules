@@ -1,9 +1,24 @@
 import path from 'node:path';
+import { parse as parseDomain } from 'tldts';
 import { loadBundles, loadDenylist, loadEntities } from './loader.js';
 import { DomainSuffixTrie } from './trie.js';
 import type { BundlesConfig, DenylistConfig, EntitySource, ValidationIssue } from './types.js';
 
 const DOMAIN_REGEX = /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/;
+const DATE_YYYY_MM_DD_REGEX = /^\d{4}-\d{2}-\d{2}$/;
+
+const VALID_ROLES = new Set([
+  'primary',
+  'api',
+  'static',
+  'auth',
+  '3ds',
+  'kyc',
+  'legacy',
+  'shortlink',
+]);
+
+const VALID_CONFIDENCE_LEVELS = new Set(['high', 'medium', 'low']);
 
 export function isValidDomain(domain: string): boolean {
   return domain.length <= 253 && DOMAIN_REGEX.test(domain);
@@ -15,7 +30,9 @@ export function validateDataset(
   denylist: DenylistConfig,
 ): ValidationIssue[] {
   const issues: ValidationIssue[] = [];
-  const denylistTrie = new DomainSuffixTrie();
+  const blockDenylistTrie = new DomainSuffixTrie();
+  const exactOnlyDenylistTrie = new DomainSuffixTrie();
+  const exactOnlyRoots = new Map<string, string>();
 
   for (const item of denylist.domains) {
     if (!isValidDomain(item.domain)) {
@@ -26,11 +43,18 @@ export function validateDataset(
       });
       continue;
     }
-    denylistTrie.insert(item.domain, `${item.domain} (${item.reason})`);
+    const label = `${item.domain} (${item.reason})`;
+    if (item.policy === 'exact-only') {
+      exactOnlyDenylistTrie.insert(item.domain, label);
+      exactOnlyRoots.set(item.domain, label);
+    } else {
+      blockDenylistTrie.insert(item.domain, label);
+    }
   }
 
   const categories = new Set<string>();
   const domainToCategories = new Map<string, Set<string>>();
+  const domainToEntities = new Map<string, Set<string>>();
 
   for (const entity of entities) {
     const expectedCategory = path.basename(path.dirname(entity.filePath));
@@ -88,6 +112,45 @@ export function validateDataset(
         continue;
       }
 
+      if (entry.type === 'suffix') {
+        const parsed = parseDomain(entry.domain);
+        if (parsed.publicSuffix === entry.domain || !parsed.domain) {
+          issues.push({
+            level: 'error',
+            code: 'PUBLIC_SUFFIX_NOT_ALLOWED',
+            message: `Suffix domain "${entry.domain}" is a public suffix and cannot be used as a suffix rule`,
+            filePath: entity.filePath,
+          });
+        }
+      }
+
+      if (entry.role !== undefined && !VALID_ROLES.has(entry.role)) {
+        issues.push({
+          level: 'error',
+          code: 'INVALID_DOMAIN_ROLE',
+          message: `Domain "${entry.domain}" has invalid role "${entry.role}"`,
+          filePath: entity.filePath,
+        });
+      }
+
+      if (entry.confidence !== undefined && !VALID_CONFIDENCE_LEVELS.has(entry.confidence)) {
+        issues.push({
+          level: 'error',
+          code: 'INVALID_CONFIDENCE_LEVEL',
+          message: `Domain "${entry.domain}" has invalid confidence "${entry.confidence}"`,
+          filePath: entity.filePath,
+        });
+      }
+
+      if (entry.verified_at !== undefined && !DATE_YYYY_MM_DD_REGEX.test(entry.verified_at)) {
+        issues.push({
+          level: 'error',
+          code: 'INVALID_VERIFIED_AT',
+          message: `Domain "${entry.domain}" has invalid verified_at "${entry.verified_at}" (expected YYYY-MM-DD)`,
+          filePath: entity.filePath,
+        });
+      }
+
       const key = `${entry.type}:${entry.domain}`;
       if (seenInEntity.has(key)) {
         issues.push({
@@ -99,14 +162,34 @@ export function validateDataset(
       }
       seenInEntity.add(key);
 
-      const denied = denylistTrie.findCoveringSuffix(entry.domain);
-      if (denied) {
+      const blocked = blockDenylistTrie.findCoveringSuffix(entry.domain);
+      if (blocked) {
         issues.push({
           level: 'error',
           code: 'DENYLIST_MATCH',
-          message: `Domain "${entry.domain}" matches denylist entry: ${denied}`,
+          message: `Domain "${entry.domain}" matches denylist entry: ${blocked}`,
           filePath: entity.filePath,
         });
+      } else if (entry.type === 'suffix') {
+        const exactOnlyMatch = exactOnlyDenylistTrie.findCoveringSuffix(entry.domain);
+        if (exactOnlyMatch) {
+          issues.push({
+            level: 'error',
+            code: 'DENYLIST_EXACT_ONLY',
+            message: `Suffix domain "${entry.domain}" matches exact-only denylist entry: ${exactOnlyMatch}`,
+            filePath: entity.filePath,
+          });
+        }
+      } else {
+        const exactOnlyRoot = exactOnlyRoots.get(entry.domain);
+        if (exactOnlyRoot) {
+          issues.push({
+            level: 'error',
+            code: 'DENYLIST_EXACT_ONLY',
+            message: `Exact domain "${entry.domain}" cannot match exact-only denylist root: ${exactOnlyRoot}`,
+            filePath: entity.filePath,
+          });
+        }
       }
 
       if (entry.type === 'suffix') {
@@ -119,6 +202,13 @@ export function validateDataset(
         domainToCategories.set(entry.domain, catSet);
       }
       catSet.add(entity.category);
+
+      let entitySet = domainToEntities.get(entry.domain);
+      if (!entitySet) {
+        entitySet = new Set();
+        domainToEntities.set(entry.domain, entitySet);
+      }
+      entitySet.add(`${entity.category}/${entity.id}`);
     }
 
     // Check for redundant subdomains within the same entity.
@@ -140,17 +230,31 @@ export function validateDataset(
   }
 
   // Check exclusive group conflicts.
+  const exclusiveConflictDomains = new Set<string>();
   for (const group of bundles.exclusive_groups) {
     const groupCategories = new Set(group.categories);
     for (const [domain, cats] of domainToCategories.entries()) {
       const matched = Array.from(cats).filter((c) => groupCategories.has(c));
       if (matched.length > 1) {
+        exclusiveConflictDomains.add(domain);
         issues.push({
           level: 'error',
           code: 'EXCLUSIVE_GROUP_CONFLICT',
           message: `Domain "${domain}" appears in mutually exclusive categories [${matched.join(', ')}] (group: ${group.name})`,
         });
       }
+    }
+  }
+
+  // Emit warnings for cross-entity duplicates outside exclusive-group errors.
+  for (const [domain, ownerSet] of domainToEntities.entries()) {
+    if (ownerSet.size > 1 && !exclusiveConflictDomains.has(domain)) {
+      const owners = Array.from(ownerSet).sort();
+      issues.push({
+        level: 'warning',
+        code: 'CROSS_ENTITY_DUPLICATE',
+        message: `Domain "${domain}" appears in multiple entities: [${owners.join(', ')}]`,
+      });
     }
   }
 

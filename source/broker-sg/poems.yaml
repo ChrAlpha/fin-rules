@@ -1,0 +1,12 @@
+id: poems
+name: PhillipCapital POEMS
+category: broker-sg
+region: SG
+website: https://www.poems.com.sg
+domains:
+  - domain: poems.com.sg
+    role: primary
+    note: POEMS online trading primary domain
+  - domain: phillip.com.sg
+    role: primary
+    note: PhillipCapital Singapore domain

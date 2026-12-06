@@ -1,0 +1,15 @@
+id: futu
+name: Futu Securities
+category: broker-hk
+region: HK
+website: https://www.futuhk.com
+domains:
+  - domain: futunn.com
+    role: primary
+    note: Futu Niuniu primary domain
+  - domain: futuhk.com
+    role: primary
+    note: Futu Securities Hong Kong domain
+  - domain: futustatic.com
+    role: static
+    note: Futu static assets CDN domain

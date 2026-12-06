@@ -1,0 +1,12 @@
+id: payoneer
+name: Payoneer
+category: fintech-global
+region: GLOBAL
+website: https://www.payoneer.com
+domains:
+  - domain: payoneer.com
+    role: primary
+    note: Primary cross-border payments platform
+  - domain: optile.net
+    role: api
+    note: Payoneer Checkout payment gateway (formerly optile)

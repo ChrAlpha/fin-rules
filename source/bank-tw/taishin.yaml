@@ -1,0 +1,9 @@
+id: taishin
+name: Taishin Bank
+category: bank-tw
+region: TW
+website: https://www.taishinbank.com.tw
+domains:
+  - domain: taishinbank.com.tw
+    role: primary
+    note: Taishin Bank primary domain

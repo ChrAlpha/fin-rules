@@ -1,0 +1,12 @@
+id: td-ca
+name: TD Canada Trust
+category: bank-ca
+region: CA
+website: https://www.td.com
+domains:
+  - domain: td.com
+    role: primary
+    note: TD Bank Group primary domain
+  - domain: tdcanadatrust.com
+    role: primary
+    note: TD Canada Trust retail banking domain

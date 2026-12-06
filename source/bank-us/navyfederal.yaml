@@ -1,0 +1,9 @@
+id: navyfederal
+name: Navy Federal Credit Union
+category: bank-us
+region: US
+website: https://www.navyfederal.org
+domains:
+  - domain: navyfederal.org
+    role: primary
+    note: Primary Navy Federal Credit Union banking domain

@@ -1,0 +1,26 @@
+id: open-banking-eu
+name: European Open Banking Infrastructure
+category: payment-infra-eu
+region: EU
+domains:
+  - domain: tink.com
+    role: api
+    note: Tink Open Banking platform (Visa)
+  - domain: tink.se
+    role: legacy
+    note: Tink legacy domain
+  - domain: truelayer.com
+    role: api
+    note: TrueLayer Open Banking API and auth
+  - domain: truelayer-sandbox.com
+    role: api
+    note: TrueLayer sandbox environment
+  - domain: yapily.com
+    role: api
+    note: Yapily Open Banking infrastructure
+  - domain: saltedge.com
+    role: api
+    note: Salt Edge Open Banking platform
+  - domain: gocardless.com
+    role: api
+    note: GoCardless bank-to-bank payments

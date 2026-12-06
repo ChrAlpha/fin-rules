@@ -1,0 +1,9 @@
+id: livi
+name: livi bank
+category: bank-hk
+region: HK
+website: https://www.livibank.com
+domains:
+  - domain: livibank.com
+    role: primary
+    note: livi bank primary domain

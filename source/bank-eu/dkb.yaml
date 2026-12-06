@@ -1,0 +1,9 @@
+id: dkb
+name: DKB
+category: bank-eu
+region: EU
+website: https://www.dkb.de
+domains:
+  - domain: dkb.de
+    role: primary
+    note: Deutsche Kreditbank primary domain

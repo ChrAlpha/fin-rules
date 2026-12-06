@@ -1,0 +1,9 @@
+id: mizuho
+name: Mizuho Bank
+category: bank-jp
+region: JP
+website: https://www.mizuhobank.co.jp
+domains:
+  - domain: mizuhobank.co.jp
+    role: primary
+    note: Mizuho Bank primary domain

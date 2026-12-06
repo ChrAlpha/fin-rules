@@ -1,0 +1,9 @@
+id: remitly
+name: Remitly
+category: fintech-global
+region: GLOBAL
+website: https://www.remitly.com
+domains:
+  - domain: remitly.com
+    role: primary
+    note: Primary international remittance platform

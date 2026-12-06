@@ -1,0 +1,15 @@
+id: truist
+name: Truist Bank
+category: bank-us
+region: US
+website: https://www.truist.com
+domains:
+  - domain: truist.com
+    role: primary
+    note: Primary Truist banking domain
+  - domain: bbt.com
+    role: legacy
+    note: Legacy BB&T banking domain
+  - domain: suntrust.com
+    role: legacy
+    note: Legacy SunTrust banking domain

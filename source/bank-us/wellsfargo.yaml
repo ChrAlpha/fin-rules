@@ -5,8 +5,14 @@ region: US
 website: https://www.wellsfargo.com
 domains:
   - domain: wellsfargo.com
+    role: primary
     note: Primary banking domain
   - domain: wf.com
+    role: shortlink
     note: Mobile app and short domain
   - domain: wellsfargomedia.com
+    role: static
     note: Static media and assets
+  - domain: wellsfargoadvisors.com
+    role: primary
+    note: Wells Fargo Advisors wealth management

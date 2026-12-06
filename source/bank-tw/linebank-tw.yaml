@@ -1,0 +1,9 @@
+id: linebank-tw
+name: LINE Bank Taiwan
+category: bank-tw
+region: TW
+website: https://www.linebank.com.tw
+domains:
+  - domain: linebank.com.tw
+    role: primary
+    note: LINE Bank Taiwan primary domain

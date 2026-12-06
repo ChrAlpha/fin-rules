@@ -1,0 +1,9 @@
+id: trading212
+name: Trading 212
+category: broker-global
+region: GLOBAL
+website: https://www.trading212.com
+domains:
+  - domain: trading212.com
+    role: primary
+    note: Trading 212 primary domain

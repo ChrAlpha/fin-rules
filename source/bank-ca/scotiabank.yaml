@@ -1,0 +1,9 @@
+id: scotiabank
+name: Scotiabank
+category: bank-ca
+region: CA
+website: https://www.scotiabank.com
+domains:
+  - domain: scotiabank.com
+    role: primary
+    note: Scotiabank primary domain

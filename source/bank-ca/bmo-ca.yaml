@@ -1,0 +1,9 @@
+id: bmo-ca
+name: Bank of Montreal
+category: bank-ca
+region: CA
+website: https://www.bmo.com
+domains:
+  - domain: bmo.com
+    role: primary
+    note: BMO primary domain

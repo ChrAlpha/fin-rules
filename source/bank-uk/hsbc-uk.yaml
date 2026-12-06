@@ -1,0 +1,9 @@
+id: hsbc-uk
+name: HSBC UK
+category: bank-uk
+region: UK
+website: https://www.hsbc.co.uk
+domains:
+  - domain: hsbc.co.uk
+    role: primary
+    note: HSBC UK primary domain

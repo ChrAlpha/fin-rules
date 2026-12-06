@@ -1,0 +1,9 @@
+id: dbs-hk
+name: DBS Bank Hong Kong
+category: bank-hk
+region: HK
+website: https://www.dbs.com.hk
+domains:
+  - domain: dbs.com.hk
+    role: primary
+    note: DBS Hong Kong primary domain

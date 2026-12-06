@@ -1,0 +1,9 @@
+id: barclays
+name: Barclays
+category: bank-uk
+region: UK
+website: https://www.barclays.co.uk
+domains:
+  - domain: barclays.co.uk
+    role: primary
+    note: Barclays UK primary domain

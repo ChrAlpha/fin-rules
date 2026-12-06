@@ -1,0 +1,9 @@
+id: worldremit
+name: WorldRemit
+category: fintech-global
+region: GLOBAL
+website: https://www.worldremit.com
+domains:
+  - domain: worldremit.com
+    role: primary
+    note: Primary international money transfer platform

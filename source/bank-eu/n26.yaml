@@ -1,0 +1,9 @@
+id: n26
+name: N26
+category: bank-eu
+region: EU
+website: https://n26.com
+domains:
+  - domain: n26.com
+    role: primary
+    note: N26 primary domain

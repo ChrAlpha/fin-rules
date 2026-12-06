@@ -1,0 +1,12 @@
+id: rbc
+name: Royal Bank of Canada
+category: bank-ca
+region: CA
+website: https://www.rbcroyalbank.com
+domains:
+  - domain: rbcroyalbank.com
+    role: primary
+    note: RBC Royal Bank primary domain
+  - domain: rbc.com
+    role: primary
+    note: RBC corporate domain

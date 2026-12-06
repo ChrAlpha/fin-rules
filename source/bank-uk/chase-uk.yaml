@@ -1,0 +1,9 @@
+id: chase-uk
+name: Chase UK
+category: bank-uk
+region: UK
+website: https://www.chase.co.uk
+domains:
+  - domain: chase.co.uk
+    role: primary
+    note: Chase UK primary domain

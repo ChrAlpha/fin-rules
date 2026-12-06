@@ -1,0 +1,9 @@
+id: antbank
+name: Ant Bank (Hong Kong)
+category: bank-hk
+region: HK
+website: https://www.antbank.hk
+domains:
+  - domain: antbank.hk
+    role: primary
+    note: Ant Bank Hong Kong primary domain

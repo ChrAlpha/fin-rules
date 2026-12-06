@@ -10,10 +10,14 @@
     "build": "tsx src/cli.ts build",
     "check:dns": "tsx src/cli.ts check-dns",
     "check:upstream": "tsx src/cli.ts check-upstream",
+    "discover:passive": "tsx src/cli.ts discover-passive",
+    "discover:ct": "tsx src/cli.ts discover-ct",
+    "check:diff": "tsx src/cli.ts check-diff",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "tldts": "^7.6.4",
     "yaml": "^2.7.0"
   },
   "devDependencies": {

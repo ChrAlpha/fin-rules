@@ -1,0 +1,9 @@
+id: maybank-sg
+name: Maybank Singapore
+category: bank-sg
+region: SG
+website: https://www.maybank2u.com.sg
+domains:
+  - domain: maybank2u.com.sg
+    role: primary
+    note: Maybank Singapore online banking domain

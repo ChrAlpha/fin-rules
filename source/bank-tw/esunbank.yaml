@@ -1,0 +1,9 @@
+id: esunbank
+name: E.SUN Bank
+category: bank-tw
+region: TW
+website: https://www.esunbank.com.tw
+domains:
+  - domain: esunbank.com.tw
+    role: primary
+    note: E.SUN Bank primary domain

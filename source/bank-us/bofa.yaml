@@ -5,10 +5,17 @@ region: US
 website: https://www.bankofamerica.com
 domains:
   - domain: bankofamerica.com
+    role: primary
     note: Primary retail banking domain
   - domain: bofa.com
+    role: shortlink
     note: Short domain
   - domain: bac-assets.com
+    role: static
     note: Static assets and resource domain
   - domain: ml.com
+    role: primary
     note: Merrill wealth management
+  - domain: merrilledge.com
+    role: primary
+    note: Merrill Edge online brokerage

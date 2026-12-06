@@ -1,0 +1,12 @@
+id: usmart
+name: uSMART Securities
+category: broker-hk
+region: HK
+website: https://www.usmart.hk
+domains:
+  - domain: usmart.hk
+    role: primary
+    note: uSMART Hong Kong primary domain
+  - domain: yxzq.com
+    role: primary
+    note: uSMART Yingxin Securities domain

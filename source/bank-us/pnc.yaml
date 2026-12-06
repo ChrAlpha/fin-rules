@@ -1,0 +1,9 @@
+id: pnc
+name: PNC Bank
+category: bank-us
+region: US
+website: https://www.pnc.com
+domains:
+  - domain: pnc.com
+    role: primary
+    note: Primary PNC retail and corporate banking domain

@@ -1,0 +1,9 @@
+id: bmo-us
+name: BMO Bank (US)
+category: bank-us
+region: US
+website: https://www.bmo.com/en-us/main/personal/
+domains:
+  - domain: bmoharris.com
+    role: primary
+    note: BMO US retail banking domain (formerly BMO Harris)

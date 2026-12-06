@@ -1,0 +1,9 @@
+id: relay
+name: Relay Financial
+category: fintech-us
+region: US
+website: https://relayfi.com
+domains:
+  - domain: relayfi.com
+    role: primary
+    note: Primary business banking platform

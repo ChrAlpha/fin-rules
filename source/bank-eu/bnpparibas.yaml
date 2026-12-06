@@ -1,0 +1,12 @@
+id: bnpparibas
+name: BNP Paribas
+category: bank-eu
+region: EU
+website: https://group.bnpparibas
+domains:
+  - domain: bnpparibas.com
+    role: primary
+    note: BNP Paribas corporate domain
+  - domain: mabanque.bnpparibas
+    role: primary
+    note: BNP Paribas France retail banking domain
