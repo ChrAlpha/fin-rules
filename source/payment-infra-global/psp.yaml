@@ -3,6 +3,7 @@ name: Global Payment Service Providers (PSP)
 category: payment-infra-global
 region: GLOBAL
 website: https://www.adyen.com
+coverage: partial
 domains:
   - domain: adyen.com
     role: primary

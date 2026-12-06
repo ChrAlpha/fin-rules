@@ -3,6 +3,7 @@ name: United Overseas Bank
 category: bank-sg
 region: SG
 website: https://www.uob.com.sg
+coverage: stub
 domains:
   - domain: uob.com.sg
     role: primary

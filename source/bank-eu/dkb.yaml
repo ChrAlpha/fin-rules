@@ -3,6 +3,7 @@ name: DKB
 category: bank-eu
 region: EU
 website: https://www.dkb.de
+coverage: stub
 domains:
   - domain: dkb.de
     role: primary

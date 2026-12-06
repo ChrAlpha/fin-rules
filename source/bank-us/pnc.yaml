@@ -3,6 +3,7 @@ name: PNC Bank
 category: bank-us
 region: US
 website: https://www.pnc.com
+coverage: stub
 domains:
   - domain: pnc.com
     role: primary

@@ -3,6 +3,7 @@ name: Fidelity Investments
 category: broker-us
 region: US
 website: https://www.fidelity.com
+coverage: partial
 domains:
   - domain: fidelity.com
     role: primary

@@ -3,6 +3,7 @@ name: DEGIRO
 category: broker-global
 region: GLOBAL
 website: https://www.degiro.eu
+coverage: stub
 domains:
   - domain: degiro.eu
     role: primary

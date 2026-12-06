@@ -3,6 +3,7 @@ name: WorldRemit
 category: fintech-global
 region: GLOBAL
 website: https://www.worldremit.com
+coverage: stub
 domains:
   - domain: worldremit.com
     role: primary

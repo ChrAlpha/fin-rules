@@ -3,6 +3,7 @@ name: Westpac
 category: bank-au
 region: AU
 website: https://www.westpac.com.au
+coverage: stub
 domains:
   - domain: westpac.com.au
     role: primary

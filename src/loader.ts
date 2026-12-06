@@ -2,8 +2,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parse } from 'yaml';
 import type {
+  BundleDefinition,
   BundlesConfig,
   ConfidenceLevel,
+  CoverageLevel,
   DenylistConfig,
   DenylistEntry,
   DenylistPolicy,
@@ -36,10 +38,28 @@ export function loadDenylist(rootDir: string): DenylistConfig {
 }
 
 export function loadBundles(rootDir: string): BundlesConfig {
-  const data = readYamlFile<BundlesConfig>(path.join(rootDir, 'config', 'bundles.yaml'));
+  const data = readYamlFile<{
+    exclusive_groups?: BundlesConfig['exclusive_groups'];
+    bundles?: Record<string, Record<string, unknown>>;
+  }>(path.join(rootDir, 'config', 'bundles.yaml'));
+
+  const bundles: Record<string, BundleDefinition> = {};
+  for (const [name, raw] of Object.entries(data?.bundles ?? {})) {
+    const def: BundleDefinition = {
+      description: String(raw?.description ?? ''),
+      include_categories: Array.isArray(raw?.include_categories)
+        ? raw.include_categories.map(String)
+        : [],
+    };
+    if (raw?.min_coverage !== undefined) {
+      def.min_coverage = String(raw.min_coverage) as CoverageLevel;
+    }
+    bundles[name] = def;
+  }
+
   return {
     exclusive_groups: Array.isArray(data?.exclusive_groups) ? data.exclusive_groups : [],
-    bundles: data?.bundles ?? {},
+    bundles,
   };
 }
 
@@ -134,6 +154,9 @@ export function loadEntities(rootDir: string): EntitySource[] {
         category: String(raw?.category ?? ''),
         region: String(raw?.region ?? ''),
         website: raw?.website ? String(raw.website) : undefined,
+        coverage: raw?.coverage !== undefined ? (String(raw.coverage) as CoverageLevel) : undefined,
+        audited_at: raw?.audited_at !== undefined ? String(raw.audited_at) : undefined,
+        audit_note: raw?.audit_note !== undefined ? String(raw.audit_note) : undefined,
         domains,
         filePath,
       });

@@ -3,6 +3,7 @@ name: Rakuten Bank
 category: bank-jp
 region: JP
 website: https://www.rakuten-bank.co.jp
+coverage: stub
 domains:
   - domain: rakuten-bank.co.jp
     role: primary

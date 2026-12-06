@@ -3,6 +3,7 @@ name: Nationwide Building Society
 category: bank-uk
 region: UK
 website: https://www.nationwide.co.uk
+coverage: stub
 domains:
   - domain: nationwide.co.uk
     role: primary

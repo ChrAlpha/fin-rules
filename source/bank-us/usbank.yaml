@@ -3,6 +3,7 @@ name: U.S. Bank
 category: bank-us
 region: US
 website: https://www.usbank.com
+coverage: stub
 domains:
   - domain: usbank.com
     role: primary

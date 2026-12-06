@@ -3,6 +3,7 @@ name: Remitly
 category: fintech-global
 region: GLOBAL
 website: https://www.remitly.com
+coverage: stub
 domains:
   - domain: remitly.com
     role: primary

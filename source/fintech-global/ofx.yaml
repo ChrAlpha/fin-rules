@@ -3,6 +3,7 @@ name: OFX
 category: fintech-global
 region: GLOBAL
 website: https://www.ofx.com
+coverage: stub
 domains:
   - domain: ofx.com
     role: primary

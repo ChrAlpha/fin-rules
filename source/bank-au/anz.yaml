@@ -3,6 +3,7 @@ name: ANZ Bank
 category: bank-au
 region: AU
 website: https://www.anz.com.au
+coverage: stub
 domains:
   - domain: anz.com.au
     role: primary

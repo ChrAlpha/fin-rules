@@ -3,6 +3,7 @@ name: DBS Bank Hong Kong
 category: bank-hk
 region: HK
 website: https://www.dbs.com.hk
+coverage: stub
 domains:
   - domain: dbs.com.hk
     role: primary

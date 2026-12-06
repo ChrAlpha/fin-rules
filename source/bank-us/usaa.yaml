@@ -3,6 +3,7 @@ name: USAA
 category: bank-us
 region: US
 website: https://www.usaa.com
+coverage: stub
 domains:
   - domain: usaa.com
     role: primary

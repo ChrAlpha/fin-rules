@@ -3,6 +3,7 @@ name: Deutsche Bank
 category: bank-eu
 region: EU
 website: https://www.db.com
+coverage: stub
 domains:
   - domain: db.com
     role: primary

@@ -3,6 +3,7 @@ name: BNP Paribas
 category: bank-eu
 region: EU
 website: https://group.bnpparibas
+coverage: stub
 domains:
   - domain: bnpparibas.com
     role: primary

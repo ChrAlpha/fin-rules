@@ -3,6 +3,7 @@ name: Starling Bank
 category: bank-uk
 region: UK
 website: https://www.starlingbank.com
+coverage: stub
 domains:
   - domain: starlingbank.com
     role: primary

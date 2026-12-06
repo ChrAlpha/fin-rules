@@ -3,6 +3,7 @@ name: Marcus by Goldman Sachs
 category: bank-us
 region: US
 website: https://www.marcus.com
+coverage: stub
 domains:
   - domain: marcus.com
     role: primary

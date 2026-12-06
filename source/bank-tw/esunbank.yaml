@@ -3,6 +3,7 @@ name: E.SUN Bank
 category: bank-tw
 region: TW
 website: https://www.esunbank.com.tw
+coverage: stub
 domains:
   - domain: esunbank.com.tw
     role: primary

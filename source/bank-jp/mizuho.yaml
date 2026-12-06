@@ -3,6 +3,7 @@ name: Mizuho Bank
 category: bank-jp
 region: JP
 website: https://www.mizuhobank.co.jp
+coverage: stub
 domains:
   - domain: mizuhobank.co.jp
     role: primary

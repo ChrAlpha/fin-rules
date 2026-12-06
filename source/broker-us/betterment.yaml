@@ -3,6 +3,7 @@ name: Betterment
 category: broker-us
 region: US
 website: https://www.betterment.com
+coverage: stub
 domains:
   - domain: betterment.com
     role: primary

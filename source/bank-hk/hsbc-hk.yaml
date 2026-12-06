@@ -3,6 +3,7 @@ name: HSBC Hong Kong
 category: bank-hk
 region: HK
 website: https://www.hsbc.com.hk
+coverage: stub
 domains:
   - domain: hsbc.com.hk
     note: HSBC Hong Kong primary domain

@@ -3,6 +3,7 @@ name: Cash App
 category: fintech-us
 region: US
 website: https://cash.app
+coverage: stub
 domains:
   - domain: cash.app
     role: primary

@@ -3,6 +3,7 @@ name: eToro
 category: broker-global
 region: GLOBAL
 website: https://www.etoro.com
+coverage: stub
 domains:
   - domain: etoro.com
     role: primary

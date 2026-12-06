@@ -3,6 +3,7 @@ name: Maybank Singapore
 category: bank-sg
 region: SG
 website: https://www.maybank2u.com.sg
+coverage: stub
 domains:
   - domain: maybank2u.com.sg
     role: primary

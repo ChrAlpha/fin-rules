@@ -3,6 +3,7 @@ name: Navy Federal Credit Union
 category: bank-us
 region: US
 website: https://www.navyfederal.org
+coverage: stub
 domains:
   - domain: navyfederal.org
     role: primary

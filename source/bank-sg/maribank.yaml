@@ -3,6 +3,7 @@ name: MariBank
 category: bank-sg
 region: SG
 website: https://www.maribank.sg
+coverage: stub
 domains:
   - domain: maribank.sg
     role: primary

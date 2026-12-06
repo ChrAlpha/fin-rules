@@ -3,6 +3,7 @@ name: Airwallex
 category: fintech-global
 region: GLOBAL
 website: https://www.airwallex.com
+coverage: stub
 domains:
   - domain: airwallex.com
     role: primary

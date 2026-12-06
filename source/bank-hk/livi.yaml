@@ -3,6 +3,7 @@ name: livi bank
 category: bank-hk
 region: HK
 website: https://www.livibank.com
+coverage: stub
 domains:
   - domain: livibank.com
     role: primary

@@ -8,6 +8,7 @@ import { isValidDomain } from './validate.js';
 import type {
   DenylistConfig,
   DomainMatchType,
+  DomainRole,
   EntitySource,
   UpstreamEntry,
 } from './types.js';
@@ -15,7 +16,28 @@ import type {
 const MARKETING_PREFIXES = ['blog.', 'careers.', 'ir.', 'press.', 'news.', 'jobs.'];
 const TRANSIENT_DNS_CODES = new Set(['SERVFAIL', 'ETIMEOUT', 'TIMEOUT', 'ECONNREFUSED', 'TRY_AGAIN']);
 const HARD_NXDOMAIN_CODES = new Set(['ENOTFOUND', 'NXDOMAIN']);
-const CSP_DIRECTIVES = new Set(['connect-src', 'script-src', 'img-src', 'frame-src', 'form-action']);
+const CSP_DIRECTIVE_ROLES: Record<string, DomainRole> = {
+  'connect-src': 'api',
+  'script-src': 'static',
+  'img-src': 'static',
+  'font-src': 'static',
+  'style-src': 'static',
+  'default-src': 'static',
+  'form-action': 'auth',
+  'frame-src': 'auth',
+};
+const ROLE_PRIORITY: Record<DomainRole, number> = {
+  auth: 4,
+  '3ds': 4,
+  kyc: 4,
+  api: 3,
+  primary: 2,
+  static: 1,
+  legacy: 0,
+  shortlink: 0,
+};
+const REDIRECT_STATUSES = new Set([301, 302, 303, 307, 308]);
+const OIDC_ENDPOINT_FIELDS = ['issuer', 'authorization_endpoint', 'token_endpoint'] as const;
 
 export interface ParsedDomainEntry {
   domain: string;
@@ -60,10 +82,23 @@ interface DnsStateEntry {
   lastChecked: string;
 }
 
+export interface PassiveSignal {
+  domain: string;
+  suggestedRole: DomainRole;
+  signal: string;
+}
+
+export interface PassiveCandidate {
+  domain: string;
+  apex: string;
+  suggestedRole: DomainRole;
+  signals: string[];
+}
+
 export interface PassiveDiscoveryResult {
   entity: string;
   queriedDomains: string[];
-  candidates: string[];
+  candidates: PassiveCandidate[];
   wafBlocked: string[];
   errors: string[];
 }
@@ -73,6 +108,8 @@ export interface PassiveDiscoveryOptions {
   shardTotal?: number;
   concurrency?: number;
   timeoutMs?: number;
+  category?: string;
+  entity?: string;
 }
 
 export interface CtDiscoveryResult {
@@ -277,15 +314,33 @@ export function parseVendorJson(content: string): ParsedDomainEntry[] {
   return deduplicateParsedEntries(entries);
 }
 
-export function parseCspHeader(header: string): string[] {
-  const hostnames = new Set<string>();
+function extractHostnameFromUrl(rawUrl: string): string | undefined {
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return undefined;
+  let normalized = trimmed;
+  if (normalized.startsWith('//')) {
+    normalized = `https:${normalized}`;
+  } else if (!/^https?:\/\//i.test(normalized)) {
+    return undefined;
+  }
+  try {
+    const host = new URL(normalized).hostname.toLowerCase();
+    return isValidDomain(host) ? host : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+export function parseCspDirectives(header: string): PassiveSignal[] {
+  const signals: PassiveSignal[] = [];
 
   for (const directive of header.split(';')) {
     const tokens = directive.trim().split(/\s+/).filter(Boolean);
     if (tokens.length < 2) continue;
 
     const name = tokens[0].toLowerCase();
-    if (!CSP_DIRECTIVES.has(name)) continue;
+    const suggestedRole = CSP_DIRECTIVE_ROLES[name];
+    if (!suggestedRole) continue;
 
     for (const rawToken of tokens.slice(1)) {
       const token = rawToken.trim().toLowerCase();
@@ -301,12 +356,180 @@ export function parseCspHeader(header: string): string[] {
       candidate = candidate.split('/')[0].split(':')[0].replace(/^\*\./, '');
 
       if (isValidDomain(candidate)) {
-        hostnames.add(candidate);
+        signals.push({
+          domain: candidate,
+          suggestedRole,
+          signal: `csp:${name}`,
+        });
       }
     }
   }
 
+  return signals;
+}
+
+export function parseCspHeader(header: string): string[] {
+  const hostnames = new Set<string>(parseCspDirectives(header).map((s) => s.domain));
   return Array.from(hostnames).sort();
+}
+
+export function extractHtmlAssetHosts(html: string): PassiveSignal[] {
+  const signals: PassiveSignal[] = [];
+  const patterns: Array<{ regex: RegExp; role: DomainRole; signal: string }> = [
+    { regex: /<script\b[^>]*\bsrc\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))/gi, role: 'static', signal: 'html:script' },
+    { regex: /<link\b[^>]*\bhref\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))/gi, role: 'static', signal: 'html:link' },
+    { regex: /<form\b[^>]*\baction\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))/gi, role: 'auth', signal: 'html:form' },
+  ];
+
+  for (const { regex, role, signal } of patterns) {
+    for (const match of html.matchAll(regex)) {
+      const url = match[1] ?? match[2] ?? match[3];
+      if (!url) continue;
+      const host = extractHostnameFromUrl(url);
+      if (host) {
+        signals.push({ domain: host, suggestedRole: role, signal });
+      }
+    }
+  }
+
+  return signals;
+}
+
+export function extractOidcHosts(payload: unknown): PassiveSignal[] {
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
+    return [];
+  }
+
+  const record = payload as Record<string, unknown>;
+  const signals: PassiveSignal[] = [];
+
+  for (const field of OIDC_ENDPOINT_FIELDS) {
+    const val = record[field];
+    if (typeof val !== 'string') continue;
+    const host = extractHostnameFromUrl(val);
+    if (host) {
+      signals.push({
+        domain: host,
+        suggestedRole: 'auth',
+        signal: `oidc:${field}`,
+      });
+    }
+  }
+
+  return signals;
+}
+
+export async function probeAuthRedirects(
+  startUrl: string,
+  options: { maxRedirects?: number; timeoutMs?: number; fetchFn?: typeof fetch } = {},
+): Promise<{ signals: PassiveSignal[]; wafBlocked: boolean; error?: string }> {
+  const maxRedirects = options.maxRedirects ?? 5;
+  const timeoutMs = options.timeoutMs ?? 5000;
+  const fetchFn = options.fetchFn ?? fetch;
+  const signals: PassiveSignal[] = [];
+
+  let currentUrl = startUrl;
+  try {
+    for (let hop = 0; hop <= maxRedirects; hop++) {
+      const res = await fetchFn(currentUrl, {
+        method: 'GET',
+        redirect: 'manual',
+        signal: AbortSignal.timeout(timeoutMs),
+      });
+
+      const currentHost = extractHostnameFromUrl(currentUrl);
+      if (currentHost && hop > 0) {
+        signals.push({
+          domain: currentHost,
+          suggestedRole: 'auth',
+          signal: 'auth-redirect',
+        });
+      }
+
+      if (res.status === 403 || res.status === 429) {
+        return { signals, wafBlocked: true };
+      }
+
+      if (!REDIRECT_STATUSES.has(res.status)) {
+        return { signals, wafBlocked: false };
+      }
+
+      const location = res.headers.get('location');
+      if (!location) {
+        return { signals, wafBlocked: false };
+      }
+
+      const nextUrl = new URL(location, currentUrl).toString();
+      const nextHost = extractHostnameFromUrl(nextUrl);
+      if (nextHost) {
+        signals.push({
+          domain: nextHost,
+          suggestedRole: 'auth',
+          signal: 'auth-redirect',
+        });
+      }
+      currentUrl = nextUrl;
+    }
+    return { signals, wafBlocked: false };
+  } catch (err) {
+    return {
+      signals,
+      wafBlocked: false,
+      error: err instanceof Error ? err.message : String(err),
+    };
+  }
+}
+
+export function filterPassiveCandidates(
+  signals: PassiveSignal[],
+  entity: EntitySource,
+  denylist: DenylistConfig,
+): PassiveCandidate[] {
+  const isDenied = createDenylistChecker(denylist);
+  const entitySuffixTrie = new DomainSuffixTrie();
+  const entityExactSet = new Set<string>();
+
+  for (const entry of entity.domains) {
+    const lower = entry.domain.toLowerCase();
+    if (entry.type === 'suffix') {
+      entitySuffixTrie.insert(lower);
+    } else {
+      entityExactSet.add(lower);
+    }
+  }
+
+  const byDomain = new Map<string, { apex: string; suggestedRole: DomainRole; signals: Set<string> }>();
+
+  for (const item of signals) {
+    const domain = item.domain.toLowerCase();
+    if (!isValidDomain(domain)) continue;
+    if (entitySuffixTrie.findCoveringSuffix(domain) || entityExactSet.has(domain)) continue;
+    if (isDenied(domain, 'exact')) continue;
+
+    const apex = normalizeToRegistrableDomain(domain) ?? domain;
+    const existing = byDomain.get(domain);
+    if (!existing) {
+      byDomain.set(domain, {
+        apex,
+        suggestedRole: item.suggestedRole,
+        signals: new Set([item.signal]),
+      });
+    } else {
+      existing.signals.add(item.signal);
+      if (ROLE_PRIORITY[item.suggestedRole] > ROLE_PRIORITY[existing.suggestedRole]) {
+        existing.suggestedRole = item.suggestedRole;
+      }
+    }
+  }
+
+  return Array.from(byDomain.entries())
+    .map(([domain, info]) => ({
+      domain,
+      apex: info.apex,
+      suggestedRole: info.suggestedRole,
+      signals: Array.from(info.signals).sort(),
+    }))
+    .sort((a, b) => a.domain.localeCompare(b.domain));
 }
 
 export function parseSpfRecord(txt: string): string[] {
@@ -594,10 +817,17 @@ export async function discoverPassive(
   rootDir: string,
   options: PassiveDiscoveryOptions = {},
 ): Promise<PassiveDiscoveryResult[]> {
-  const entities = loadEntities(rootDir);
+  let entities = loadEntities(rootDir);
   const denylist = loadDenylist(rootDir);
-  const isDenied = createDenylistChecker(denylist);
-  const isCoveredGlobally = createGlobalDatasetChecker(entities);
+
+  if (options.category) {
+    entities = entities.filter((e) => e.category === options.category);
+  }
+  if (options.entity) {
+    entities = entities.filter(
+      (e) => e.id === options.entity || `${e.category}/${e.id}` === options.entity,
+    );
+  }
 
   const sharded = selectShard(entities, options.shardIndex, options.shardTotal);
   const concurrency = options.concurrency ?? 4;
@@ -612,8 +842,8 @@ export async function discoverPassive(
       .slice(0, 3)
       .map((d) => d.domain);
 
-    const discovered = new Set<string>();
-    const wafBlocked: string[] = [];
+    const signals: PassiveSignal[] = [];
+    const wafBlockedSet = new Set<string>();
     const errors: string[] = [];
 
     for (const domain of primaryDomains) {
@@ -623,7 +853,9 @@ export async function discoverPassive(
         for (const chunks of txtRecords) {
           const record = chunks.join('');
           if (record.toLowerCase().includes('v=spf1')) {
-            for (const d of parseSpfRecord(record)) discovered.add(d);
+            for (const d of parseSpfRecord(record)) {
+              signals.push({ domain: d, suggestedRole: 'static', signal: 'dns:spf' });
+            }
           }
         }
       } catch {
@@ -634,7 +866,9 @@ export async function discoverPassive(
       try {
         const dmarcRecords = await dns.resolveTxt(`_dmarc.${domain}`);
         for (const chunks of dmarcRecords) {
-          for (const d of parseDmarcDomains(chunks.join(''))) discovered.add(d);
+          for (const d of parseDmarcDomains(chunks.join(''))) {
+            signals.push({ domain: d, suggestedRole: 'static', signal: 'dns:dmarc' });
+          }
         }
       } catch {
         // Ignore missing DMARC records
@@ -647,56 +881,81 @@ export async function discoverPassive(
           const val = rec.issue ?? rec.issuewild ?? rec.iodef;
           if (typeof val === 'string') {
             const host = val.split(';')[0].trim().replace(/^https?:\/\//i, '').split('/')[0].toLowerCase();
-            if (isValidDomain(host)) discovered.add(host);
+            if (isValidDomain(host)) {
+              signals.push({ domain: host, suggestedRole: 'static', signal: 'dns:caa' });
+            }
           }
         }
       } catch {
         // Ignore missing CAA records
       }
 
-      // HTTP CSP headers
+      // HTTP GET for CSP headers (enforced + report-only) and HTML external assets
       try {
-        let res = await fetch(`https://${domain}`, {
-          method: 'HEAD',
+        const res = await fetch(`https://${domain}`, {
+          method: 'GET',
           redirect: 'follow',
           signal: AbortSignal.timeout(timeoutMs),
         });
-        if (res.status === 405) {
-          res = await fetch(`https://${domain}`, {
-            method: 'GET',
-            redirect: 'follow',
-            signal: AbortSignal.timeout(timeoutMs),
-          });
-        }
         if (res.status === 403 || res.status === 429) {
-          wafBlocked.push(domain);
+          wafBlockedSet.add(domain);
         } else {
-          const csp =
-            res.headers.get('content-security-policy') ??
-            res.headers.get('content-security-policy-report-only');
-          if (csp) {
-            for (const host of parseCspHeader(csp)) discovered.add(host);
+          const cspEnforced = res.headers.get('content-security-policy');
+          if (cspEnforced) {
+            signals.push(...parseCspDirectives(cspEnforced));
+          }
+          const cspReportOnly = res.headers.get('content-security-policy-report-only');
+          if (cspReportOnly) {
+            signals.push(...parseCspDirectives(cspReportOnly));
+          }
+
+          const contentType = res.headers.get('content-type') ?? '';
+          if (contentType.toLowerCase().includes('text/html') || contentType === '') {
+            const html = await res.text();
+            signals.push(...extractHtmlAssetHosts(html));
           }
         }
       } catch (err) {
         errors.push(`${domain}: ${err instanceof Error ? err.message : String(err)}`);
       }
+
+      // Login/Auth redirect probes
+      const authProbeUrls = [
+        `https://${domain}/login`,
+        `https://login.${domain}`,
+        `https://auth.${domain}`,
+      ];
+      for (const probeUrl of authProbeUrls) {
+        const probe = await probeAuthRedirects(probeUrl, { maxRedirects: 5, timeoutMs });
+        signals.push(...probe.signals);
+        if (probe.wafBlocked) {
+          wafBlockedSet.add(domain);
+        }
+      }
+
+      // OIDC well-known discovery
+      try {
+        const oidcRes = await fetch(`https://${domain}/.well-known/openid-configuration`, {
+          method: 'GET',
+          redirect: 'follow',
+          signal: AbortSignal.timeout(timeoutMs),
+        });
+        if (oidcRes.ok) {
+          const oidcJson: unknown = await oidcRes.json();
+          signals.push(...extractOidcHosts(oidcJson));
+        }
+      } catch {
+        // Ignore missing or non-JSON OIDC discovery endpoints
+      }
     }
 
-    const candidates = Array.from(
-      new Set(
-        Array.from(discovered)
-          .map(normalizeToRegistrableDomain)
-          .filter((d): d is string => Boolean(d))
-          .filter((d) => !isDenied(d, 'suffix') && !isCoveredGlobally(d, 'suffix')),
-      ),
-    ).sort();
+    const candidates = filterPassiveCandidates(signals, entity, denylist);
 
     return {
       entity: `${entity.category}/${entity.id}`,
       queriedDomains: primaryDomains,
       candidates,
-      wafBlocked,
+      wafBlocked: Array.from(wafBlockedSet).sort(),
       errors,
     };
   }

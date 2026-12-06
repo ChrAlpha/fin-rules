@@ -3,6 +3,7 @@ name: Nium
 category: fintech-global
 region: GLOBAL
 website: https://www.nium.com
+coverage: stub
 domains:
   - domain: nium.com
     role: primary

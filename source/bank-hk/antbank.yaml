@@ -3,6 +3,7 @@ name: Ant Bank (Hong Kong)
 category: bank-hk
 region: HK
 website: https://www.antbank.hk
+coverage: stub
 domains:
   - domain: antbank.hk
     role: primary

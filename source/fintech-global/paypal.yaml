@@ -3,6 +3,7 @@ name: PayPal
 category: fintech-global
 region: GLOBAL
 website: https://www.paypal.com
+coverage: partial
 domains:
   - domain: paypal.com
     role: primary

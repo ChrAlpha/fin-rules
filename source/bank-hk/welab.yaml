@@ -3,6 +3,7 @@ name: WeLab Bank
 category: bank-hk
 region: HK
 website: https://www.welab.bank
+coverage: stub
 domains:
   - domain: welab.bank
     role: primary

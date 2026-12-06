@@ -3,6 +3,7 @@ name: Deel
 category: fintech-global
 region: GLOBAL
 website: https://www.deel.com
+coverage: stub
 domains:
   - domain: deel.com
     role: primary

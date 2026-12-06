@@ -3,6 +3,7 @@ name: Tiger Brokers
 category: broker-hk
 region: HK
 website: https://www.tigerbrokers.com.hk
+coverage: stub
 domains:
   - domain: itiger.com
     role: primary

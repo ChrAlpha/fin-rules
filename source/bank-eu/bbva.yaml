@@ -3,6 +3,7 @@ name: BBVA
 category: bank-eu
 region: EU
 website: https://www.bbva.es
+coverage: stub
 domains:
   - domain: bbva.es
     role: primary

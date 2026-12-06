@@ -3,6 +3,7 @@ name: Mox Bank
 category: bank-hk
 region: HK
 website: https://mox.com
+coverage: stub
 domains:
   - domain: mox.com
     note: Mox Bank primary domain

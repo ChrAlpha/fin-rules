@@ -3,6 +3,7 @@ name: Webull
 category: broker-us
 region: US
 website: https://www.webull.com
+coverage: partial
 domains:
   - domain: webull.com
     role: primary

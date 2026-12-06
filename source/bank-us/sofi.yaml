@@ -3,6 +3,7 @@ name: SoFi
 category: bank-us
 region: US
 website: https://www.sofi.com
+coverage: stub
 domains:
   - domain: sofi.com
     role: primary

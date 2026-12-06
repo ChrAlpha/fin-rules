@@ -3,6 +3,7 @@ name: National Australia Bank
 category: bank-au
 region: AU
 website: https://www.nab.com.au
+coverage: stub
 domains:
   - domain: nab.com.au
     role: primary

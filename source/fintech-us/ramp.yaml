@@ -3,6 +3,7 @@ name: Ramp
 category: fintech-us
 region: US
 website: https://ramp.com
+coverage: stub
 domains:
   - domain: ramp.com
     role: primary

@@ -3,6 +3,7 @@ name: OCBC Bank
 category: bank-sg
 region: SG
 website: https://www.ocbc.com
+coverage: stub
 domains:
   - domain: ocbc.com
     note: OCBC Singapore primary domain

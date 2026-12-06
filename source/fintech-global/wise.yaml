@@ -3,6 +3,7 @@ name: Wise
 category: fintech-global
 region: GLOBAL
 website: https://wise.com
+coverage: stub
 domains:
   - domain: wise.com
     role: primary

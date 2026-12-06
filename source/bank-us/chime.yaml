@@ -3,6 +3,7 @@ name: Chime
 category: bank-us
 region: US
 website: https://www.chime.com
+coverage: stub
 domains:
   - domain: chime.com
     role: primary

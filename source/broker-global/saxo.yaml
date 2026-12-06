@@ -3,6 +3,7 @@ name: Saxo Bank
 category: broker-global
 region: GLOBAL
 website: https://www.home.saxo
+coverage: stub
 domains:
   - domain: home.saxo
     role: primary

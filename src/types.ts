@@ -12,6 +12,14 @@ export type DomainRole =
 
 export type ConfidenceLevel = 'high' | 'medium' | 'low';
 
+export type CoverageLevel = 'verified' | 'partial' | 'stub';
+
+export interface CoverageSummary {
+  verified: number;
+  partial: number;
+  stub: number;
+}
+
 export type ProvenanceMethod =
   | 'official-docs'
   | 'ct-log'
@@ -44,6 +52,9 @@ export interface EntitySource {
   category: string;
   region: string;
   website?: string;
+  coverage?: CoverageLevel;
+  audited_at?: string;
+  audit_note?: string;
   domains: DomainEntry[];
   filePath: string;
 }
@@ -56,6 +67,7 @@ export interface ExclusiveGroup {
 export interface BundleDefinition {
   description: string;
   include_categories: string[];
+  min_coverage?: CoverageLevel;
 }
 
 export interface BundlesConfig {

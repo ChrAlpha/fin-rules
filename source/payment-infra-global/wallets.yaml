@@ -2,6 +2,7 @@ id: wallets
 name: Digital Wallet Gateways
 category: payment-infra-global
 region: GLOBAL
+coverage: partial
 domains:
   - domain: apple-pay-gateway.apple.com
     type: exact

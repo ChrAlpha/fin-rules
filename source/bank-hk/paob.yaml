@@ -3,6 +3,7 @@ name: PAObank
 category: bank-hk
 region: HK
 website: https://www.paob.com.hk
+coverage: stub
 domains:
   - domain: paob.com.hk
     role: primary

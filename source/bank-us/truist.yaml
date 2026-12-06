@@ -3,6 +3,7 @@ name: Truist Bank
 category: bank-us
 region: US
 website: https://www.truist.com
+coverage: stub
 domains:
   - domain: truist.com
     role: primary

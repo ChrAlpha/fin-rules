@@ -3,6 +3,7 @@ name: Interactive Brokers
 category: broker-us
 region: US
 website: https://www.interactivebrokers.com
+coverage: partial
 domains:
   - domain: interactivebrokers.com
     role: primary

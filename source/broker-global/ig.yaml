@@ -3,6 +3,7 @@ name: IG Group
 category: broker-global
 region: GLOBAL
 website: https://www.ig.com
+coverage: stub
 domains:
   - domain: ig.com
     role: primary

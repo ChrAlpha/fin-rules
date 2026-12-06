@@ -3,6 +3,7 @@ name: Robinhood
 category: broker-us
 region: US
 website: https://robinhood.com
+coverage: partial
 domains:
   - domain: robinhood.com
     role: primary

@@ -3,6 +3,7 @@ name: NatWest
 category: bank-uk
 region: UK
 website: https://www.natwest.com
+coverage: stub
 domains:
   - domain: natwest.com
     role: primary

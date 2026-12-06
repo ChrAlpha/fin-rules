@@ -3,6 +3,7 @@ name: Ally Bank
 category: bank-us
 region: US
 website: https://www.ally.com
+coverage: stub
 domains:
   - domain: ally.com
     role: primary

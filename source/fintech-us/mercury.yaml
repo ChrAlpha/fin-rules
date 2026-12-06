@@ -3,6 +3,7 @@ name: Mercury
 category: fintech-us
 region: US
 website: https://mercury.com
+coverage: stub
 domains:
   - domain: mercury.com
     note: Primary commercial banking platform

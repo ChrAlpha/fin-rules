@@ -3,6 +3,7 @@ name: BMO Bank (US)
 category: bank-us
 region: US
 website: https://www.bmo.com/en-us/main/personal/
+coverage: stub
 domains:
   - domain: bmoharris.com
     role: primary

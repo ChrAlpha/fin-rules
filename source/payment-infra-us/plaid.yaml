@@ -3,6 +3,7 @@ name: Plaid
 category: payment-infra-us
 region: US
 website: https://plaid.com
+coverage: stub
 domains:
   - domain: plaid.com
     note: Account linking API and Link widget

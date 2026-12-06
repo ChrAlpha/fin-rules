@@ -3,6 +3,7 @@ name: Chase / JPMorgan
 category: bank-us
 region: US
 website: https://www.chase.com
+coverage: partial
 domains:
   - domain: chase.com
     role: primary

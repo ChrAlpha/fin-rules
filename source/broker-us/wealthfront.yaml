@@ -3,6 +3,7 @@ name: Wealthfront
 category: broker-us
 region: US
 website: https://www.wealthfront.com
+coverage: stub
 domains:
   - domain: wealthfront.com
     role: primary

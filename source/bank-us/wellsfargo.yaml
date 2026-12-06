@@ -3,6 +3,7 @@ name: Wells Fargo
 category: bank-us
 region: US
 website: https://www.wellsfargo.com
+coverage: partial
 domains:
   - domain: wellsfargo.com
     role: primary

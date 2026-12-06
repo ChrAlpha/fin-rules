@@ -3,6 +3,7 @@ name: Endowus
 category: broker-sg
 region: SG
 website: https://endowus.com
+coverage: stub
 domains:
   - domain: endowus.com
     role: primary

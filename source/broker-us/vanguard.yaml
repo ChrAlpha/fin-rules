@@ -3,6 +3,7 @@ name: Vanguard
 category: broker-us
 region: US
 website: https://investor.vanguard.com
+coverage: stub
 domains:
   - domain: vanguard.com
     role: primary

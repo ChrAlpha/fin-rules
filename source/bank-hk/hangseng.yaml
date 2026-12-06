@@ -3,6 +3,7 @@ name: Hang Seng Bank
 category: bank-hk
 region: HK
 website: https://www.hangseng.com
+coverage: stub
 domains:
   - domain: hangseng.com
     role: primary

@@ -3,6 +3,7 @@ name: Charles Schwab
 category: broker-us
 region: US
 website: https://www.schwab.com
+coverage: partial
 domains:
   - domain: schwab.com
     role: primary

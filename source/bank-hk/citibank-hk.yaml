@@ -3,6 +3,7 @@ name: Citibank Hong Kong
 category: bank-hk
 region: HK
 website: https://www.citibank.com.hk
+coverage: stub
 domains:
   - domain: citibank.com.hk
     role: primary

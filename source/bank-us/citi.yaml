@@ -3,6 +3,7 @@ name: Citibank
 category: bank-us
 region: US
 website: https://www.citi.com
+coverage: partial
 domains:
   - domain: citi.com
     role: primary

@@ -3,6 +3,7 @@ name: Fusion Bank
 category: bank-hk
 region: HK
 website: https://www.fusionbank.com
+coverage: stub
 domains:
   - domain: fusionbank.com
     role: primary

@@ -3,6 +3,7 @@ name: Lloyds Bank
 category: bank-uk
 region: UK
 website: https://www.lloydsbank.com
+coverage: stub
 domains:
   - domain: lloydsbank.com
     role: primary

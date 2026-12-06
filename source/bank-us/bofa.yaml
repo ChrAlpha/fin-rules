@@ -3,6 +3,7 @@ name: Bank of America
 category: bank-us
 region: US
 website: https://www.bankofamerica.com
+coverage: partial
 domains:
   - domain: bankofamerica.com
     role: primary

@@ -3,6 +3,7 @@ name: LINE Bank Taiwan
 category: bank-tw
 region: TW
 website: https://www.linebank.com.tw
+coverage: stub
 domains:
   - domain: linebank.com.tw
     role: primary

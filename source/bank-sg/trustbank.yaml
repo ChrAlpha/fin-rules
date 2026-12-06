@@ -3,6 +3,7 @@ name: Trust Bank
 category: bank-sg
 region: SG
 website: https://trustbank.sg
+coverage: stub
 domains:
   - domain: trustbank.sg
     role: primary

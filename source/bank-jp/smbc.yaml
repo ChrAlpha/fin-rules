@@ -3,6 +3,7 @@ name: Sumitomo Mitsui Banking Corporation
 category: bank-jp
 region: JP
 website: https://www.smbc.co.jp
+coverage: stub
 domains:
   - domain: smbc.co.jp
     role: primary

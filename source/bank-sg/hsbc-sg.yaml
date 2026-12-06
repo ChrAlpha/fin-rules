@@ -3,6 +3,7 @@ name: HSBC Singapore
 category: bank-sg
 region: SG
 website: https://www.hsbc.com.sg
+coverage: stub
 domains:
   - domain: hsbc.com.sg
     role: primary

@@ -3,6 +3,7 @@ name: American Express
 category: bank-us
 region: US
 website: https://www.americanexpress.com
+coverage: partial
 domains:
   - domain: americanexpress.com
     role: primary

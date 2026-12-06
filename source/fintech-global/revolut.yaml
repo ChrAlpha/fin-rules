@@ -3,6 +3,7 @@ name: Revolut
 category: fintech-global
 region: GLOBAL
 website: https://www.revolut.com
+coverage: stub
 domains:
   - domain: revolut.com
     role: primary

@@ -3,6 +3,7 @@ name: Citibank Singapore
 category: bank-sg
 region: SG
 website: https://www.citibank.com.sg
+coverage: stub
 domains:
   - domain: citibank.com.sg
     role: primary

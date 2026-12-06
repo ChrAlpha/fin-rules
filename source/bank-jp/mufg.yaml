@@ -3,6 +3,7 @@ name: MUFG Bank
 category: bank-jp
 region: JP
 website: https://www.bk.mufg.jp
+coverage: stub
 domains:
   - domain: mufg.jp
     role: primary

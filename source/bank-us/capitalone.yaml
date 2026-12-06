@@ -3,6 +3,7 @@ name: Capital One
 category: bank-us
 region: US
 website: https://www.capitalone.com
+coverage: partial
 domains:
   - domain: capitalone.com
     role: primary

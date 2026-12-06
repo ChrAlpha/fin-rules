@@ -3,6 +3,7 @@ name: E*TRADE
 category: broker-us
 region: US
 website: https://us.etrade.com
+coverage: partial
 domains:
   - domain: etrade.com
     role: primary

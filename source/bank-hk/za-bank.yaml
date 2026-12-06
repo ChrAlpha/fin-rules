@@ -3,6 +3,7 @@ name: ZA Bank
 category: bank-hk
 region: HK
 website: https://bank.za.group
+coverage: stub
 domains:
   - domain: za.group
     note: ZA Bank primary domain

@@ -88,6 +88,73 @@ bundles:
       - broker-sg
       - broker-global
 
+  # Verified-only composite bundles (min_coverage: verified)
+  finance-us-verified:
+    description: Verified-only US banking, US brokerage, US & global fintech platforms, and US & global payment/KYC infrastructure.
+    min_coverage: verified
+    include_categories:
+      - payment-infra-global
+      - payment-infra-us
+      - fintech-us
+      - fintech-global
+      - bank-us
+      - broker-us
+
+  finance-hk-verified:
+    description: Verified-only Hong Kong banking, Hong Kong brokerage, and global payment/KYC infrastructure.
+    min_coverage: verified
+    include_categories:
+      - payment-infra-global
+      - bank-hk
+      - broker-hk
+
+  finance-sg-verified:
+    description: Verified-only Singapore banking, Singapore brokerage, and global payment/KYC infrastructure.
+    min_coverage: verified
+    include_categories:
+      - payment-infra-global
+      - bank-sg
+      - broker-sg
+
+  finance-uk-verified:
+    description: Verified-only United Kingdom banking, European Open Banking, and global payment/KYC infrastructure.
+    min_coverage: verified
+    include_categories:
+      - payment-infra-global
+      - payment-infra-eu
+      - bank-uk
+
+  finance-eu-verified:
+    description: Verified-only European Union banking, European Open Banking, and global payment/KYC infrastructure.
+    min_coverage: verified
+    include_categories:
+      - payment-infra-global
+      - payment-infra-eu
+      - bank-eu
+
+  finance-fiat-verified:
+    description: All verified fiat financial categories combined (explicitly excludes cryptocurrency platforms and non-verified entities).
+    min_coverage: verified
+    include_categories:
+      - payment-infra-global
+      - payment-infra-us
+      - payment-infra-eu
+      - fintech-global
+      - fintech-us
+      - bank-us
+      - bank-hk
+      - bank-sg
+      - bank-uk
+      - bank-eu
+      - bank-jp
+      - bank-au
+      - bank-ca
+      - bank-tw
+      - broker-us
+      - broker-hk
+      - broker-sg
+      - broker-global
+
   # Per-category bundles ("N")
   payment-infra-global:
     description: Global payment rails, identity verification (KYC), and 3-D Secure domains.

@@ -3,6 +3,7 @@ name: tastytrade
 category: broker-us
 region: US
 website: https://tastytrade.com
+coverage: stub
 domains:
   - domain: tastytrade.com
     role: primary

@@ -3,6 +3,7 @@ name: ABN AMRO
 category: bank-eu
 region: EU
 website: https://www.abnamro.nl
+coverage: stub
 domains:
   - domain: abnamro.nl
     role: primary

@@ -3,6 +3,7 @@ name: PhillipCapital POEMS
 category: broker-sg
 region: SG
 website: https://www.poems.com.sg
+coverage: stub
 domains:
   - domain: poems.com.sg
     role: primary

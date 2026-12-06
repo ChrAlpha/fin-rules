@@ -3,6 +3,7 @@ name: Stripe
 category: fintech-global
 region: GLOBAL
 website: https://stripe.com
+coverage: partial
 domains:
   - domain: stripe.com
     role: primary

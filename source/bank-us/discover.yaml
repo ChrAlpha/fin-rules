@@ -3,6 +3,7 @@ name: Discover
 category: bank-us
 region: US
 website: https://www.discover.com
+coverage: stub
 domains:
   - domain: discover.com
     role: primary

@@ -3,6 +3,7 @@ name: GXS Bank
 category: bank-sg
 region: SG
 website: https://www.gxs.com.sg
+coverage: stub
 domains:
   - domain: gxs.com.sg
     role: primary
