@@ -4,6 +4,7 @@ category: bank-sg
 region: SG
 website: https://www.ocbc.com
 coverage: stub
+audit_note: "Passive probe timed out; manual/browser audit needed"
 domains:
   - domain: ocbc.com
     note: OCBC Singapore primary domain

@@ -4,6 +4,7 @@ category: bank-us
 region: US
 website: https://www.truist.com
 coverage: stub
+audit_note: Passive probe timed out/failed on truist.com, bbt.com, and suntrust.com; manual/browser audit needed
 domains:
   - domain: truist.com
     role: primary

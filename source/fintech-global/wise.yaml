@@ -3,14 +3,49 @@ name: Wise
 category: fintech-global
 region: GLOBAL
 website: https://wise.com
-coverage: stub
+coverage: verified
+audited_at: "2026-12-06"
+audit_note: "Audited via passive CSP/HTML probe on wise.com and wise.com/login; added wi.se, wise-sandbox.com, wiseturkiye.com.tr, transferwiseturkiye.com.tr"
 domains:
   - domain: wise.com
     role: primary
     note: Primary platform domain
+    provenance:
+      method: official-docs
+      ref: https://wise.com
   - domain: transferwise.com
     role: legacy
     note: Legacy domain and redirects
+    provenance:
+      method: csp
+      ref: https://wise.com
   - domain: wise.jobs
     role: primary
     note: Wise careers and corporate portal
+    provenance:
+      method: official-docs
+      ref: https://wise.jobs
+  - domain: wi.se
+    role: shortlink
+    note: Wise official shortlink domain
+    provenance:
+      method: csp
+      ref: https://wise.com
+  - domain: wise-sandbox.com
+    role: api
+    note: Wise API sandbox environment
+    provenance:
+      method: csp
+      ref: https://wise.com
+  - domain: wiseturkiye.com.tr
+    role: primary
+    note: Wise Turkey regional domain
+    provenance:
+      method: csp
+      ref: https://wise.com
+  - domain: transferwiseturkiye.com.tr
+    role: legacy
+    note: Legacy TransferWise Turkey regional domain
+    provenance:
+      method: csp
+      ref: https://wise.com/login

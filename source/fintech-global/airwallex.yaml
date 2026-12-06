@@ -3,11 +3,19 @@ name: Airwallex
 category: fintech-global
 region: GLOBAL
 website: https://www.airwallex.com
-coverage: stub
+coverage: verified
+audited_at: "2026-12-06"
+audit_note: "Audited via passive HTTP/CSP/auth redirect probe; all services hosted under primary apex"
 domains:
   - domain: airwallex.com
     role: primary
     note: Primary financial infrastructure platform
+    provenance:
+      method: official-docs
+      ref: https://www.airwallex.com
   - domain: airwallex.me
     role: shortlink
     note: Airwallex payment links short domain
+    provenance:
+      method: official-docs
+      ref: https://www.airwallex.com

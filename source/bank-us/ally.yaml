@@ -4,6 +4,7 @@ category: bank-us
 region: US
 website: https://www.ally.com
 coverage: stub
+audit_note: Passive probe timed out on ally.com; manual/browser audit needed
 domains:
   - domain: ally.com
     role: primary

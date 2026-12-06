@@ -4,6 +4,7 @@ category: bank-us
 region: US
 website: https://www.americanexpress.com
 coverage: partial
+audit_note: Passive probe timed out/failed on americanexpress.com, amex.com, and aexp-static.com; manual/browser audit needed
 domains:
   - domain: americanexpress.com
     role: primary

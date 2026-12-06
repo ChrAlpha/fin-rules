@@ -4,6 +4,7 @@ category: bank-us
 region: US
 website: https://www.usaa.com
 coverage: stub
+audit_note: Passive probe timed out on usaa.com; manual/browser audit needed
 domains:
   - domain: usaa.com
     role: primary

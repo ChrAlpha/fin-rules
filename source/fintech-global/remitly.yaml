@@ -3,8 +3,25 @@ name: Remitly
 category: fintech-global
 region: GLOBAL
 website: https://www.remitly.com
-coverage: stub
+coverage: verified
+audited_at: "2026-12-06"
+audit_note: "Audited via passive CSP/auth redirect probe on remitly.com and login page; added remitly.io and remitly-3pjs.com"
 domains:
   - domain: remitly.com
     role: primary
     note: Primary international remittance platform
+    provenance:
+      method: official-docs
+      ref: https://www.remitly.com
+  - domain: remitly.io
+    role: api
+    note: Remitly API, locations, and media endpoints
+    provenance:
+      method: csp
+      ref: https://www.remitly.com
+  - domain: remitly-3pjs.com
+    role: static
+    note: Remitly isolated third-party script hosting domain
+    provenance:
+      method: csp
+      ref: https://www.remitly.com

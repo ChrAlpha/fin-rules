@@ -4,6 +4,7 @@ category: bank-us
 region: US
 website: https://www.chime.com
 coverage: stub
+audit_note: Passive probe blocked by WAF (403/429) on chime.com and chimebank.com; manual/browser audit needed
 domains:
   - domain: chime.com
     role: primary

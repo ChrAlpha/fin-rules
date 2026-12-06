@@ -4,6 +4,7 @@ category: bank-sg
 region: SG
 website: https://www.dbs.com.sg
 coverage: stub
+audit_note: "Passive probe timed out; manual/browser audit needed"
 domains:
   - domain: dbs.com.sg
     role: primary

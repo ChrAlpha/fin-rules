@@ -4,6 +4,7 @@ category: bank-us
 region: US
 website: https://www.capitalone.com
 coverage: partial
+audit_note: Passive probe timed out/failed on capitalone.com, capitalone360.com, and capitalone.io; manual/browser audit needed
 domains:
   - domain: capitalone.com
     role: primary

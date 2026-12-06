@@ -4,6 +4,7 @@ category: bank-hk
 region: HK
 website: https://www.hsbc.com.hk
 coverage: stub
+audit_note: "Passive HTTP probe timed out; manual/browser audit needed"
 domains:
   - domain: hsbc.com.hk
     note: HSBC Hong Kong primary domain

@@ -4,6 +4,7 @@ category: bank-us
 region: US
 website: https://www.navyfederal.org
 coverage: stub
+audit_note: Passive probe timed out on navyfederal.org; manual/browser audit needed
 domains:
   - domain: navyfederal.org
     role: primary

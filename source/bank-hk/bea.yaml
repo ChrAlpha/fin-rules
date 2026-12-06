@@ -4,6 +4,7 @@ category: bank-hk
 region: HK
 website: https://www.hkbea.com
 coverage: stub
+audit_note: "Passive HTTP probe failed (fetch failed); manual/browser audit needed"
 domains:
   - domain: hkbea.com
     role: primary

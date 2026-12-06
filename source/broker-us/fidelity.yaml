@@ -4,6 +4,7 @@ category: broker-us
 region: US
 website: https://www.fidelity.com
 coverage: partial
+audit_note: "Passive probe timed out; manual/browser audit needed"
 domains:
   - domain: fidelity.com
     role: primary

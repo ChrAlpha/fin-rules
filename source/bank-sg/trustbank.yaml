@@ -3,8 +3,13 @@ name: Trust Bank
 category: bank-sg
 region: SG
 website: https://trustbank.sg
-coverage: stub
+coverage: verified
+audited_at: "2026-12-06"
+audit_note: "Audited via passive CSP/HTML/auth redirect probe; all services hosted under primary apex"
 domains:
   - domain: trustbank.sg
     role: primary
+    provenance:
+      method: official-docs
+      ref: https://trustbank.sg
     note: Trust Bank Singapore primary domain

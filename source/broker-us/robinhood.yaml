@@ -4,6 +4,7 @@ category: broker-us
 region: US
 website: https://robinhood.com
 coverage: partial
+audit_note: "Passive probe timed out / fetch failed; manual/browser audit needed"
 domains:
   - domain: robinhood.com
     role: primary

@@ -3,9 +3,25 @@ name: ZA Bank
 category: bank-hk
 region: HK
 website: https://bank.za.group
-coverage: stub
+coverage: verified
+audited_at: "2026-12-06"
+audit_note: "Audited via passive CSP/HTML/auth redirect probe on za.group (zabank.com timed out); added zaticdn.com"
 domains:
   - domain: za.group
+    role: primary
     note: ZA Bank primary domain
+    provenance:
+      method: official-docs
+      ref: https://bank.za.group
   - domain: zabank.com
+    role: legacy
     note: ZA Bank secondary domain
+    provenance:
+      method: manual
+      ref: ZA Bank secondary domain
+  - domain: zaticdn.com
+    role: static
+    note: ZA Tech International static asset CDN (cdn.zaticdn.com)
+    provenance:
+      method: manual
+      ref: Passive HTML link/script probe on za.group (cdn.zaticdn.com)

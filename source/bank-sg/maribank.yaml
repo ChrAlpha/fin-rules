@@ -4,6 +4,7 @@ category: bank-sg
 region: SG
 website: https://www.maribank.sg
 coverage: stub
+audit_note: "Passive probe timed out; manual/browser audit needed"
 domains:
   - domain: maribank.sg
     role: primary

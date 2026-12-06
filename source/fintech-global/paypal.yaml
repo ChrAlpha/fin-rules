@@ -3,26 +3,49 @@ name: PayPal
 category: fintech-global
 region: GLOBAL
 website: https://www.paypal.com
-coverage: partial
+coverage: verified
+audited_at: "2026-12-06"
+audit_note: "Audited via passive CSP/HTML/auth redirect probe on paypal.com and venmo.com; confirmed paypalobjects.com and existing brand domains"
 domains:
   - domain: paypal.com
     role: primary
     note: Primary platform domain
+    provenance:
+      method: official-docs
+      ref: https://www.paypal.com
   - domain: paypalobjects.com
     role: static
     note: Static assets and SDK scripts
+    provenance:
+      method: csp
+      ref: https://www.paypal.com/us/home
   - domain: paypal.me
     role: shortlink
     note: Payment links short domain
+    provenance:
+      method: official-docs
+      ref: https://www.paypal.com
   - domain: braintreegateway.com
     role: api
     note: Braintree payment gateway API
+    provenance:
+      method: official-docs
+      ref: https://www.braintreepayments.com
   - domain: braintreepayments.com
     role: primary
     note: Braintree primary domain
+    provenance:
+      method: official-docs
+      ref: https://www.braintreepayments.com
   - domain: venmo.com
     role: primary
     note: Venmo peer-to-peer payments
+    provenance:
+      method: official-docs
+      ref: https://venmo.com
   - domain: xoom.com
     role: primary
     note: Xoom international money transfer (PayPal)
+    provenance:
+      method: official-docs
+      ref: https://www.xoom.com

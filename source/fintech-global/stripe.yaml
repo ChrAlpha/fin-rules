@@ -3,20 +3,67 @@ name: Stripe
 category: fintech-global
 region: GLOBAL
 website: https://stripe.com
-coverage: partial
+coverage: verified
+audited_at: "2026-12-06"
+audit_note: "Audited via passive CSP/HTML probe on stripe.com, dashboard.stripe.com/login, and stripe.dev; added stripeassets.com, stripeusercontent.com, stripeextensions.com, stripe.global, stripe.partners"
 domains:
   - domain: stripe.com
     role: primary
     note: Primary platform and API domain
+    provenance:
+      method: official-docs
+      ref: https://stripe.com
   - domain: stripe.network
     role: api
     note: Stripe.js telemetry and fraud signals
+    provenance:
+      method: official-docs
+      ref: https://stripe.com
   - domain: stripecdn.com
     role: static
     note: Static assets and checkout resources
+    provenance:
+      method: csp
+      ref: https://stripe.com
   - domain: link.com
     role: auth
     note: Stripe Link one-click checkout
+    provenance:
+      method: official-docs
+      ref: https://link.com
   - domain: stripe.dev
     role: primary
     note: Stripe developer documentation and tools
+    provenance:
+      method: csp
+      ref: https://stripe.com
+  - domain: stripeassets.com
+    role: static
+    note: Stripe static images, videos, and web assets
+    provenance:
+      method: csp
+      ref: https://stripe.com
+  - domain: stripeusercontent.com
+    role: static
+    note: Stripe user-uploaded content hosting
+    provenance:
+      method: csp
+      ref: https://dashboard.stripe.com/login
+  - domain: stripeextensions.com
+    role: static
+    note: Stripe Apps and extensions CDN
+    provenance:
+      method: csp
+      ref: https://dashboard.stripe.com/login
+  - domain: stripe.global
+    role: primary
+    note: Stripe global web domain
+    provenance:
+      method: csp
+      ref: https://stripe.com
+  - domain: stripe.partners
+    role: primary
+    note: Stripe partner portal domain
+    provenance:
+      method: csp
+      ref: https://stripe.com

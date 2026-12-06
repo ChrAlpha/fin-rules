@@ -4,6 +4,7 @@ category: bank-sg
 region: SG
 website: https://www.maybank2u.com.sg
 coverage: stub
+audit_note: "Passive probe timed out; manual/browser audit needed"
 domains:
   - domain: maybank2u.com.sg
     role: primary
