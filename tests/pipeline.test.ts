@@ -208,6 +208,11 @@ describe('buildDataset', () => {
       const index = JSON.parse(fs.readFileSync(path.join(tmpDir, 'metadata', 'index.json'), 'utf8'));
       expect(index.entity_count).toBe(summary.entityCount);
       expect(index.bundle_count).toBe(summary.bundleCount);
+
+      const indexHtml = fs.readFileSync(path.join(tmpDir, 'index.html'), 'utf8');
+      expect(indexHtml).toContain('id="dataset-index"');
+      expect(indexHtml).toContain('finance-us');
+      expect(fs.existsSync(path.join(tmpDir, '.nojekyll'))).toBe(true);
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }

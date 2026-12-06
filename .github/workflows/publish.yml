@@ -33,5 +33,6 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: dist
           publish_dir: ./dist
+          cname: ${{ vars.PAGES_CNAME }}
           force_orphan: true
           commit_message: 'chore(dist): publish generated domain lists'
