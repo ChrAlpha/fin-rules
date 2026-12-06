@@ -1,0 +1,9 @@
+id: betterment
+name: Betterment
+category: broker-us
+region: US
+website: https://www.betterment.com
+domains:
+  - domain: betterment.com
+    role: primary
+    note: Primary Betterment investing and cash management domain

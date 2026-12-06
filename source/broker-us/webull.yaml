@@ -1,0 +1,12 @@
+id: webull
+name: Webull
+category: broker-us
+region: US
+website: https://www.webull.com
+domains:
+  - domain: webull.com
+    role: primary
+    note: Primary Webull brokerage platform
+  - domain: webullfintech.com
+    role: api
+    note: Webull trading and market data API endpoints

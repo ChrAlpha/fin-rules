@@ -1,0 +1,9 @@
+id: fusionbank
+name: Fusion Bank
+category: bank-hk
+region: HK
+website: https://www.fusionbank.com
+domains:
+  - domain: fusionbank.com
+    role: primary
+    note: Fusion Bank primary domain

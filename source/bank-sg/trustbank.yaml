@@ -1,0 +1,9 @@
+id: trustbank
+name: Trust Bank
+category: bank-sg
+region: SG
+website: https://trustbank.sg
+domains:
+  - domain: trustbank.sg
+    role: primary
+    note: Trust Bank Singapore primary domain

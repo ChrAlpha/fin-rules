@@ -1,0 +1,12 @@
+id: etrade
+name: E*TRADE
+category: broker-us
+region: US
+website: https://us.etrade.com
+domains:
+  - domain: etrade.com
+    role: primary
+    note: Primary E*TRADE from Morgan Stanley brokerage domain
+  - domain: etradecdn.com
+    role: static
+    note: E*TRADE static assets and web resources

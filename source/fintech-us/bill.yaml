@@ -1,0 +1,12 @@
+id: bill
+name: BILL
+category: fintech-us
+region: US
+website: https://www.bill.com
+domains:
+  - domain: bill.com
+    role: primary
+    note: Primary AP/AR and financial operations platform
+  - domain: divvy.co
+    role: legacy
+    note: Divvy spend and expense management (BILL)

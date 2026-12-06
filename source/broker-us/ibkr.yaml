@@ -5,6 +5,11 @@ region: US
 website: https://www.interactivebrokers.com
 domains:
   - domain: interactivebrokers.com
+    role: primary
     note: Primary brokerage domain
   - domain: ibkr.com
+    role: api
     note: Trading portal and mobile endpoints
+  - domain: ibllc.com
+    role: api
+    note: Interactive Brokers trading infrastructure and market data

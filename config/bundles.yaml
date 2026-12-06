@@ -6,6 +6,18 @@ exclusive_groups:
       - bank-us
       - bank-hk
       - bank-sg
+      - bank-uk
+      - bank-eu
+      - bank-jp
+      - bank-au
+      - bank-ca
+      - bank-tw
+  - name: broker-jurisdictions
+    categories:
+      - broker-us
+      - broker-hk
+      - broker-sg
+      - broker-global
   - name: crypto-jurisdictions
     categories:
       - crypto-global
@@ -17,43 +29,95 @@ exclusive_groups:
 bundles:
   # Composite bundles ("1")
   finance-us:
-    description: US banking, US brokerage, global fintech platforms, and shared payment/KYC infrastructure.
+    description: US banking, US brokerage, US & global fintech platforms, and US & global payment/KYC infrastructure.
     include_categories:
-      - payment-infra
-      - fintech
+      - payment-infra-global
+      - payment-infra-us
+      - fintech-us
+      - fintech-global
       - bank-us
       - broker-us
+
+  finance-hk:
+    description: Hong Kong banking, Hong Kong brokerage, and global payment/KYC infrastructure.
+    include_categories:
+      - payment-infra-global
+      - bank-hk
+      - broker-hk
+
+  finance-sg:
+    description: Singapore banking, Singapore brokerage, and global payment/KYC infrastructure.
+    include_categories:
+      - payment-infra-global
+      - bank-sg
+      - broker-sg
+
+  finance-uk:
+    description: United Kingdom banking, European Open Banking, and global payment/KYC infrastructure.
+    include_categories:
+      - payment-infra-global
+      - payment-infra-eu
+      - bank-uk
+
+  finance-eu:
+    description: European Union banking, European Open Banking, and global payment/KYC infrastructure.
+    include_categories:
+      - payment-infra-global
+      - payment-infra-eu
+      - bank-eu
 
   finance-fiat-all:
     description: All fiat financial categories combined (explicitly excludes cryptocurrency platforms).
     include_categories:
-      - payment-infra
-      - fintech
+      - payment-infra-global
+      - payment-infra-us
+      - payment-infra-eu
+      - fintech-global
+      - fintech-us
       - bank-us
-      - broker-us
       - bank-hk
       - bank-sg
+      - bank-uk
+      - bank-eu
+      - bank-jp
+      - bank-au
+      - bank-ca
+      - bank-tw
+      - broker-us
+      - broker-hk
+      - broker-sg
+      - broker-global
 
   # Per-category bundles ("N")
-  payment-infra:
-    description: Shared payment rails, account linking, identity verification (KYC), and 3-D Secure domains.
+  payment-infra-global:
+    description: Global payment rails, identity verification (KYC), and 3-D Secure domains.
     include_categories:
-      - payment-infra
+      - payment-infra-global
 
-  fintech:
+  payment-infra-us:
+    description: US-specific payment rails and account linking infrastructure.
+    include_categories:
+      - payment-infra-us
+
+  payment-infra-eu:
+    description: European and UK Open Banking infrastructure.
+    include_categories:
+      - payment-infra-eu
+
+  fintech-global:
     description: Global fintech platforms, payment processors, and cross-border transfer services.
     include_categories:
-      - fintech
+      - fintech-global
+
+  fintech-us:
+    description: US-focused fintech platforms and neobanks.
+    include_categories:
+      - fintech-us
 
   bank-us:
     description: Major United States retail and commercial banks and card issuers.
     include_categories:
       - bank-us
-
-  broker-us:
-    description: United States brokerage and wealth management platforms.
-    include_categories:
-      - broker-us
 
   bank-hk:
     description: Hong Kong retail and digital banks.
@@ -64,6 +128,56 @@ bundles:
     description: Singapore retail and commercial banks.
     include_categories:
       - bank-sg
+
+  bank-uk:
+    description: United Kingdom retail, commercial, and digital banks.
+    include_categories:
+      - bank-uk
+
+  bank-eu:
+    description: European Union retail, commercial, and digital banks.
+    include_categories:
+      - bank-eu
+
+  bank-jp:
+    description: Japanese retail, commercial, and digital banks.
+    include_categories:
+      - bank-jp
+
+  bank-au:
+    description: Australian retail, commercial, and digital banks.
+    include_categories:
+      - bank-au
+
+  bank-ca:
+    description: Canadian retail, commercial, and digital banks.
+    include_categories:
+      - bank-ca
+
+  bank-tw:
+    description: Taiwanese retail, commercial, and digital banks.
+    include_categories:
+      - bank-tw
+
+  broker-us:
+    description: United States brokerage and wealth management platforms.
+    include_categories:
+      - broker-us
+
+  broker-hk:
+    description: Hong Kong brokerage and securities platforms.
+    include_categories:
+      - broker-hk
+
+  broker-sg:
+    description: Singapore brokerage and securities platforms.
+    include_categories:
+      - broker-sg
+
+  broker-global:
+    description: Global multi-jurisdiction brokerage platforms.
+    include_categories:
+      - broker-global
 
   crypto-global:
     description: International cryptocurrency exchanges (non-US primary jurisdiction).

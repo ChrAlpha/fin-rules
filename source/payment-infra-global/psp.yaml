@@ -1,0 +1,48 @@
+id: psp
+name: Global Payment Service Providers (PSP)
+category: payment-infra-global
+region: GLOBAL
+website: https://www.adyen.com
+domains:
+  - domain: adyen.com
+    role: primary
+    note: Adyen payment platform
+  - domain: adyenpayments.com
+    role: api
+    note: Adyen checkout and payment processing endpoints
+  - domain: checkout.com
+    role: primary
+    note: Checkout.com payment gateway
+  - domain: worldpay.com
+    role: primary
+    note: Worldpay payment processing
+  - domain: vantiv.com
+    role: legacy
+    note: Vantiv legacy payment gateway (Worldpay)
+  - domain: fiserv.com
+    role: primary
+    note: Fiserv financial services and payment processing
+  - domain: clover.com
+    role: primary
+    note: Clover POS and merchant payments (Fiserv)
+  - domain: squareup.com
+    role: primary
+    note: Square merchant payments platform
+  - domain: squarecdn.com
+    role: static
+    note: Square static assets and checkout SDKs
+  - domain: block.xyz
+    role: primary
+    note: Block corporate domain
+  - domain: cybersource.com
+    role: api
+    note: Visa CyberSource payment gateway
+  - domain: authorize.net
+    role: api
+    note: Authorize.Net payment gateway (Visa)
+  - domain: recurly.com
+    role: api
+    note: Recurly subscription billing platform
+  - domain: chargebee.com
+    role: api
+    note: Chargebee subscription billing platform

@@ -1,0 +1,15 @@
+id: longbridge
+name: Longbridge Securities
+category: broker-hk
+region: HK
+website: https://longbridge.hk
+domains:
+  - domain: longbridge.hk
+    role: primary
+    note: Longbridge Hong Kong primary domain
+  - domain: longbridge.sg
+    role: primary
+    note: Longbridge Singapore domain
+  - domain: lbkrs.com
+    role: api
+    note: Longbridge backend and API domain

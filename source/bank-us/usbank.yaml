@@ -5,4 +5,11 @@ region: US
 website: https://www.usbank.com
 domains:
   - domain: usbank.com
+    role: primary
     note: Primary retail banking domain
+  - domain: usbancorp.com
+    role: primary
+    note: U.S. Bancorp corporate domain
+  - domain: elanfinancialservices.com
+    role: primary
+    note: Elan Financial Services card issuing (U.S. Bank)

@@ -5,4 +5,11 @@ region: US
 website: https://www.fidelity.com
 domains:
   - domain: fidelity.com
+    role: primary
     note: Primary brokerage domain
+  - domain: fidelity-usa.com
+    role: static
+    note: Fidelity US web and static resources
+  - domain: netbenefits.com
+    role: primary
+    note: Fidelity NetBenefits workplace retirement portal

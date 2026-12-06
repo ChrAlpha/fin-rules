@@ -1,0 +1,12 @@
+id: lloyds
+name: Lloyds Bank
+category: bank-uk
+region: UK
+website: https://www.lloydsbank.com
+domains:
+  - domain: lloydsbank.com
+    role: primary
+    note: Lloyds Bank primary domain
+  - domain: lloydsbank.co.uk
+    role: primary
+    note: Lloyds Bank UK domain

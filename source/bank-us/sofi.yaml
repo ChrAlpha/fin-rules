@@ -1,0 +1,12 @@
+id: sofi
+name: SoFi
+category: bank-us
+region: US
+website: https://www.sofi.com
+domains:
+  - domain: sofi.com
+    role: primary
+    note: Primary SoFi banking, lending, and investing domain
+  - domain: sofi.org
+    role: legacy
+    note: SoFi secondary and redirect domain

@@ -1,0 +1,12 @@
+id: moomoo
+name: moomoo
+category: broker-sg
+region: SG
+website: https://www.moomoo.com
+domains:
+  - domain: moomoo.com
+    role: primary
+    note: moomoo primary domain
+  - domain: moomoo.com.sg
+    role: primary
+    note: moomoo Singapore domain

@@ -1,0 +1,15 @@
+id: wise
+name: Wise
+category: fintech-global
+region: GLOBAL
+website: https://wise.com
+domains:
+  - domain: wise.com
+    role: primary
+    note: Primary platform domain
+  - domain: transferwise.com
+    role: legacy
+    note: Legacy domain and redirects
+  - domain: wise.jobs
+    role: primary
+    note: Wise careers and corporate portal

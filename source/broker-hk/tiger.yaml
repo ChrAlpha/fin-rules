@@ -1,0 +1,15 @@
+id: tiger
+name: Tiger Brokers
+category: broker-hk
+region: HK
+website: https://www.tigerbrokers.com.hk
+domains:
+  - domain: itiger.com
+    role: primary
+    note: Tiger Brokers primary domain
+  - domain: tigerbrokers.com.hk
+    role: primary
+    note: Tiger Brokers Hong Kong domain
+  - domain: laohu8.com
+    role: primary
+    note: Tiger Trade community and web domain

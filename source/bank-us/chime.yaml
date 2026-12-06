@@ -1,0 +1,12 @@
+id: chime
+name: Chime
+category: bank-us
+region: US
+website: https://www.chime.com
+domains:
+  - domain: chime.com
+    role: primary
+    note: Primary Chime consumer banking platform
+  - domain: chimebank.com
+    role: legacy
+    note: Legacy Chime domain

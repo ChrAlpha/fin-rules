@@ -1,0 +1,9 @@
+id: commerzbank
+name: Commerzbank
+category: bank-eu
+region: EU
+website: https://www.commerzbank.de
+domains:
+  - domain: commerzbank.de
+    role: primary
+    note: Commerzbank Germany primary domain

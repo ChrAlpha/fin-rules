@@ -1,0 +1,9 @@
+id: monzo
+name: Monzo
+category: bank-uk
+region: UK
+website: https://monzo.com
+domains:
+  - domain: monzo.com
+    role: primary
+    note: Monzo primary domain

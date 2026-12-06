@@ -1,0 +1,12 @@
+id: degiro
+name: DEGIRO
+category: broker-global
+region: GLOBAL
+website: https://www.degiro.eu
+domains:
+  - domain: degiro.eu
+    role: primary
+    note: DEGIRO Europe primary domain
+  - domain: degiro.nl
+    role: primary
+    note: DEGIRO Netherlands domain

@@ -1,0 +1,9 @@
+id: hsbc-sg
+name: HSBC Singapore
+category: bank-sg
+region: SG
+website: https://www.hsbc.com.sg
+domains:
+  - domain: hsbc.com.sg
+    role: primary
+    note: HSBC Singapore primary domain

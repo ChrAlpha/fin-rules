@@ -1,0 +1,12 @@
+id: sonybank
+name: Sony Bank
+category: bank-jp
+region: JP
+website: https://moneykit.net
+domains:
+  - domain: moneykit.net
+    role: primary
+    note: Sony Bank MONEYKit online banking domain
+  - domain: sonybank.jp
+    role: primary
+    note: Sony Bank corporate domain

@@ -5,6 +5,11 @@ region: SG
 website: https://www.dbs.com.sg
 domains:
   - domain: dbs.com.sg
+    role: primary
     note: DBS Singapore primary domain
   - domain: dbs.com
+    role: primary
     note: DBS group domain
+  - domain: posb.com.sg
+    role: primary
+    note: POSB Singapore retail banking domain

@@ -1,0 +1,9 @@
+id: westpac
+name: Westpac
+category: bank-au
+region: AU
+website: https://www.westpac.com.au
+domains:
+  - domain: westpac.com.au
+    role: primary
+    note: Westpac Australia primary domain

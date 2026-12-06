@@ -5,8 +5,17 @@ region: US
 website: https://www.chase.com
 domains:
   - domain: chase.com
+    role: primary
     note: Retail banking domain
+  - domain: chasecdn.com
+    role: static
+    note: Chase static assets and web resources
+  - domain: chasepaymentech.com
+    role: api
+    note: Chase Paymentech merchant processing
   - domain: jpmorganchase.com
+    role: primary
     note: Corporate group domain
   - domain: jpmorgan.com
+    role: api
     note: Institutional and API domain

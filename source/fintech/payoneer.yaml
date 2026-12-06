@@ -1,8 +1,0 @@
-id: payoneer
-name: Payoneer
-category: fintech
-region: GLOBAL
-website: https://www.payoneer.com
-domains:
-  - domain: payoneer.com
-    note: Primary cross-border payments platform

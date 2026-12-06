@@ -1,0 +1,9 @@
+id: syfe
+name: Syfe
+category: broker-sg
+region: SG
+website: https://www.syfe.com
+domains:
+  - domain: syfe.com
+    role: primary
+    note: Syfe primary domain

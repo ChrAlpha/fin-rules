@@ -1,0 +1,33 @@
+id: fraud-risk
+name: Fraud Detection & Risk Scoring
+category: payment-infra-global
+region: GLOBAL
+website: https://risk.lexisnexis.com
+domains:
+  - domain: online-metrix.net
+    role: auth
+    note: ThreatMetrix device fingerprinting and risk scoring
+  - domain: sift.com
+    role: api
+    note: Sift digital trust and fraud prevention
+  - domain: forter.com
+    role: api
+    note: Forter fraud prevention platform
+  - domain: sardine.ai
+    role: api
+    note: Sardine fraud and compliance platform
+  - domain: alloy.com
+    role: api
+    note: Alloy identity and risk decisioning
+  - domain: socure.com
+    role: kyc
+    note: Socure identity verification and fraud scoring
+  - domain: arkoselabs.com
+    role: auth
+    note: Arkose Labs bot mitigation and challenge platform
+  - domain: kount.com
+    role: api
+    note: Kount fraud protection (Equifax)
+  - domain: riskified.com
+    role: api
+    note: Riskified chargeback and fraud prevention

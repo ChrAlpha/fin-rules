@@ -5,8 +5,14 @@ region: US
 website: https://www.americanexpress.com
 domains:
   - domain: americanexpress.com
+    role: primary
     note: Primary platform domain
   - domain: amex.com
+    role: shortlink
     note: Short domain
   - domain: aexp-static.com
+    role: static
     note: Static assets and app resources
+  - domain: aexp.com
+    role: api
+    note: Corporate and API services domain

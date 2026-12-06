@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  maintenance:
+  dns-and-upstream:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -26,4 +26,44 @@ jobs:
         run: pnpm check:dns
 
       - name: Upstream diff check
-        run: pnpm check:upstream
+        run: pnpm check:upstream --format markdown --out upstream-report.md
+
+      - name: Upload upstream report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: upstream-report
+          path: upstream-report.md
+          if-no-files-found: ignore
+
+  ct-discovery:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ['1/4', '2/4', '3/4', '4/4']
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Certificate Transparency discovery (${{ matrix.shard }})
+        run: pnpm discover:ct --shard ${{ matrix.shard }} --out ct-report.md
+
+      - name: Upload CT discovery report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ct-report-${{ strategy.job-index }}
+          path: ct-report.md
+          if-no-files-found: ignore

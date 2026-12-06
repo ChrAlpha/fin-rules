@@ -1,0 +1,24 @@
+id: bnpl
+name: Buy Now, Pay Later (BNPL)
+category: payment-infra-global
+region: GLOBAL
+website: https://www.klarna.com
+domains:
+  - domain: klarna.com
+    role: primary
+    note: Klarna BNPL platform
+  - domain: klarnacdn.net
+    role: static
+    note: Klarna static assets and checkout scripts
+  - domain: affirm.com
+    role: primary
+    note: Affirm BNPL financing platform
+  - domain: afterpay.com
+    role: primary
+    note: Afterpay BNPL platform (Block)
+  - domain: clearpay.co.uk
+    role: primary
+    note: Clearpay UK BNPL platform (Block)
+  - domain: sezzle.com
+    role: primary
+    note: Sezzle BNPL platform

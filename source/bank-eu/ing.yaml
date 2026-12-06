@@ -1,0 +1,15 @@
+id: ing
+name: ING
+category: bank-eu
+region: EU
+website: https://www.ing.com
+domains:
+  - domain: ing.com
+    role: primary
+    note: ING Group primary domain
+  - domain: ing.nl
+    role: primary
+    note: ING Netherlands domain
+  - domain: ing.de
+    role: primary
+    note: ING Germany domain

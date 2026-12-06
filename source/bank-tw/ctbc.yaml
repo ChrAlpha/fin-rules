@@ -1,0 +1,9 @@
+id: ctbc
+name: CTBC Bank
+category: bank-tw
+region: TW
+website: https://www.ctbcbank.com
+domains:
+  - domain: ctbcbank.com
+    role: primary
+    note: CTBC Bank primary domain

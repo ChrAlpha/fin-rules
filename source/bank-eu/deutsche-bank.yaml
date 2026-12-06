@@ -1,0 +1,12 @@
+id: deutsche-bank
+name: Deutsche Bank
+category: bank-eu
+region: EU
+website: https://www.db.com
+domains:
+  - domain: db.com
+    role: primary
+    note: Deutsche Bank corporate domain
+  - domain: deutsche-bank.de
+    role: primary
+    note: Deutsche Bank Germany domain

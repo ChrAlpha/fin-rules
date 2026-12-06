@@ -1,0 +1,9 @@
+id: commbank
+name: Commonwealth Bank
+category: bank-au
+region: AU
+website: https://www.commbank.com.au
+domains:
+  - domain: commbank.com.au
+    role: primary
+    note: Commonwealth Bank Australia primary domain

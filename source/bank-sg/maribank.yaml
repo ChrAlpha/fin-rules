@@ -1,0 +1,9 @@
+id: maribank
+name: MariBank
+category: bank-sg
+region: SG
+website: https://www.maribank.sg
+domains:
+  - domain: maribank.sg
+    role: primary
+    note: MariBank Singapore primary domain

@@ -1,66 +1,205 @@
-# High-risk shared infrastructure domains that must never be included in this dataset.
-# Any entry matching or falling under these suffixes will fail CI validation.
+# High-risk shared infrastructure and multi-tenant domains.
+# Two-tier policy:
+#   - block (default): any exact or subdomain match fails CI validation.
+#   - exact-only: suffix rules and exact rules on the root domain fail validation;
+#     only exact rules on a strict tenant subdomain (e.g., pay.google.com) are allowed.
 domains:
-  # Public CDNs
+  # Public CDNs (block)
   - domain: cloudfront.net
     reason: Shared AWS CloudFront CDN
+    policy: block
   - domain: akamai.net
     reason: Shared Akamai CDN
+    policy: block
   - domain: akamaiedge.net
     reason: Shared Akamai Edge CDN
+    policy: block
   - domain: akamaihd.net
     reason: Shared Akamai HD CDN
+    policy: block
   - domain: edgekey.net
     reason: Shared Akamai EdgeKey CDN
+    policy: block
   - domain: edgesuite.net
     reason: Shared Akamai EdgeSuite CDN
+    policy: block
   - domain: fastly.net
     reason: Shared Fastly CDN
+    policy: block
   - domain: cloudflare.com
     reason: Shared Cloudflare infrastructure
+    policy: block
   - domain: cloudflare.net
     reason: Shared Cloudflare infrastructure
+    policy: block
   - domain: cloudflareinsights.com
     reason: Shared Cloudflare analytics
+    policy: block
   - domain: cdnjs.com
     reason: Shared public JS CDN
+    policy: block
   - domain: jsdelivr.net
     reason: Shared public JS CDN
+    policy: block
   - domain: unpkg.com
     reason: Shared public JS CDN
+    policy: block
 
-  # Cloud Providers
+  # Cloud Providers (block)
   - domain: amazonaws.com
     reason: Shared AWS infrastructure
+    policy: block
   - domain: azure.com
     reason: Shared Microsoft Azure infrastructure
+    policy: block
   - domain: azureedge.net
     reason: Shared Azure CDN
+    policy: block
   - domain: azurewebsites.net
     reason: Shared Azure App Service
+    policy: block
   - domain: googleapis.com
     reason: Shared Google Cloud/API infrastructure
+    policy: block
   - domain: gstatic.com
     reason: Shared Google static assets
-  - domain: google.com
-    reason: Shared Google primary domain
+    policy: block
   - domain: googletagmanager.com
     reason: Shared Google Tag Manager
+    policy: block
   - domain: google-analytics.com
     reason: Shared Google Analytics
-  - domain: apple.com
-    reason: Shared Apple primary domain
+    policy: block
   - domain: icloud.com
     reason: Shared Apple iCloud domain
+    policy: block
   - domain: microsoft.com
     reason: Shared Microsoft primary domain
+    policy: block
   - domain: github.com
     reason: Shared GitHub domain
+    policy: block
   - domain: githubusercontent.com
     reason: Shared GitHub content domain
+    policy: block
   - domain: herokuapp.com
     reason: Shared Heroku platform domain
+    policy: block
   - domain: vercel.app
     reason: Shared Vercel platform domain
+    policy: block
   - domain: netlify.app
     reason: Shared Netlify platform domain
+    policy: block
+
+  # Shared Third-Party SaaS, Telemetry, CAPTCHA, Email & Support (block)
+  - domain: datadoghq.com
+    reason: Shared Datadog observability platform
+    policy: block
+  - domain: sentry.io
+    reason: Shared Sentry error tracking
+    policy: block
+  - domain: segment.io
+    reason: Shared Segment analytics
+    policy: block
+  - domain: segment.com
+    reason: Shared Segment analytics
+    policy: block
+  - domain: launchdarkly.com
+    reason: Shared LaunchDarkly feature flags
+    policy: block
+  - domain: onetrust.com
+    reason: Shared OneTrust consent management
+    policy: block
+  - domain: cookielaw.org
+    reason: Shared OneTrust cookie consent CDN
+    policy: block
+  - domain: cookiebot.com
+    reason: Shared Cookiebot consent management
+    policy: block
+  - domain: recaptcha.net
+    reason: Shared Google reCAPTCHA
+    policy: block
+  - domain: hcaptcha.com
+    reason: Shared hCaptcha challenge service
+    policy: block
+  - domain: sendgrid.net
+    reason: Shared SendGrid email delivery
+    policy: block
+  - domain: mailgun.org
+    reason: Shared Mailgun email delivery
+    policy: block
+  - domain: amazonses.com
+    reason: Shared AWS SES email delivery
+    policy: block
+  - domain: intercom.io
+    reason: Shared Intercom customer messaging
+    policy: block
+  - domain: intercomcdn.com
+    reason: Shared Intercom CDN
+    policy: block
+  - domain: braze.com
+    reason: Shared Braze customer engagement
+    policy: block
+  - domain: mixpanel.com
+    reason: Shared Mixpanel analytics
+    policy: block
+  - domain: amplitude.com
+    reason: Shared Amplitude analytics
+    policy: block
+  - domain: hotjar.com
+    reason: Shared Hotjar behavior analytics
+    policy: block
+  - domain: fullstory.com
+    reason: Shared FullStory session replay
+    policy: block
+  - domain: newrelic.com
+    reason: Shared New Relic observability
+    policy: block
+  - domain: optimizely.com
+    reason: Shared Optimizely experimentation
+    policy: block
+  - domain: qualtrics.com
+    reason: Shared Qualtrics survey platform
+    policy: block
+  - domain: branch.io
+    reason: Shared Branch deep linking
+    policy: block
+  - domain: appsflyer.com
+    reason: Shared AppsFlyer attribution
+    policy: block
+  - domain: adjust.com
+    reason: Shared Adjust attribution
+    policy: block
+
+  # Multi-tenant Identity, Support, Status & Payment Gateways (exact-only)
+  - domain: okta.com
+    reason: Multi-tenant Okta identity platform (exact tenant subdomains only)
+    policy: exact-only
+  - domain: okta-emea.com
+    reason: Multi-tenant Okta EMEA identity platform (exact tenant subdomains only)
+    policy: exact-only
+  - domain: auth0.com
+    reason: Multi-tenant Auth0 identity platform (exact tenant subdomains only)
+    policy: exact-only
+  - domain: zendesk.com
+    reason: Multi-tenant Zendesk support platform (exact tenant subdomains only)
+    policy: exact-only
+  - domain: salesforce.com
+    reason: Multi-tenant Salesforce platform (exact tenant subdomains only)
+    policy: exact-only
+  - domain: force.com
+    reason: Multi-tenant Salesforce Force.com platform (exact tenant subdomains only)
+    policy: exact-only
+  - domain: my.salesforce.com
+    reason: Multi-tenant Salesforce My Domain platform (exact tenant subdomains only)
+    policy: exact-only
+  - domain: statuspage.io
+    reason: Multi-tenant Atlassian Statuspage (exact tenant subdomains only)
+    policy: exact-only
+  - domain: apple.com
+    reason: Shared Apple primary domain (exact payment gateway subdomains only)
+    policy: exact-only
+  - domain: google.com
+    reason: Shared Google primary domain (exact payment subdomains only)
+    policy: exact-only

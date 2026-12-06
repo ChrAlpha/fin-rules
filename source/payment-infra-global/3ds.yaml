@@ -1,0 +1,21 @@
+id: 3ds
+name: 3-D Secure Authentication
+category: payment-infra-global
+region: GLOBAL
+website: https://www.cardinalcommerce.com
+domains:
+  - domain: cardinalcommerce.com
+    role: 3ds
+    note: Visa/CardinalCommerce 3DS authentication
+  - domain: arcot.com
+    role: 3ds
+    note: Broadcom/Arcot 3DS authentication
+  - domain: modirum.com
+    role: 3ds
+    note: Modirum 3DS authentication
+  - domain: netcetera.com
+    role: 3ds
+    note: Netcetera 3DS authentication
+  - domain: emvco.com
+    role: 3ds
+    note: EMVCo 3DS specifications and directory services

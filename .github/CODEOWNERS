@@ -1,0 +1,3 @@
+# Protect high-impact dataset governance files
+config/denylist.yaml @ChrAlpha
+config/bundles.yaml @ChrAlpha

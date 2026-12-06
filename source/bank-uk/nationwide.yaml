@@ -1,0 +1,9 @@
+id: nationwide
+name: Nationwide Building Society
+category: bank-uk
+region: UK
+website: https://www.nationwide.co.uk
+domains:
+  - domain: nationwide.co.uk
+    role: primary
+    note: Nationwide UK primary domain

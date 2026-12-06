@@ -1,0 +1,9 @@
+id: welab
+name: WeLab Bank
+category: bank-hk
+region: HK
+website: https://www.welab.bank
+domains:
+  - domain: welab.bank
+    role: primary
+    note: WeLab Bank primary domain

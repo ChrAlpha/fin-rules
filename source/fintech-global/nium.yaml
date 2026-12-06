@@ -1,0 +1,12 @@
+id: nium
+name: Nium
+category: fintech-global
+region: GLOBAL
+website: https://www.nium.com
+domains:
+  - domain: nium.com
+    role: primary
+    note: Primary real-time cross-border payments platform
+  - domain: instarem.com
+    role: primary
+    note: Instarem consumer and SME remittance (Nium)

@@ -1,0 +1,12 @@
+id: uob
+name: United Overseas Bank
+category: bank-sg
+region: SG
+website: https://www.uob.com.sg
+domains:
+  - domain: uob.com.sg
+    role: primary
+    note: UOB Singapore primary domain
+  - domain: uobgroup.com
+    role: primary
+    note: UOB Group corporate domain

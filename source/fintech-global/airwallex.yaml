@@ -1,0 +1,12 @@
+id: airwallex
+name: Airwallex
+category: fintech-global
+region: GLOBAL
+website: https://www.airwallex.com
+domains:
+  - domain: airwallex.com
+    role: primary
+    note: Primary financial infrastructure platform
+  - domain: airwallex.me
+    role: shortlink
+    note: Airwallex payment links short domain

@@ -1,0 +1,9 @@
+id: ramp
+name: Ramp
+category: fintech-us
+region: US
+website: https://ramp.com
+domains:
+  - domain: ramp.com
+    role: primary
+    note: Primary corporate card and spend management platform

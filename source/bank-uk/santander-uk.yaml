@@ -1,0 +1,9 @@
+id: santander-uk
+name: Santander UK
+category: bank-uk
+region: UK
+website: https://www.santander.co.uk
+domains:
+  - domain: santander.co.uk
+    role: primary
+    note: Santander UK primary domain

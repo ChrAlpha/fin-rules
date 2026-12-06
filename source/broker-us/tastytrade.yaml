@@ -1,0 +1,12 @@
+id: tastytrade
+name: tastytrade
+category: broker-us
+region: US
+website: https://tastytrade.com
+domains:
+  - domain: tastytrade.com
+    role: primary
+    note: Primary tastytrade brokerage domain
+  - domain: tastyworks.com
+    role: legacy
+    note: Legacy tastyworks brokerage and API domain

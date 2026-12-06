@@ -1,0 +1,9 @@
+id: bochk
+name: Bank of China (Hong Kong)
+category: bank-hk
+region: HK
+website: https://www.bochk.com
+domains:
+  - domain: bochk.com
+    role: primary
+    note: Bank of China (Hong Kong) primary domain

@@ -1,0 +1,9 @@
+id: airstar
+name: Airstar Bank
+category: bank-hk
+region: HK
+website: https://www.airstarbank.com
+domains:
+  - domain: airstarbank.com
+    role: primary
+    note: Airstar Bank primary domain

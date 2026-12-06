@@ -1,0 +1,9 @@
+id: ally
+name: Ally Bank
+category: bank-us
+region: US
+website: https://www.ally.com
+domains:
+  - domain: ally.com
+    role: primary
+    note: Primary Ally Bank and Invest platform

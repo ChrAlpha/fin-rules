@@ -1,0 +1,9 @@
+id: cathaybk
+name: Cathay United Bank
+category: bank-tw
+region: TW
+website: https://www.cathaybk.com.tw
+domains:
+  - domain: cathaybk.com.tw
+    role: primary
+    note: Cathay United Bank primary domain

@@ -1,0 +1,17 @@
+id: wallets
+name: Digital Wallet Gateways
+category: payment-infra-global
+region: GLOBAL
+domains:
+  - domain: apple-pay-gateway.apple.com
+    type: exact
+    role: api
+    note: Apple Pay payment gateway
+  - domain: pay.google.com
+    type: exact
+    role: api
+    note: Google Pay checkout and wallet portal
+  - domain: payments.amazon.com
+    type: exact
+    role: api
+    note: Amazon Pay checkout gateway

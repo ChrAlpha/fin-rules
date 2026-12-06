@@ -1,0 +1,15 @@
+id: discover
+name: Discover
+category: bank-us
+region: US
+website: https://www.discover.com
+domains:
+  - domain: discover.com
+    role: primary
+    note: Primary Discover banking and cards domain
+  - domain: discovercard.com
+    role: primary
+    note: Discover cardmember portal
+  - domain: discoverbank.com
+    role: primary
+    note: Discover Bank online banking

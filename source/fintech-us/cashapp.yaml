@@ -1,0 +1,12 @@
+id: cashapp
+name: Cash App
+category: fintech-us
+region: US
+website: https://cash.app
+domains:
+  - domain: cash.app
+    role: primary
+    note: Primary peer-to-peer payments and banking app
+  - domain: cash.me
+    role: shortlink
+    note: Cash App $cashtag payment short links

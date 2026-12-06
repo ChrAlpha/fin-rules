@@ -1,0 +1,12 @@
+id: bbva
+name: BBVA
+category: bank-eu
+region: EU
+website: https://www.bbva.es
+domains:
+  - domain: bbva.es
+    role: primary
+    note: BBVA Spain primary domain
+  - domain: bbva.com
+    role: primary
+    note: BBVA global corporate domain

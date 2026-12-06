@@ -2,24 +2,37 @@
 # Automated checks diff against these sources and filter through denylist.yaml
 # before surfacing candidates for manual review.
 upstreams:
-  - entity: fintech/paypal
+  - entity: fintech-global/paypal
     provider: v2fly-dlc
     url: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/paypal
-  - entity: fintech/stripe
+    followIncludes: true
+  - entity: fintech-global/paypal
+    provider: classical-list
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/PayPal/PayPal.list
+  - entity: fintech-global/stripe
     provider: v2fly-dlc
     url: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/stripe
-  - entity: fintech/wise
+    followIncludes: true
+  - entity: fintech-global/stripe
+    provider: classical-list
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Stripe/Stripe.list
+  - entity: fintech-global/wise
     provider: v2fly-dlc
     url: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/wise
+    followIncludes: true
   - entity: broker-us/schwab
     provider: v2fly-dlc
     url: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/charles-schwab
+    followIncludes: true
   - entity: crypto-global/binance
     provider: v2fly-dlc
     url: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/binance
+    followIncludes: true
   - entity: crypto-global/okx
     provider: v2fly-dlc
     url: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/okx
+    followIncludes: true
   - entity: crypto-us/coinbase
     provider: v2fly-dlc
     url: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/coinbase
+    followIncludes: true

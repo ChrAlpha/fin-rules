@@ -1,0 +1,12 @@
+id: marcus
+name: Marcus by Goldman Sachs
+category: bank-us
+region: US
+website: https://www.marcus.com
+domains:
+  - domain: marcus.com
+    role: primary
+    note: Marcus consumer savings and lending platform
+  - domain: gs.com
+    role: primary
+    note: Goldman Sachs corporate and institutional domain

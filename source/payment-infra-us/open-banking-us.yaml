@@ -1,0 +1,26 @@
+id: open-banking-us
+name: US Open Banking & ACH Infrastructure
+category: payment-infra-us
+region: US
+domains:
+  - domain: akoya.com
+    role: api
+    note: Akoya data access network
+  - domain: finicity.com
+    role: api
+    note: Finicity open banking (Mastercard)
+  - domain: mx.com
+    role: api
+    note: MX financial data aggregation
+  - domain: yodlee.com
+    role: api
+    note: Yodlee financial data aggregation
+  - domain: envestnet.com
+    role: primary
+    note: Envestnet wealth and data platform
+  - domain: dwolla.com
+    role: api
+    note: Dwolla ACH payment API
+  - domain: nacha.org
+    role: primary
+    note: Nacha ACH network governing body

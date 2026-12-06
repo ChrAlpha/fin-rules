@@ -1,0 +1,9 @@
+id: anz
+name: ANZ Bank
+category: bank-au
+region: AU
+website: https://www.anz.com.au
+domains:
+  - domain: anz.com.au
+    role: primary
+    note: ANZ Australia primary domain

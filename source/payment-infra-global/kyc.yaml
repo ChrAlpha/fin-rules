@@ -1,0 +1,30 @@
+id: kyc
+name: Identity Verification (KYC)
+category: payment-infra-global
+region: GLOBAL
+website: https://withpersona.com
+domains:
+  - domain: withpersona.com
+    role: kyc
+    note: Persona identity verification
+  - domain: sumsub.com
+    role: kyc
+    note: Sumsub identity verification
+  - domain: onfido.com
+    role: kyc
+    note: Onfido identity verification
+  - domain: jumio.com
+    role: kyc
+    note: Jumio identity verification
+  - domain: veriff.com
+    role: kyc
+    note: Veriff identity verification
+  - domain: trulioo.com
+    role: kyc
+    note: Trulioo global identity verification
+  - domain: iproov.me
+    role: kyc
+    note: iProov biometric authentication
+  - domain: au10tix.com
+    role: kyc
+    note: AU10TIX identity verification

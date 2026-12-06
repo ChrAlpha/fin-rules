@@ -5,4 +5,8 @@ region: US
 website: https://robinhood.com
 domains:
   - domain: robinhood.com
+    role: primary
     note: Primary brokerage domain
+  - domain: robinhood.net
+    role: api
+    note: Robinhood infrastructure and API endpoints

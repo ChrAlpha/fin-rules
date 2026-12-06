@@ -5,8 +5,14 @@ region: US
 website: https://www.citi.com
 domains:
   - domain: citi.com
+    role: primary
     note: Primary Citigroup domain
   - domain: citibank.com
+    role: primary
     note: Retail banking domain
   - domain: citibankonline.com
+    role: auth
     note: Online banking portal
+  - domain: citicards.com
+    role: primary
+    note: Citi credit cards portal

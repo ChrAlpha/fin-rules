@@ -1,0 +1,9 @@
+id: natwest
+name: NatWest
+category: bank-uk
+region: UK
+website: https://www.natwest.com
+domains:
+  - domain: natwest.com
+    role: primary
+    note: NatWest primary domain
